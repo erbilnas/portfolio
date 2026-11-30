@@ -785,7 +785,8 @@
         "period": {
           "short_term": "Son 4 hafta",
           "medium_term": "Son 6 ay",
-          "long_term": "Tüm zamanlar"
+          "long_term": "Tüm zamanlar",
+          "history": "Son dinlenenler"
         }
       },
       "default": {
@@ -824,7 +825,8 @@
     "continueGithub": "GitHub ile devam et",
     "logout": "Çıkış",
     "modules": {
-      "guestbook": "Ziyaret defteri"
+      "guestbook": "Ziyaret defteri",
+      "music": "Müzik"
     },
     "guestbook": {
       "lead": "Onaylanmayı bekleyen notlar burada.",
@@ -837,6 +839,13 @@
         "approved": "Onaylı",
         "rejected": "Reddedildi"
       }
+    },
+    "music": {
+      "lead": "Sitenin hangi müzik kaynağını tercih edeceğini seç. Diğeri sessiz yedek kalır.",
+      "preferred": "Tercih edilen kaynak",
+      "youtubeMusic": "YouTube Music",
+      "spotify": "Spotify",
+      "hint": "YouTube Music, son parça ve en çok dinlenen sanatçı/parça listeleri için tarayıcı çerezindeki dinleme geçmişini kullanır. Türler ve canlı çalma hâlâ Spotify kazanırsa oradan gelir."
     },
     "errors": {
       "forbidden": "Bu GitHub hesabına izin yok.",
@@ -871,9 +880,13 @@
         "name": "HowLongToBeat",
         "description": "Video oyunları bölümüm için veri sağlar."
       },
+      "youtubeMusic": {
+        "name": "YouTube Music",
+        "description": "Müzik bölümüm için tercih edilen kaynak."
+      },
       "spotify": {
         "name": "Spotify",
-        "description": "Müzik bölümüm için veri sağlar."
+        "description": "Müzik bölümüm için yedek kaynak."
       },
       "goodreads": {
         "name": "Goodreads",

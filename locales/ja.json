@@ -785,7 +785,8 @@
         "period": {
           "short_term": "直近4週間",
           "medium_term": "直近6ヶ月",
-          "long_term": "全期間"
+          "long_term": "全期間",
+          "history": "最近の履歴"
         }
       },
       "default": {
@@ -824,7 +825,8 @@
     "continueGithub": "GitHub で続ける",
     "logout": "ログアウト",
     "modules": {
-      "guestbook": "芳名録"
+      "guestbook": "芳名録",
+      "music": "音楽"
     },
     "guestbook": {
       "lead": "承認待ちの記入はここに並びます。",
@@ -837,6 +839,13 @@
         "approved": "公開",
         "rejected": "却下"
       }
+    },
+    "music": {
+      "lead": "サイトが優先する音楽ソースを選びます。もう一方は静かなフォールバックのままです。",
+      "preferred": "優先ソース",
+      "youtubeMusic": "YouTube Music",
+      "spotify": "Spotify",
+      "hint": "YouTube Music はブラウザ Cookie の再生履歴から直近曲と人気アーティスト/曲を出します。ジャンルとライブ再生は Spotify が勝ったときだけそこからです。"
     },
     "errors": {
       "forbidden": "その GitHub アカウントは許可されていません。",
@@ -871,9 +880,13 @@
         "name": "HowLongToBeat",
         "description": "ビデオゲームセクションのデータを提供します。"
       },
+      "youtubeMusic": {
+        "name": "YouTube Music",
+        "description": "音楽セクションの優先ソースです。"
+      },
       "spotify": {
         "name": "Spotify",
-        "description": "音楽セクションのデータを提供します。"
+        "description": "音楽セクションのフォールバックソースです。"
       },
       "goodreads": {
         "name": "Goodreads",
