@@ -58,6 +58,11 @@
     "introduction": "Ben {name}.",
     "name": "Erbil",
     "socialMore": "Daha fazla",
+    "actionsLabel": "Özgeçmiş ve siteler",
+    "sitesScripts": "Scripts",
+    "sitesSkills": "Skills",
+    "sitesScriptsAria": "Scripts, küçük tarayıcı ve komut satırı betikleri kataloğu",
+    "sitesSkillsAria": "Skills, agent skill kataloğu",
     "flippingWords": [
       "sürekli öğrenen bir teknoloji tutkunu",
       "tutkulu bir yazılım mühendisi",
@@ -91,6 +96,13 @@
     "visitTitle": "{name} - Canlı Demo'yu Ziyaret Et",
     "githubTitle": "{name} kaynak kodunu GitHub'da görüntüle",
     "apps": {
+      "scripts": {
+        "name": "Scripts",
+        "tagline": "Küçük, işe yarar tarayıcı ve komut satırı betiklerinin statik kataloğu. YouTube Music’te toplu beğeni ve çalma listesi dışa aktarma, Steam ve Epic mağaza yardımcısı, HowLongToBeat backlog dışa aktarma, TeslaMate aylık özet, X gönderi dışa aktarma ve GitHub’da durmuş depo denetimi.",
+        "problem": "İşe yarayan tek seferlik betik konsol geçmişinde kalır, evi olmaz.",
+        "stack": "Node derleme betiğiyle üretilen düz statik site; Coolify üzerinde nginx:alpine.",
+        "outcome": "Sayfayı açın, betiği kopyalayın, tarayıcıda ya da kabukta çalıştırın."
+      },
       "skills": {
         "name": "Skills",
         "tagline": "Yeniden kullanılabilir agent skill’lerinin aranabilir kataloğu. Konuya göre gezinin, bir skill açın, kurulum satırını kopyalayın — setler, MCP’ler ve kurallar da burada.",

@@ -58,6 +58,11 @@
     "introduction": "It's me, {name}.",
     "name": "Erbil",
     "socialMore": "More",
+    "actionsLabel": "Resume and sites",
+    "sitesScripts": "Scripts",
+    "sitesSkills": "Skills",
+    "sitesScriptsAria": "Scripts, a catalog of small browser and CLI scripts",
+    "sitesSkillsAria": "Skills, a catalog of agent skills",
     "flippingWords": [
       "an ever-learning technology enthusiast",
       "a passionate software engineer",
@@ -91,6 +96,13 @@
     "visitTitle": "Visit {name} - Live Demo",
     "githubTitle": "View {name} source code on GitHub",
     "apps": {
+      "scripts": {
+        "name": "Scripts",
+        "tagline": "A static catalog of small, useful browser and CLI scripts: YouTube Music likes and playlist export, a Steam and Epic store helper, HowLongToBeat backlog export, a TeslaMate month summary, X post export, and a GitHub stale-repo audit.",
+        "problem": "The useful one-off script lives in a console history and never gets a home.",
+        "stack": "A static site from a Node build script, served by nginx:alpine on Coolify.",
+        "outcome": "Open the page, copy the script, run it in the browser or the shell."
+      },
       "skills": {
         "name": "Skills",
         "tagline": "A searchable catalog of reusable agent skills. Browse by topic, open a skill, copy the install line, and get back to work — plus sets, MCPs, and rules.",

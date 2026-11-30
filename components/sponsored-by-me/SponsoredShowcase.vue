@@ -499,7 +499,7 @@ onUnmounted(() => {
   );
 }
 
-:global(html.dark) .brand-fill {
+:global(html.dark .brand-fill) {
   background: linear-gradient(
     165deg,
     color-mix(in srgb, var(--brand, #737373) 34%, rgb(10 10 10)) 0%,
@@ -515,7 +515,7 @@ onUnmounted(() => {
       rgba(var(--brand-r, 115), var(--brand-g, 115), var(--brand-b, 115), 0.12);
 }
 
-:global(html.dark) .sponsored-stage {
+:global(html.dark .sponsored-stage) {
   box-shadow:
     0 12px 28px -18px rgba(0, 0, 0, 0.7),
     0 1px 4px -1px
