@@ -58,6 +58,12 @@
     "introduction": "私、{name}です。",
     "name": "Erbil",
     "socialMore": "もっと",
+    "sitesLabel": "サイト",
+    "sitesNew": "新着",
+    "sitesScripts": "Scripts",
+    "sitesSkills": "Skills",
+    "sitesScriptsAria": "新着 Scripts。小さなブラウザとCLIのスクリプト集",
+    "sitesSkillsAria": "Skills。エージェントスキルのカタログ",
     "flippingWords": [
       "今も学び、今も好奇心",
       "学び続けるテクノロジー愛好家",
@@ -91,6 +97,13 @@
     "visitTitle": "{name} - ライブデモを訪問",
     "githubTitle": "GitHubで{name}のソースコードを表示",
     "apps": {
+      "scripts": {
+        "name": "Scripts",
+        "tagline": "小さな便利なブラウザ向け・CLIスクリプトの静的カタログ。YouTube Musicの一括いいねとプレイリスト書き出し、SteamとEpicのストア補助、HowLongToBeatのバックログ書き出し、TeslaMateの月次要約、Xの投稿書き出し、GitHubの放置リポジトリ監査。",
+        "problem": "便利な単発スクリプトはコンソール履歴に残り、置き場がない。",
+        "stack": "Nodeのビルドスクリプトが生成する静的サイト。Coolify上のnginx:alpineで配信。",
+        "outcome": "ページを開き、スクリプトをコピーして、ブラウザかシェルで実行する。"
+      },
       "skills": {
         "name": "Skills",
         "tagline": "再利用できるエージェントスキルの検索カタログ。トピックで探し、スキルを開き、インストール行をコピーしてすぐ作業に戻る。セット、MCP、ルールも含む。",
