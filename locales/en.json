@@ -58,11 +58,10 @@
     "introduction": "It's me, {name}.",
     "name": "Erbil",
     "socialMore": "More",
-    "sitesLabel": "Sites",
-    "sitesNew": "New",
+    "actionsLabel": "Resume and sites",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
-    "sitesScriptsAria": "New Scripts, a catalog of small browser and CLI scripts",
+    "sitesScriptsAria": "Scripts, a catalog of small browser and CLI scripts",
     "sitesSkillsAria": "Skills, a catalog of agent skills",
     "flippingWords": [
       "an ever-learning technology enthusiast",

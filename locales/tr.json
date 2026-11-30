@@ -58,11 +58,10 @@
     "introduction": "Ben {name}.",
     "name": "Erbil",
     "socialMore": "Daha fazla",
-    "sitesLabel": "Siteler",
-    "sitesNew": "Yeni",
+    "actionsLabel": "Özgeçmiş ve siteler",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
-    "sitesScriptsAria": "Yeni Scripts, küçük tarayıcı ve komut satırı betikleri kataloğu",
+    "sitesScriptsAria": "Scripts, küçük tarayıcı ve komut satırı betikleri kataloğu",
     "sitesSkillsAria": "Skills, agent skill kataloğu",
     "flippingWords": [
       "sürekli öğrenen bir teknoloji tutkunu",

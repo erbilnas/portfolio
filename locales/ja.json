@@ -58,11 +58,10 @@
     "introduction": "私、{name}です。",
     "name": "Erbil",
     "socialMore": "もっと",
-    "sitesLabel": "サイト",
-    "sitesNew": "新着",
+    "actionsLabel": "履歴書とサイト",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
-    "sitesScriptsAria": "新着 Scripts。小さなブラウザとCLIのスクリプト集",
+    "sitesScriptsAria": "Scripts。小さなブラウザとCLIのスクリプト集",
     "sitesSkillsAria": "Skills。エージェントスキルのカタログ",
     "flippingWords": [
       "今も学び、今も好奇心",

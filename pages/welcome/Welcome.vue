@@ -8,8 +8,8 @@ import { useWelcomeSpotlight } from "~/composables/welcome";
 import { useSettings } from "~/composables/settings";
 import IntroductionText from "./IntroductionText.vue";
 import SocialLinks from "./SocialLinks.vue";
+import WelcomeActions from "./WelcomeActions.vue";
 import WelcomeHello from "./WelcomeHello.vue";
-import WelcomeSites from "./WelcomeSites.vue";
 
 const { locale } = useI18n();
 const { reducedMotion } = useSettings();
@@ -149,13 +149,12 @@ watch(motionAllowed, () => {
               :words
               class="text-lg font-light text-gray-600 md:text-2xl dark:text-gray-300"
             />
-            <WelcomeSites />
           </div>
 
           <div
-            class="mt-4 flex w-full flex-col items-center gap-5 md:mt-6 md:gap-6"
+            class="mt-10 flex w-full flex-col items-center gap-5 md:mt-14 md:gap-6"
           >
-            <DownloadCvButton variant="spotlight" />
+            <WelcomeActions />
             <SocialLinks :magnet-enabled="magnetEnabled" />
           </div>
         </div>
