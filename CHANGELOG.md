@@ -1,3 +1,15 @@
+# [6.12.0-preview.2](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.1...v6.12.0-preview.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **welcome:** join resume with skills and scripts ([1a8e8ae](https://github.com/erbilnas/portfolio/commit/1a8e8ae5f0d71a68a5ff6c7ef20b9d60055d9876))
+
+
+### Features
+
+* **projects:** add Scripts catalog and hero links ([0b463ed](https://github.com/erbilnas/portfolio/commit/0b463ed330b26496b9dcb563620455be0ef785d5))
+
 # [6.12.0-preview.1](https://github.com/erbilnas/portfolio/compare/v6.11.1...v6.12.0-preview.1) (2026-11-30)
 
 
