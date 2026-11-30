@@ -14,6 +14,8 @@ const appConfig = {
     steam: process.env.STEAM_PROFILE_URL,
     twitch: process.env.TWITCH_PROFILE_URL,
     youtube: process.env.YOUTUBE_PROFILE_URL,
+    youtubeMusic:
+      process.env.YOUTUBE_MUSIC_PROFILE_URL || process.env.YOUTUBE_PROFILE_URL,
     medium: process.env.MEDIUM_PROFILE_URL,
     trakt: process.env.TRAKT_PROFILE_URL,
   },
@@ -61,6 +63,12 @@ const runtimeConfig = {
     player_api: process.env.SPOTIFY_PLAYER_API_URL,
     refresh_token: process.env.SPOTIFY_REFRESH_TOKEN,
     client_token: process.env.SPOTIFY_CLIENT_TOKEN,
+  },
+  youtubeMusic: {
+    cookie: process.env.YOUTUBE_MUSIC_COOKIE,
+    authUser: process.env.YOUTUBE_MUSIC_AUTH_USER || "0",
+    // Optional: first segment of ytcfg DATASYNC_ID (skips homepage scrape).
+    datasyncId: process.env.YOUTUBE_MUSIC_DATASYNC_ID,
   },
   lifetime_stats: {
     birthday: process.env.MY_BIRTHDAY_DATE,
@@ -228,6 +236,10 @@ export default defineNuxtConfig({
       guestbook: {
         driver: "fs",
         base: process.env.GUESTBOOK_DATA_DIR || "./.data/guestbook",
+      },
+      "site-settings": {
+        driver: "fs",
+        base: process.env.SITE_SETTINGS_DATA_DIR || "./.data/site-settings",
       },
     },
   },

@@ -8,6 +8,8 @@ const ALLOWED_HOSTS = new Set([
   "i.gr-assets.com",
   "images.gr-assets.com",
   "s.gr-assets.com",
+  "i.ytimg.com",
+  "lh3.googleusercontent.com",
 ]);
 
 export default defineEventHandler(async (event) => {
@@ -30,7 +32,9 @@ export default defineEventHandler(async (event) => {
 
   if (
     !ALLOWED_HOSTS.has(target.hostname) &&
-    !target.hostname.endsWith(".gr-assets.com")
+    !target.hostname.endsWith(".gr-assets.com") &&
+    !target.hostname.endsWith(".googleusercontent.com") &&
+    !target.hostname.endsWith(".ytimg.com")
   ) {
     throw createError({ statusCode: 403, statusMessage: "Host not allowed" });
   }

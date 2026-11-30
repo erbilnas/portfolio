@@ -269,7 +269,11 @@ export const useCardsMetadata = () => {
         }
         case "music": {
           const player = card.data as MusicPlayerData;
-          const visitUrl = appConfig.socialLinks.spotify || undefined;
+          const visitUrl =
+            (player?.source === "youtube_music"
+              ? appConfig.socialLinks.youtubeMusic ||
+                appConfig.socialLinks.youtube
+              : appConfig.socialLinks.spotify) || undefined;
           const stats = player?.stats;
           const hasStats =
             (stats?.topArtistsByMonth?.length ?? 0) > 0 ||

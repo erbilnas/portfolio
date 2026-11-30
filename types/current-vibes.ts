@@ -74,8 +74,11 @@ export interface SpotifyStats {
   topTracksCount?: number;
   topArtistsCount?: number;
   topGenres?: string[];
-  timeRange?: "short_term" | "medium_term" | "long_term";
+  /** `history` = aggregated from YouTube Music listening history. */
+  timeRange?: "short_term" | "medium_term" | "long_term" | "history";
 }
+
+export type MusicSource = "spotify" | "youtube_music";
 
 export interface MusicPlayerData {
   album: Album;
@@ -83,10 +86,14 @@ export interface MusicPlayerData {
   name: string;
   is_playing: boolean;
   stats?: SpotifyStats;
+  /** Which backend supplied the current track. */
+  source?: MusicSource;
 }
 
 export interface MusicPlayer {
   player: MusicPlayerData;
+  preferredSource?: MusicSource;
+  is_playing?: boolean;
 }
 
 export interface TraktUserWatchStats {
