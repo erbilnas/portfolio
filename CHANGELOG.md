@@ -1,3 +1,10 @@
+# [6.12.0-preview.1](https://github.com/erbilnas/portfolio/compare/v6.11.1...v6.12.0-preview.1) (2026-11-30)
+
+
+### Features
+
+* **music:** add YouTube Music with admin preferred-source toggle ([04f929c](https://github.com/erbilnas/portfolio/commit/04f929ca1a960724f0565580daf6b5c9b207fcbd))
+
 ## [6.11.1](https://github.com/erbilnas/portfolio/compare/v6.11.0...v6.11.1) (2026-11-24)
 
 
