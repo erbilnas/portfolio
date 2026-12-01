@@ -857,7 +857,27 @@
       "preferred": "優先ソース",
       "youtubeMusic": "YouTube Music",
       "spotify": "Spotify",
-      "hint": "YouTube Music はブラウザ Cookie の再生履歴から直近曲と人気アーティスト/曲を出します。ジャンルとライブ再生は Spotify が勝ったときだけそこからです。"
+      "hint": "YouTube Music はブラウザ Cookie の再生履歴から直近曲と人気アーティスト/曲を出します。ジャンルとライブ再生は Spotify が勝ったときだけそこからです。",
+      "howto": {
+        "title": "YouTube Music の認証情報を更新",
+        "lead": "履歴が止まったら、Coolify の次の環境変数を差し替えてアプリを再起動します。",
+        "cookieTitle": "Cookie",
+        "cookieSteps": {
+          "1": "ログインした状態で music.youtube.com を開く。",
+          "2": "DevTools → Network → 再読み込み → music.youtube.com のリクエストを選ぶ。",
+          "3": "cookie リクエストヘッダーを丸ごとコピーする（SAPISID または __Secure-3PAPISID が必要）。",
+          "4": "YOUTUBE_MUSIC_COOKIE に設定して再起動する。"
+        },
+        "datasyncTitle": "Datasync ID",
+        "datasyncOptional": "任意。未設定ならサーバーが Cookie 経由でホームページから取得します。",
+        "datasyncSteps": {
+          "1": "music.youtube.com で DevTools → Console を開く。",
+          "2": "下のスニペットを実行し、結果をそのままコピーする（|| の両側を残す）。",
+          "3": "YOUTUBE_MUSIC_DATASYNC_ID に設定する。ブランドアカウントなら YOUTUBE_MUSIC_AUTH_USER もその番号にする。",
+          "4": "アプリを再起動する。"
+        },
+        "verify": "/api/music を確認: preferredSource が youtube_music で、実トラックと source youtube_music が返ること。"
+      }
     },
     "errors": {
       "forbidden": "その GitHub アカウントは許可されていません。",
