@@ -872,7 +872,7 @@
         "datasyncOptional": "İsteğe bağlı. Boş bırakılırsa sunucu bunu çerezle ana sayfadan okur.",
         "datasyncSteps": {
           "1": "music.youtube.com’da DevTools → Console’u aç.",
-          "2": "Aşağıdaki komutu çalıştır; sonucu olduğu gibi kopyala (||’nin iki yanını da tut).",
+          "2": "Aşağıdaki komutu çalıştır; sonucu olduğu gibi kopyala (değerin iki yarısını da tut).",
           "3": "YOUTUBE_MUSIC_DATASYNC_ID olarak kaydet. Marka hesabıysa YOUTUBE_MUSIC_AUTH_USER’ı da o hesap indeksine ayarla.",
           "4": "Uygulamayı yeniden başlat."
         },

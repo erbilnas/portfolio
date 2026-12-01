@@ -872,7 +872,7 @@
         "datasyncOptional": "Optional. If unset, the server reads it from the homepage via the cookie.",
         "datasyncSteps": {
           "1": "On music.youtube.com, open DevTools → Console.",
-          "2": "Run the snippet below and copy the full result (keep both sides of ||).",
+          "2": "Run the snippet below and copy the full result (keep both halves of the value).",
           "3": "Set it as YOUTUBE_MUSIC_DATASYNC_ID. For a brand account, also set YOUTUBE_MUSIC_AUTH_USER to that account index.",
           "4": "Restart the app."
         },
