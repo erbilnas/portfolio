@@ -80,12 +80,37 @@ export interface SpotifyStats {
 
 export type MusicSource = "spotify" | "youtube_music";
 
+/** A recently played YouTube Music row, excluding the featured track. */
+export interface MusicRecentTrack {
+  id?: string;
+  name: string;
+  artist: string;
+  image: string;
+  url?: string;
+}
+
+/** A track played at least twice in the 30-day YouTube Music log. */
+export interface MusicOnRepeatItem {
+  label: string;
+  subtitle?: string;
+  plays: number;
+  url?: string;
+}
+
 export interface MusicPlayerData {
   album: Album;
   artist: string;
   name: string;
   is_playing: boolean;
   stats?: SpotifyStats;
+  /** Direct YouTube Music watch URL when the row has a video id. */
+  url?: string;
+  recentTracks?: MusicRecentTrack[];
+  /** Size of the Liked Music playlist, when the tile reports it. */
+  likedSongsCount?: number;
+  onRepeat?: MusicOnRepeatItem[];
+  /** Plays stored in the 30-day YouTube Music log. */
+  trackedPlaysCount?: number;
   /** Which backend supplied the current track. */
   source?: MusicSource;
 }

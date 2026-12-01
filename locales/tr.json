@@ -707,6 +707,15 @@
         "lastPlayed": "Son çalınan",
         "emptyHint": "Şu an bir şey çalmıyor. Bu ayın favorileri aşağıda."
       },
+      "youtubeMusic": {
+        "likedSongs": "Beğenilen şarkılar",
+        "plays30d": "30 günlük çalma",
+        "recentTitle": "Son çalınanlar",
+        "onRepeat": "Tekrarlarda",
+        "onRepeatArtists": "Tekrarlanan sanatçılar",
+        "playCount": "{count} çalma",
+        "openTrack": "YouTube Music'te aç"
+      },
       "blog": {
         "defaultTitle": "Blog Yazısı",
         "latestPost": "Son yazı",
