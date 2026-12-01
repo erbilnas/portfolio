@@ -58,6 +58,12 @@
     "introduction": "Ben {name}.",
     "name": "Erbil",
     "socialMore": "Daha fazla",
+    "actionsLabel": "Özgeçmiş ve siteler",
+    "sitesScripts": "Scripts",
+    "sitesSkills": "Skills",
+    "sitesSkillsMark": "AI",
+    "sitesScriptsAria": "Scripts, küçük tarayıcı ve komut satırı betikleri kataloğu",
+    "sitesSkillsAria": "AI Skills, agent skill kataloğu",
     "flippingWords": [
       "sürekli öğrenen bir teknoloji tutkunu",
       "tutkulu bir yazılım mühendisi",
@@ -91,6 +97,13 @@
     "visitTitle": "{name} - Canlı Demo'yu Ziyaret Et",
     "githubTitle": "{name} kaynak kodunu GitHub'da görüntüle",
     "apps": {
+      "scripts": {
+        "name": "Scripts",
+        "tagline": "Küçük, işe yarar tarayıcı ve komut satırı betiklerinin statik kataloğu. YouTube Music’te toplu beğeni ve çalma listesi dışa aktarma, Steam ve Epic mağaza yardımcısı, HowLongToBeat backlog dışa aktarma, TeslaMate aylık özet, X gönderi dışa aktarma ve GitHub’da durmuş depo denetimi.",
+        "problem": "İşe yarayan tek seferlik betik konsol geçmişinde kalır, evi olmaz.",
+        "stack": "Node derleme betiğiyle üretilen düz statik site; Coolify üzerinde nginx:alpine.",
+        "outcome": "Sayfayı açın, betiği kopyalayın, tarayıcıda ya da kabukta çalıştırın."
+      },
       "skills": {
         "name": "Skills",
         "tagline": "Yeniden kullanılabilir agent skill’lerinin aranabilir kataloğu. Konuya göre gezinin, bir skill açın, kurulum satırını kopyalayın — setler, MCP’ler ve kurallar da burada.",
@@ -694,6 +707,15 @@
         "lastPlayed": "Son çalınan",
         "emptyHint": "Şu an bir şey çalmıyor. Bu ayın favorileri aşağıda."
       },
+      "youtubeMusic": {
+        "likedSongs": "Beğenilen şarkılar",
+        "plays30d": "30 günlük çalma",
+        "recentTitle": "Son çalınanlar",
+        "onRepeat": "Tekrarlarda",
+        "onRepeatArtists": "Tekrarlanan sanatçılar",
+        "playCount": "{count} çalma",
+        "openTrack": "YouTube Music'te aç"
+      },
       "blog": {
         "defaultTitle": "Blog Yazısı",
         "latestPost": "Son yazı",
@@ -785,7 +807,8 @@
         "period": {
           "short_term": "Son 4 hafta",
           "medium_term": "Son 6 ay",
-          "long_term": "Tüm zamanlar"
+          "long_term": "Tüm zamanlar",
+          "history": "Son dinlenenler"
         }
       },
       "default": {
@@ -824,7 +847,8 @@
     "continueGithub": "GitHub ile devam et",
     "logout": "Çıkış",
     "modules": {
-      "guestbook": "Ziyaret defteri"
+      "guestbook": "Ziyaret defteri",
+      "music": "Müzik"
     },
     "guestbook": {
       "lead": "Onaylanmayı bekleyen notlar burada.",
@@ -836,6 +860,45 @@
         "pending": "Bekliyor",
         "approved": "Onaylı",
         "rejected": "Reddedildi"
+      }
+    },
+    "music": {
+      "lead": "Sitenin hangi müzik kaynağını tercih edeceğini seç. Diğeri sessiz yedek kalır.",
+      "preferred": "Tercih edilen kaynak",
+      "youtubeMusic": "YouTube Music",
+      "spotify": "Spotify",
+      "hint": "OAuth env değişkenleri ayarlıysa dinleme geçmişi Google OAuth’tan gelir. Değilse tarayıcı çerezi kullanılmaya devam eder. Türler ve canlı çalma, kaynak Spotify olursa oradan gelir.",
+      "auth": {
+        "oauth": "YouTube Music, Google OAuth kullanıyor. Refresh token, access token’ı kendisi yeniler.",
+        "cookie": "YouTube Music tarayıcı çerezini kullanıyor. Çerez süresi dolar. Yerine geçmesi için OAuth env değişkenlerini ayarla.",
+        "unconfigured": "YouTube Music kimlik bilgisi yok."
+      },
+      "howto": {
+        "title": "YouTube Music kimlik bilgileri",
+        "lead": "Üç OAuth env değişkeni doluysa OAuth kullanılır. Yoksa çerez çalışmaya devam eder.",
+        "oauthTitle": "OAuth",
+        "oauthSteps": {
+          "1": "Google Cloud Console’da YouTube Data API v3’ü aç. Türü TVs and Limited Input devices olan bir OAuth istemci kimliği oluştur.",
+          "2": "Kendi makinede, bu istemci kimliği ve sırrıyla aşağıdaki komutu çalıştır.",
+          "3": "Yazdırılan adresi aç, kodu gir ve erişimi onayla.",
+          "4": "Üç env değişkenini Coolify’a yaz, sonra yeniden başlat. Marka hesabıysa YOUTUBE_MUSIC_AUTH_USER o hesap indeksi kalsın."
+        },
+        "cookieTitle": "Çerez",
+        "cookieSteps": {
+          "1": "Oturum açıkken music.youtube.com’u aç.",
+          "2": "DevTools → Network → yenile → bir music.youtube.com isteği seç.",
+          "3": "Tam cookie istek başlığını kopyala (SAPISID veya __Secure-3PAPISID içermeli).",
+          "4": "YOUTUBE_MUSIC_COOKIE olarak kaydet, sonra yeniden başlat."
+        },
+        "datasyncTitle": "Datasync ID",
+        "datasyncOptional": "İsteğe bağlı. Boş bırakılırsa sunucu bunu çerezle ana sayfadan okur.",
+        "datasyncSteps": {
+          "1": "music.youtube.com’da DevTools → Console’u aç.",
+          "2": "Aşağıdaki komutu çalıştır; sonucu olduğu gibi kopyala (değerin iki yarısını da tut).",
+          "3": "YOUTUBE_MUSIC_DATASYNC_ID olarak kaydet. Marka hesabıysa YOUTUBE_MUSIC_AUTH_USER’ı da o hesap indeksine ayarla.",
+          "4": "Uygulamayı yeniden başlat."
+        },
+        "verify": "/api/music’e bak: preferredSource youtube_music olmalı, gerçek bir parça ve source youtube_music gelmeli."
       }
     },
     "errors": {
@@ -871,9 +934,13 @@
         "name": "HowLongToBeat",
         "description": "Video oyunları bölümüm için veri sağlar."
       },
+      "youtubeMusic": {
+        "name": "YouTube Music",
+        "description": "Müzik bölümüm için tercih edilen kaynak."
+      },
       "spotify": {
         "name": "Spotify",
-        "description": "Müzik bölümüm için veri sağlar."
+        "description": "Müzik bölümüm için yedek kaynak."
       },
       "goodreads": {
         "name": "Goodreads",

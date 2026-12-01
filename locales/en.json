@@ -58,6 +58,12 @@
     "introduction": "It's me, {name}.",
     "name": "Erbil",
     "socialMore": "More",
+    "actionsLabel": "Resume and sites",
+    "sitesScripts": "Scripts",
+    "sitesSkills": "Skills",
+    "sitesSkillsMark": "AI",
+    "sitesScriptsAria": "Scripts, a catalog of small browser and CLI scripts",
+    "sitesSkillsAria": "AI Skills, a catalog of agent skills",
     "flippingWords": [
       "an ever-learning technology enthusiast",
       "a passionate software engineer",
@@ -91,6 +97,13 @@
     "visitTitle": "Visit {name} - Live Demo",
     "githubTitle": "View {name} source code on GitHub",
     "apps": {
+      "scripts": {
+        "name": "Scripts",
+        "tagline": "A static catalog of small, useful browser and CLI scripts: YouTube Music likes and playlist export, a Steam and Epic store helper, HowLongToBeat backlog export, a TeslaMate month summary, X post export, and a GitHub stale-repo audit.",
+        "problem": "The useful one-off script lives in a console history and never gets a home.",
+        "stack": "A static site from a Node build script, served by nginx:alpine on Coolify.",
+        "outcome": "Open the page, copy the script, run it in the browser or the shell."
+      },
       "skills": {
         "name": "Skills",
         "tagline": "A searchable catalog of reusable agent skills. Browse by topic, open a skill, copy the install line, and get back to work — plus sets, MCPs, and rules.",
@@ -694,6 +707,15 @@
         "lastPlayed": "Last played",
         "emptyHint": "Nothing playing right now. Here are this month's favorites."
       },
+      "youtubeMusic": {
+        "likedSongs": "Liked songs",
+        "plays30d": "30-day plays",
+        "recentTitle": "Recently played",
+        "onRepeat": "On repeat",
+        "onRepeatArtists": "Artists on repeat",
+        "playCount": "{count} plays",
+        "openTrack": "Open on YouTube Music"
+      },
       "blog": {
         "defaultTitle": "Blog Post",
         "latestPost": "Latest post",
@@ -785,7 +807,8 @@
         "period": {
           "short_term": "Last 4 weeks",
           "medium_term": "Last 6 months",
-          "long_term": "All time"
+          "long_term": "All time",
+          "history": "Recent history"
         }
       },
       "default": {
@@ -824,7 +847,8 @@
     "continueGithub": "Continue with GitHub",
     "logout": "Log out",
     "modules": {
-      "guestbook": "Guestbook"
+      "guestbook": "Guestbook",
+      "music": "Music"
     },
     "guestbook": {
       "lead": "Pending notes wait here until you approve them.",
@@ -836,6 +860,45 @@
         "pending": "Pending",
         "approved": "Approved",
         "rejected": "Rejected"
+      }
+    },
+    "music": {
+      "lead": "Pick which music source the site prefers. The other stays as a silent fallback.",
+      "preferred": "Preferred source",
+      "youtubeMusic": "YouTube Music",
+      "spotify": "Spotify",
+      "hint": "When the OAuth env vars are set, listening history comes from Google OAuth. Otherwise it still uses the browser cookie. Genres and live now-playing still need Spotify when that source wins.",
+      "auth": {
+        "oauth": "YouTube Music is using Google OAuth. The refresh token renews the access token on its own.",
+        "cookie": "YouTube Music is using the browser cookie. It expires. Set the OAuth env vars to replace it.",
+        "unconfigured": "YouTube Music credentials are not set."
+      },
+      "howto": {
+        "title": "YouTube Music credentials",
+        "lead": "OAuth is used when the three OAuth env vars are set. Otherwise the cookie still works.",
+        "oauthTitle": "OAuth",
+        "oauthSteps": {
+          "1": "In Google Cloud Console, enable YouTube Data API v3. Create an OAuth client ID of type TVs and Limited Input devices.",
+          "2": "On your machine, run the command below with that client id and secret.",
+          "3": "Open the printed URL, enter the code, and approve access.",
+          "4": "Set the three env vars in Coolify, then restart. For a brand account, keep YOUTUBE_MUSIC_AUTH_USER as that account index."
+        },
+        "cookieTitle": "Cookie",
+        "cookieSteps": {
+          "1": "Open music.youtube.com while signed in.",
+          "2": "DevTools → Network → reload → pick a music.youtube.com request.",
+          "3": "Copy the full cookie request header (must include SAPISID or __Secure-3PAPISID).",
+          "4": "Set it as YOUTUBE_MUSIC_COOKIE, then restart."
+        },
+        "datasyncTitle": "Datasync ID",
+        "datasyncOptional": "Optional. If unset, the server reads it from the homepage via the cookie.",
+        "datasyncSteps": {
+          "1": "On music.youtube.com, open DevTools → Console.",
+          "2": "Run the snippet below and copy the full result (keep both halves of the value).",
+          "3": "Set it as YOUTUBE_MUSIC_DATASYNC_ID. For a brand account, also set YOUTUBE_MUSIC_AUTH_USER to that account index.",
+          "4": "Restart the app."
+        },
+        "verify": "Check /api/music: preferredSource should be youtube_music with a real track and source youtube_music."
       }
     },
     "errors": {
@@ -871,9 +934,13 @@
         "name": "HowLongToBeat",
         "description": "Provides data for my video games section."
       },
+      "youtubeMusic": {
+        "name": "YouTube Music",
+        "description": "Preferred source for my music section."
+      },
       "spotify": {
         "name": "Spotify",
-        "description": "Provides data for my music section."
+        "description": "Fallback source for my music section."
       },
       "goodreads": {
         "name": "Goodreads",

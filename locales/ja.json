@@ -58,6 +58,12 @@
     "introduction": "私、{name}です。",
     "name": "Erbil",
     "socialMore": "もっと",
+    "actionsLabel": "履歴書とサイト",
+    "sitesScripts": "Scripts",
+    "sitesSkills": "Skills",
+    "sitesSkillsMark": "AI",
+    "sitesScriptsAria": "Scripts。小さなブラウザとCLIのスクリプト集",
+    "sitesSkillsAria": "AI Skills。エージェントスキルのカタログ",
     "flippingWords": [
       "今も学び、今も好奇心",
       "学び続けるテクノロジー愛好家",
@@ -91,6 +97,13 @@
     "visitTitle": "{name} - ライブデモを訪問",
     "githubTitle": "GitHubで{name}のソースコードを表示",
     "apps": {
+      "scripts": {
+        "name": "Scripts",
+        "tagline": "小さな便利なブラウザ向け・CLIスクリプトの静的カタログ。YouTube Musicの一括いいねとプレイリスト書き出し、SteamとEpicのストア補助、HowLongToBeatのバックログ書き出し、TeslaMateの月次要約、Xの投稿書き出し、GitHubの放置リポジトリ監査。",
+        "problem": "便利な単発スクリプトはコンソール履歴に残り、置き場がない。",
+        "stack": "Nodeのビルドスクリプトが生成する静的サイト。Coolify上のnginx:alpineで配信。",
+        "outcome": "ページを開き、スクリプトをコピーして、ブラウザかシェルで実行する。"
+      },
       "skills": {
         "name": "Skills",
         "tagline": "再利用できるエージェントスキルの検索カタログ。トピックで探し、スキルを開き、インストール行をコピーしてすぐ作業に戻る。セット、MCP、ルールも含む。",
@@ -694,6 +707,15 @@
         "lastPlayed": "最近再生した曲",
         "emptyHint": "いま再生中の曲はありません。今月のお気に入りはこちら。"
       },
+      "youtubeMusic": {
+        "likedSongs": "高評価の曲",
+        "plays30d": "30日間の再生",
+        "recentTitle": "最近再生した曲",
+        "onRepeat": "リピート",
+        "onRepeatArtists": "繰り返し聴いたアーティスト",
+        "playCount": "{count}回再生",
+        "openTrack": "YouTube Musicで開く"
+      },
       "blog": {
         "defaultTitle": "ブログ記事",
         "latestPost": "最新記事",
@@ -785,7 +807,8 @@
         "period": {
           "short_term": "直近4週間",
           "medium_term": "直近6ヶ月",
-          "long_term": "全期間"
+          "long_term": "全期間",
+          "history": "最近の履歴"
         }
       },
       "default": {
@@ -824,7 +847,8 @@
     "continueGithub": "GitHub で続ける",
     "logout": "ログアウト",
     "modules": {
-      "guestbook": "芳名録"
+      "guestbook": "芳名録",
+      "music": "音楽"
     },
     "guestbook": {
       "lead": "承認待ちの記入はここに並びます。",
@@ -836,6 +860,45 @@
         "pending": "保留",
         "approved": "公開",
         "rejected": "却下"
+      }
+    },
+    "music": {
+      "lead": "サイトが優先する音楽ソースを選びます。もう一方は静かなフォールバックのままです。",
+      "preferred": "優先ソース",
+      "youtubeMusic": "YouTube Music",
+      "spotify": "Spotify",
+      "hint": "OAuth の環境変数が揃っているときは再生履歴を Google OAuth から取ります。なければブラウザ Cookie のままです。ジャンルとライブ再生は Spotify が勝ったときだけそこからです。",
+      "auth": {
+        "oauth": "YouTube Music は Google OAuth を使っています。refresh token が access token を自分で更新します。",
+        "cookie": "YouTube Music はブラウザ Cookie を使っています。Cookie は期限切れになります。OAuth の環境変数を入れると切り替わります。",
+        "unconfigured": "YouTube Music の認証情報は未設定です。"
+      },
+      "howto": {
+        "title": "YouTube Music の認証情報",
+        "lead": "OAuth の環境変数が3つ揃うと OAuth を使います。なければ Cookie のまま動きます。",
+        "oauthTitle": "OAuth",
+        "oauthSteps": {
+          "1": "Google Cloud Console で YouTube Data API v3 を有効にし、種類が TVs and Limited Input devices の OAuth クライアント ID を作る。",
+          "2": "手元のマシンで、そのクライアント ID とシークレットを渡して下のコマンドを実行する。",
+          "3": "表示された URL を開き、コードを入力して許可する。",
+          "4": "3つの環境変数を Coolify に入れて再起動する。ブランドアカウントなら YOUTUBE_MUSIC_AUTH_USER はその番号のまま。"
+        },
+        "cookieTitle": "Cookie",
+        "cookieSteps": {
+          "1": "ログインした状態で music.youtube.com を開く。",
+          "2": "DevTools → Network → 再読み込み → music.youtube.com のリクエストを選ぶ。",
+          "3": "cookie リクエストヘッダーを丸ごとコピーする（SAPISID または __Secure-3PAPISID が必要）。",
+          "4": "YOUTUBE_MUSIC_COOKIE に設定して再起動する。"
+        },
+        "datasyncTitle": "Datasync ID",
+        "datasyncOptional": "任意。未設定ならサーバーが Cookie 経由でホームページから取得します。",
+        "datasyncSteps": {
+          "1": "music.youtube.com で DevTools → Console を開く。",
+          "2": "下のスニペットを実行し、結果をそのままコピーする（値の両側を残す）。",
+          "3": "YOUTUBE_MUSIC_DATASYNC_ID に設定する。ブランドアカウントなら YOUTUBE_MUSIC_AUTH_USER もその番号にする。",
+          "4": "アプリを再起動する。"
+        },
+        "verify": "/api/music を確認: preferredSource が youtube_music で、実トラックと source youtube_music が返ること。"
       }
     },
     "errors": {
@@ -871,9 +934,13 @@
         "name": "HowLongToBeat",
         "description": "ビデオゲームセクションのデータを提供します。"
       },
+      "youtubeMusic": {
+        "name": "YouTube Music",
+        "description": "音楽セクションの優先ソースです。"
+      },
       "spotify": {
         "name": "Spotify",
-        "description": "音楽セクションのデータを提供します。"
+        "description": "音楽セクションのフォールバックソースです。"
       },
       "goodreads": {
         "name": "Goodreads",

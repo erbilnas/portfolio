@@ -7,6 +7,14 @@ import type { SponsoredApp } from "~/types/sponsored-app";
  */
 const sponsoredAppsRaw: SponsoredApp[] = [
   {
+    id: "scripts",
+    brandColor: "#14110e",
+    url: "https://scripts.erbilnas.com/",
+    image: "/sponsored/scripts-icon.png",
+    imageFit: "contain",
+    year: "2026",
+  },
+  {
     id: "skills",
     brandColor: "#141414",
     url: "https://skills.erbilnas.com/",

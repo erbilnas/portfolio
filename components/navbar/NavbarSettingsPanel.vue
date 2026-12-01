@@ -122,6 +122,7 @@ const fontFamilyOptions: {
 
 const providerKeys = [
   "howLongToBeat",
+  "youtubeMusic",
   "spotify",
   "goodreads",
   "rss2json",

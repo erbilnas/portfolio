@@ -104,6 +104,22 @@ const moreBlogPosts = computed(() => {
   return rest.length ? rest : recent.slice(1);
 });
 
+const ytmRecentTracks = computed(() =>
+  (props.metadata.recentTracks ?? []).slice(0, 5),
+);
+
+const ytmOnRepeat = computed(() =>
+  (props.metadata.onRepeat ?? [])
+    .filter((item) => item.plays >= 2)
+    .slice(0, 4),
+);
+
+const ytmRepeatArtists = computed(() =>
+  ytmOnRepeat.value.length
+    ? []
+    : (props.metadata.repeatArtists ?? []).slice(0, 4),
+);
+
 const githubMonthsWithActivity = computed(() =>
   (props.metadata.contributionsByMonth ?? []).filter((m) => m.count > 0),
 );
@@ -211,11 +227,29 @@ const coverTransitionClass = computed(() =>
             :class="[
               'font-semibold tracking-tight text-neutral-950 [text-wrap:balance] dark:text-white',
               card.type === 'music'
-                ? 'line-clamp-3 text-2xl md:text-4xl'
+                ? metadata.trackUrl
+                  ? 'text-2xl md:text-4xl'
+                  : 'line-clamp-3 text-2xl md:text-4xl'
                 : 'text-3xl md:text-5xl',
             ]"
           >
-            {{ metadata.title }}
+            <a
+              v-if="metadata.trackUrl"
+              :href="metadata.trackUrl"
+              :target="isExternalUrl(metadata.trackUrl) ? '_blank' : undefined"
+              :rel="
+                isExternalUrl(metadata.trackUrl)
+                  ? 'noopener noreferrer'
+                  : undefined
+              "
+              class="line-clamp-3 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
+            >
+              {{ metadata.title }}
+              <span class="sr-only">
+                {{ t("currentVibes.cards.youtubeMusic.openTrack") }}
+              </span>
+            </a>
+            <template v-else>{{ metadata.title }}</template>
           </h3>
           <div
             class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-600 dark:text-neutral-300"
@@ -652,8 +686,228 @@ const coverTransitionClass = computed(() =>
           </div>
         </template>
 
-        <!-- Music -->
-        <template v-if="card.type === 'music'">
+        <!-- Music: YouTube Music -->
+        <template
+          v-if="card.type === 'music' && metadata.musicSource === 'youtube_music'"
+        >
+          <div
+            v-if="
+              metadata.likedSongsCount !== undefined ||
+              metadata.trackedPlaysCount ||
+              ytmRecentTracks.length ||
+              ytmOnRepeat.length ||
+              ytmRepeatArtists.length
+            "
+            class="mt-auto flex flex-col gap-6 pt-8"
+          >
+            <dl
+              v-if="
+                metadata.likedSongsCount !== undefined ||
+                metadata.trackedPlaysCount
+              "
+              class="flex flex-wrap gap-x-10 gap-y-4 border-t border-neutral-200 pt-4 dark:border-white/15"
+            >
+              <div
+                v-if="metadata.likedSongsCount !== undefined"
+                class="min-w-[6.5rem]"
+              >
+                <dt
+                  class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400"
+                >
+                  {{ t("currentVibes.cards.youtubeMusic.likedSongs") }}
+                </dt>
+                <dd
+                  class="mt-1 text-xl font-semibold tracking-tight tabular-nums text-neutral-950 dark:text-white"
+                >
+                  {{ metadata.likedSongsCount.toLocaleString() }}
+                </dd>
+              </div>
+              <div
+                v-if="metadata.trackedPlaysCount"
+                class="min-w-[6.5rem]"
+              >
+                <dt
+                  class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400"
+                >
+                  {{ t("currentVibes.cards.youtubeMusic.plays30d") }}
+                </dt>
+                <dd
+                  class="mt-1 text-xl font-semibold tracking-tight tabular-nums text-neutral-950 dark:text-white"
+                >
+                  {{ metadata.trackedPlaysCount.toLocaleString() }}
+                </dd>
+              </div>
+            </dl>
+
+            <div v-if="ytmRecentTracks.length" class="min-w-0">
+              <p
+                class="mb-2 text-[11px] font-medium text-neutral-500 dark:text-neutral-400"
+              >
+                {{ t("currentVibes.cards.youtubeMusic.recentTitle") }}
+              </p>
+              <ul
+                class="flex flex-col border-t border-neutral-200 dark:border-white/15"
+              >
+                <li
+                  v-for="(track, i) in ytmRecentTracks"
+                  :key="track.id || track.url || `${track.name}-${i}`"
+                  class="min-w-0 border-b border-neutral-200 py-2 last:border-b-0 dark:border-white/15"
+                >
+                  <component
+                    :is="track.url ? 'a' : 'div'"
+                    :href="track.url || undefined"
+                    :target="
+                      track.url && isExternalUrl(track.url)
+                        ? '_blank'
+                        : undefined
+                    "
+                    :rel="
+                      track.url && isExternalUrl(track.url)
+                        ? 'noopener noreferrer'
+                        : undefined
+                    "
+                    class="group flex min-w-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
+                  >
+                    <span
+                      class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-md bg-neutral-50 dark:bg-neutral-900"
+                    >
+                      <img
+                        v-if="track.image"
+                        :src="track.image"
+                        alt=""
+                        width="40"
+                        height="40"
+                        class="size-full object-cover"
+                      />
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <span
+                        :class="[
+                          'block truncate text-[13px] font-medium leading-snug text-neutral-950 dark:text-white',
+                          track.url
+                            ? 'underline-offset-4 group-hover:underline'
+                            : '',
+                        ]"
+                      >
+                        {{ track.name }}
+                      </span>
+                      <span
+                        v-if="track.artist"
+                        class="mt-0.5 block truncate text-[11px] text-neutral-500 dark:text-neutral-400"
+                      >
+                        {{ track.artist }}
+                      </span>
+                    </span>
+                    <span
+                      v-if="track.url"
+                      class="shrink-0 text-[11px] text-neutral-500 dark:text-neutral-400"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+                    <span v-if="track.url" class="sr-only">
+                      {{ t("currentVibes.cards.youtubeMusic.openTrack") }}
+                    </span>
+                  </component>
+                </li>
+              </ul>
+            </div>
+
+            <div v-if="ytmOnRepeat.length" class="min-w-0">
+              <p
+                class="mb-2 text-[11px] font-medium text-neutral-500 dark:text-neutral-400"
+              >
+                {{ t("currentVibes.cards.youtubeMusic.onRepeat") }}
+              </p>
+              <ol class="flex flex-col">
+                <li
+                  v-for="(item, i) in ytmOnRepeat"
+                  :key="item.url || `${item.label}-${i}`"
+                  class="flex items-baseline justify-between gap-3 border-b border-neutral-200 py-2.5 last:border-b-0 dark:border-white/15"
+                >
+                  <span class="min-w-0">
+                    <a
+                      v-if="item.url"
+                      :href="item.url"
+                      :target="isExternalUrl(item.url) ? '_blank' : undefined"
+                      :rel="
+                        isExternalUrl(item.url)
+                          ? 'noopener noreferrer'
+                          : undefined
+                      "
+                      class="block truncate text-[13px] font-medium text-neutral-950 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
+                    >
+                      {{ item.label }}
+                    </a>
+                    <span
+                      v-else
+                      class="block truncate text-[13px] font-medium text-neutral-950 dark:text-white"
+                    >
+                      {{ item.label }}
+                    </span>
+                    <span
+                      v-if="item.subtitle"
+                      class="mt-0.5 block truncate text-[11px] text-neutral-500 dark:text-neutral-400"
+                    >
+                      {{ item.subtitle }}
+                    </span>
+                  </span>
+                  <span
+                    class="shrink-0 self-center tabular-nums text-[11px] text-neutral-500 dark:text-neutral-400"
+                  >
+                    <span class="sr-only">
+                      {{
+                        t("currentVibes.cards.youtubeMusic.playCount", {
+                          count: item.plays,
+                        })
+                      }}
+                    </span>
+                    <span aria-hidden="true">{{ item.plays }}×</span>
+                  </span>
+                </li>
+              </ol>
+            </div>
+
+            <div v-else-if="ytmRepeatArtists.length" class="min-w-0">
+              <p
+                class="mb-2 text-[11px] font-medium text-neutral-500 dark:text-neutral-400"
+              >
+                {{ t("currentVibes.cards.youtubeMusic.onRepeatArtists") }}
+              </p>
+              <p
+                class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"
+              >
+                <template
+                  v-for="(artist, i) in ytmRepeatArtists"
+                  :key="artist.label"
+                >
+                  <span
+                    v-if="i > 0"
+                    class="text-neutral-300 dark:text-neutral-600"
+                  >
+                    {{ " · " }}
+                  </span>
+                  {{ artist.label }}
+                  <span
+                    class="ml-1 tabular-nums text-neutral-500 dark:text-neutral-400"
+                  >
+                    <span class="sr-only">
+                      {{
+                        t("currentVibes.cards.youtubeMusic.playCount", {
+                          count: artist.plays,
+                        })
+                      }}
+                    </span>
+                    <span aria-hidden="true">{{ artist.plays }}×</span>
+                  </span>
+                </template>
+              </p>
+            </div>
+          </div>
+        </template>
+
+        <!-- Music: Spotify -->
+        <template v-else-if="card.type === 'music'">
           <div class="flex flex-col gap-6">
             <p
               v-if="!metadata.artist && !metadata.album"

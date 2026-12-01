@@ -74,7 +74,27 @@ export interface SpotifyStats {
   topTracksCount?: number;
   topArtistsCount?: number;
   topGenres?: string[];
-  timeRange?: "short_term" | "medium_term" | "long_term";
+  /** `history` = aggregated from YouTube Music listening history. */
+  timeRange?: "short_term" | "medium_term" | "long_term" | "history";
+}
+
+export type MusicSource = "spotify" | "youtube_music";
+
+/** A recently played YouTube Music row, excluding the featured track. */
+export interface MusicRecentTrack {
+  id?: string;
+  name: string;
+  artist: string;
+  image: string;
+  url?: string;
+}
+
+/** A track played at least twice in the 30-day YouTube Music log. */
+export interface MusicOnRepeatItem {
+  label: string;
+  subtitle?: string;
+  plays: number;
+  url?: string;
 }
 
 export interface MusicPlayerData {
@@ -83,10 +103,22 @@ export interface MusicPlayerData {
   name: string;
   is_playing: boolean;
   stats?: SpotifyStats;
+  /** Direct YouTube Music watch URL when the row has a video id. */
+  url?: string;
+  recentTracks?: MusicRecentTrack[];
+  /** Size of the Liked Music playlist, when the tile reports it. */
+  likedSongsCount?: number;
+  onRepeat?: MusicOnRepeatItem[];
+  /** Plays stored in the 30-day YouTube Music log. */
+  trackedPlaysCount?: number;
+  /** Which backend supplied the current track. */
+  source?: MusicSource;
 }
 
 export interface MusicPlayer {
   player: MusicPlayerData;
+  preferredSource?: MusicSource;
+  is_playing?: boolean;
 }
 
 export interface TraktUserWatchStats {

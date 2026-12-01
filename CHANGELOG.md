@@ -1,3 +1,89 @@
+# [6.12.0-preview.6](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.5...v6.12.0-preview.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **music:** load oauth recents from last played ([b2f60f9](https://github.com/erbilnas/portfolio/commit/b2f60f9202428cb5bc0b8a4f68657618f4050885))
+
+
+### Features
+
+* **music:** add YouTube Music card variant ([b70ff02](https://github.com/erbilnas/portfolio/commit/b70ff02522bc409ab383ce76bd2cdf3be3e0ca27))
+* **music:** add YouTube Music OAuth refresh tokens ([20a02d3](https://github.com/erbilnas/portfolio/commit/20a02d364778d370f68911bdf74e436958221bc6))
+* **music:** persist 30-day youtube music plays ([9fa6edc](https://github.com/erbilnas/portfolio/commit/9fa6edc63c90ec2cc3f7f968cbe24535281fbbe5))
+
+# [6.12.0-preview.6](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.5...v6.12.0-preview.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **music:** load oauth recents from last played ([b2f60f9](https://github.com/erbilnas/portfolio/commit/b2f60f9202428cb5bc0b8a4f68657618f4050885))
+
+
+### Features
+
+* **music:** add YouTube Music OAuth refresh tokens ([20a02d3](https://github.com/erbilnas/portfolio/commit/20a02d364778d370f68911bdf74e436958221bc6))
+* **music:** persist 30-day youtube music plays ([9fa6edc](https://github.com/erbilnas/portfolio/commit/9fa6edc63c90ec2cc3f7f968cbe24535281fbbe5))
+
+# [6.12.0-preview.6](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.5...v6.12.0-preview.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **music:** load oauth recents from last played ([b2f60f9](https://github.com/erbilnas/portfolio/commit/b2f60f9202428cb5bc0b8a4f68657618f4050885))
+
+
+### Features
+
+* **music:** add YouTube Music OAuth refresh tokens ([20a02d3](https://github.com/erbilnas/portfolio/commit/20a02d364778d370f68911bdf74e436958221bc6))
+
+# [6.12.0-preview.6](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.5...v6.12.0-preview.6) (2026-12-01)
+
+
+### Features
+
+* **music:** add YouTube Music OAuth refresh tokens ([20a02d3](https://github.com/erbilnas/portfolio/commit/20a02d364778d370f68911bdf74e436958221bc6))
+
+# [6.12.0-preview.5](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.4...v6.12.0-preview.5) (2026-12-01)
+
+
+### Features
+
+* **welcome:** add a quiet AI mark on Skills ([dfde81b](https://github.com/erbilnas/portfolio/commit/dfde81bd4d651d7ab2e6c606ede1c17d86250719))
+
+# [6.12.0-preview.4](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.3...v6.12.0-preview.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **i18n:** escape howto copy that broke vue-i18n build ([826d66b](https://github.com/erbilnas/portfolio/commit/826d66b0658fa36469842321d18895eb325b4a07))
+
+# [6.12.0-preview.3](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.2...v6.12.0-preview.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **music:** correct YouTube Music SAPISIDHASH session id ([c3aa677](https://github.com/erbilnas/portfolio/commit/c3aa6777dc6994ffc5b7831bcf2749bbcce8e1ca))
+
+# [6.12.0-preview.2](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.1...v6.12.0-preview.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **welcome:** join resume with skills and scripts ([1a8e8ae](https://github.com/erbilnas/portfolio/commit/1a8e8ae5f0d71a68a5ff6c7ef20b9d60055d9876))
+
+
+### Features
+
+* **projects:** add Scripts catalog and hero links ([0b463ed](https://github.com/erbilnas/portfolio/commit/0b463ed330b26496b9dcb563620455be0ef785d5))
+
+# [6.12.0-preview.1](https://github.com/erbilnas/portfolio/compare/v6.11.1...v6.12.0-preview.1) (2026-11-30)
+
+
+### Features
+
+* **music:** add YouTube Music with admin preferred-source toggle ([04f929c](https://github.com/erbilnas/portfolio/commit/04f929ca1a960724f0565580daf6b5c9b207fcbd))
+
 ## [6.11.1](https://github.com/erbilnas/portfolio/compare/v6.11.0...v6.11.1) (2026-11-24)
 
 

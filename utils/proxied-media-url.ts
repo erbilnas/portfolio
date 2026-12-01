@@ -9,11 +9,13 @@ const PROXY_HOSTS = new Set([
   "i.gr-assets.com",
   "images.gr-assets.com",
   "s.gr-assets.com",
+  "i.ytimg.com",
+  "lh3.googleusercontent.com",
 ]);
 
 /**
  * Rewrite remote vibes media to same-origin proxy so canvas / WebGL
- * can load with CORS (HLTB, Spotify, TMDB, Goodreads, etc.).
+ * can load with CORS (HLTB, Spotify, YTM, TMDB, Goodreads, etc.).
  */
 export function proxiedMediaUrl(src: string): string {
   if (!src || src.startsWith("/") || src.startsWith("data:")) return src;
@@ -22,7 +24,9 @@ export function proxiedMediaUrl(src: string): string {
     if (
       PROXY_HOSTS.has(hostname) ||
       hostname.endsWith(".gr-assets.com") ||
-      hostname.endsWith(".scdn.co")
+      hostname.endsWith(".scdn.co") ||
+      hostname.endsWith(".googleusercontent.com") ||
+      hostname.endsWith(".ytimg.com")
     ) {
       return `/api/image-proxy?url=${encodeURIComponent(src)}`;
     }

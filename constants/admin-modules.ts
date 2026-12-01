@@ -10,4 +10,9 @@ export const adminModules: AdminModule[] = [
     path: "/admin/guestbook",
     labelKey: "admin.modules.guestbook",
   },
+  {
+    id: "music",
+    path: "/admin/music",
+    labelKey: "admin.modules.music",
+  },
 ];
