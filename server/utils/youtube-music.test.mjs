@@ -9,11 +9,15 @@ import {
   recordYoutubeMusicSnapshot,
 } from "./youtube-music-history.ts";
 import {
+  buildYoutubeMusicOnRepeat,
   buildYoutubeMusicStatsFromHistory,
   fetchYoutubeMusicFromConfig,
   parseDatasyncId,
+  parseLikedSongsCount,
+  parseSongCount,
   parseYoutubeMusicHistory,
   parseYoutubeMusicHistoryTracks,
+  recentYoutubeMusicTracks,
   resetYoutubeMusicAuthState,
   sapisidAuthorization,
   youtubeMusicAuthMode,
@@ -856,6 +860,169 @@ await run("accumulates in memory when site storage is unavailable", async () => 
   );
   assert.equal(playsNamed(replay, "B"), 2);
   assert.equal(playsNamed(replay, "A"), 1);
+});
+
+function likedMusicBrowse(songLine) {
+  const body = structuredClone(lastPlayed);
+  const tile =
+    body.contents.sectionListRenderer.contents[0].gridRenderer.items[0]
+      .tileRenderer;
+  tile.metadata.tileMetadataRenderer.lines = [
+    {
+      lineRenderer: {
+        items: [
+          { lineItemRenderer: { text: { simpleText: "Auto playlist" } } },
+          { lineItemRenderer: { text: { simpleText: " • " } } },
+          { lineItemRenderer: { text: { simpleText: "Ada Lovelace" } } },
+          { lineItemRenderer: { text: { simpleText: " • " } } },
+          { lineItemRenderer: { text: { simpleText: songLine } } },
+        ],
+      },
+    },
+  ];
+  return body;
+}
+
+await run("parses liked song counts without a hardcoded account name", async () => {
+  assert.equal(
+    parseSongCount("Auto playlist • Erbil Nas • 4,278 songs"),
+    4278,
+  );
+  assert.equal(parseSongCount("1 song"), 1);
+  assert.equal(parseSongCount("12,345,678 songs"), 12345678);
+  assert.equal(parseSongCount("4 278 songs"), 4278);
+  assert.equal(parseSongCount("2 songs, then 4,278 songs"), 4278);
+  assert.equal(parseSongCount("34 views"), undefined);
+  assert.equal(parseSongCount("4,278"), undefined);
+
+  const withCount = likedMusicBrowse("4,278 songs");
+  assert.equal(parseLikedSongsCount(withCount), 4278);
+  assert.equal(parseLikedSongsCount(likedMusicBrowse("1 song")), 1);
+
+  const missingTile = structuredClone(lastPlayed);
+  missingTile.contents.sectionListRenderer.contents[0].gridRenderer.items.shift();
+  assert.equal(parseLikedSongsCount(missingTile), undefined);
+  assert.equal(parseLikedSongsCount(lastPlayed), undefined);
+  assert.equal(parseLikedSongsCount({}), undefined);
+});
+
+await run("recent tracks skip the featured row and playlist tiles", async () => {
+  const parsed = parseYoutubeMusicHistoryTracks(lastPlayed);
+  const recent = recentYoutubeMusicTracks(parsed);
+  assert.equal(recent.length, 1);
+  assert.equal(recent[0].name, "Numb");
+  assert.equal(recent[0].artist, "Linkin Park");
+  assert.equal(recent[0].id, "kXYiU_JCYtU");
+  assert.equal(recent[0].url, "https://music.youtube.com/watch?v=kXYiU_JCYtU");
+  assert.match(recent[0].image, /kXYiU_JCYtU/);
+  assert.equal(
+    recent.some((track) => track.name === "The Fall of Feathers" || track.name === "Liked Music"),
+    false,
+  );
+
+  const hero = {
+    name: "Hero",
+    artist: "A",
+    album: { name: "", image: "https://i.ytimg.com/vi/hero/hqdefault.jpg" },
+    is_playing: false,
+    id: "aaaaaaaaaaa",
+    videoId: "aaaaaaaaaaa",
+    url: "https://music.youtube.com/watch?v=aaaaaaaaaaa",
+  };
+  const rows = [hero];
+  for (let i = 0; i < 9; i += 1) {
+    const id = `bbbbbbbbbb${i}`.slice(0, 11);
+    rows.push({
+      name: i === 3 ? "Hero" : `Track ${i}`,
+      artist: i === 3 ? "A" : `Artist ${i}`,
+      album: { name: "", image: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` },
+      is_playing: false,
+      id,
+      videoId: id,
+    });
+  }
+  const capped = recentYoutubeMusicTracks(rows);
+  assert.equal(capped.length, 8);
+  assert.equal(
+    capped.some((track) => track.name === "Hero"),
+    false,
+  );
+  assert.equal(capped[0].name, "Track 0");
+  assert.equal(capped[0].url, "https://music.youtube.com/watch?v=bbbbbbbbbb0");
+});
+
+await run("on repeat keeps tracks played at least twice", async () => {
+  const now = 1_700_000_000_000;
+  const play = (key, name, artist, playedAt) => ({
+    key,
+    name,
+    artist,
+    albumName: "",
+    playedAt,
+  });
+  const summary = buildYoutubeMusicOnRepeat(
+    [
+      play("99TlTdIPjC0", "The Fall of Feathers", "Martin Rubashov", now - 3_000),
+      play("99TlTdIPjC0", "The Fall of Feathers", "Martin Rubashov", now - 2_000),
+      play("99TlTdIPjC0", "The Fall of Feathers", "Martin Rubashov", now - 1_000),
+      play("kXYiU_JCYtU", "Numb", "Linkin Park", now - 500),
+      play("wonderwall::oasis", "Wonderwall", "Oasis", now - 400),
+      play("wonderwall::oasis", "Wonderwall", "Oasis", now - 300),
+      play("oldtrackkey", "Old", "Old", now - YOUTUBE_MUSIC_HISTORY_WINDOW_MS - 5),
+    ],
+    now,
+  );
+  assert.equal(summary.trackedPlaysCount, 6);
+  assert.equal(summary.onRepeat.length, 2);
+  assert.equal(summary.onRepeat[0].label, "The Fall of Feathers");
+  assert.equal(summary.onRepeat[0].subtitle, "Martin Rubashov");
+  assert.equal(summary.onRepeat[0].plays, 3);
+  assert.equal(
+    summary.onRepeat[0].url,
+    "https://music.youtube.com/watch?v=99TlTdIPjC0",
+  );
+  assert.equal(summary.onRepeat[1].label, "Wonderwall");
+  assert.equal(summary.onRepeat[1].plays, 2);
+  assert.equal(summary.onRepeat[1].url, undefined);
+  assert.equal(
+    summary.onRepeat.some((item) => item.label === "Numb" || item.plays < 2),
+    false,
+  );
+
+  const singles = buildYoutubeMusicOnRepeat(
+    [play("kXYiU_JCYtU", "Numb", "Linkin Park", now)],
+    now,
+  );
+  assert.equal(singles.onRepeat.length, 0);
+  assert.equal(singles.trackedPlaysCount, 1);
+});
+
+await run("payload includes liked count, recent tracks, and history stats", async () => {
+  const fetch = async (url) => {
+    if (String(url).includes("oauth2.googleapis.com/token")) {
+      return tokenResponse("liked-tok");
+    }
+    return jsonResponse(200, likedMusicBrowse("4,278 songs"));
+  };
+
+  const result = await fetchYoutubeMusicFromConfig(oauthConfig(), {
+    fetch,
+    now: () => 1_700_000_000_000,
+  });
+  assert.equal(result?.likedSongsCount, 4278);
+  assert.equal(result?.name, "The Fall of Feathers");
+  assert.equal(result?.url, "https://music.youtube.com/watch?v=99TlTdIPjC0");
+  assert.equal(result?.recentTracks?.length, 1);
+  assert.equal(result?.recentTracks?.[0]?.name, "Numb");
+  assert.equal(result?.recentTracks?.[0]?.id, "kXYiU_JCYtU");
+  assert.equal(
+    result?.recentTracks?.[0]?.url,
+    "https://music.youtube.com/watch?v=kXYiU_JCYtU",
+  );
+  assert.equal(result?.onRepeat, undefined);
+  assert.equal(result?.trackedPlaysCount, 2);
+  assert.equal(result?.stats?.timeRange, "history");
+  assert.ok(result?.stats?.topTracksByMonth?.length);
 });
 
 console.log("youtube-music: ok");

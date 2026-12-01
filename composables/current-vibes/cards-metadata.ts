@@ -4,7 +4,10 @@ import type {
   GoodreadsBook,
   HLTBStats,
   MediumPost,
+  MusicOnRepeatItem,
   MusicPlayerData,
+  MusicRecentTrack,
+  MusicSource,
   SingleGameDetail,
   TraktWatchedDetail,
 } from "~/types/current-vibes";
@@ -51,6 +54,15 @@ export interface CardMetadata {
   topArtistsCount?: number;
   topGenres?: string[];
   listeningPeriod?: string;
+  musicSource?: MusicSource;
+  /** YouTube Music watch URL for the featured track. */
+  trackUrl?: string;
+  recentTracks?: MusicRecentTrack[];
+  likedSongsCount?: number;
+  onRepeat?: MusicOnRepeatItem[];
+  trackedPlaysCount?: number;
+  /** Artists played at least twice when no single track has repeated yet. */
+  repeatArtists?: { label: string; plays: number }[];
   // Blog specific
   readTime?: number;
   publishedDate?: string;
@@ -269,11 +281,20 @@ export const useCardsMetadata = () => {
         }
         case "music": {
           const player = card.data as MusicPlayerData;
-          const visitUrl =
-            (player?.source === "youtube_music"
+          const musicSource: MusicSource | undefined =
+            player?.source === "youtube_music" || player?.source === "spotify"
+              ? player.source
+              : undefined;
+          const profileUrl =
+            (musicSource === "youtube_music"
               ? appConfig.socialLinks.youtubeMusic ||
                 appConfig.socialLinks.youtube
               : appConfig.socialLinks.spotify) || undefined;
+          const trackUrl =
+            musicSource === "youtube_music" && player?.url?.trim()
+              ? player.url.trim()
+              : undefined;
+          const visitUrl = trackUrl || profileUrl;
           const stats = player?.stats;
           const hasStats =
             (stats?.topArtistsByMonth?.length ?? 0) > 0 ||
@@ -281,6 +302,16 @@ export const useCardsMetadata = () => {
             (stats?.topGenres?.length ?? 0) > 0 ||
             stats?.topTracksCount !== undefined;
           const periodKey = stats?.timeRange ?? "short_term";
+          const repeatArtists =
+            musicSource === "youtube_music" && stats?.timeRange === "history"
+              ? (stats.topArtistsByMonth ?? [])
+                  .filter((item) => (item.popularity ?? 0) >= 2)
+                  .slice(0, 4)
+                  .map((item) => ({
+                    label: item.label,
+                    plays: item.popularity ?? 0,
+                  }))
+              : [];
           return {
             title: player?.name || t("currentVibes.cards.music.noSongPlaying"),
             category: player?.is_playing
@@ -291,6 +322,28 @@ export const useCardsMetadata = () => {
             album: player?.album?.name,
             isPlaying: !!player?.is_playing,
             visitUrl,
+            musicSource,
+            trackUrl,
+            recentTracks:
+              musicSource === "youtube_music"
+                ? (player?.recentTracks ?? []).slice(0, 8).map((track) => ({
+                    ...track,
+                    image: proxiedMediaUrl(track.image || ""),
+                  }))
+                : undefined,
+            likedSongsCount:
+              musicSource === "youtube_music"
+                ? player?.likedSongsCount
+                : undefined,
+            onRepeat:
+              musicSource === "youtube_music"
+                ? (player?.onRepeat ?? []).filter((item) => item.plays >= 2)
+                : undefined,
+            trackedPlaysCount:
+              musicSource === "youtube_music"
+                ? player?.trackedPlaysCount
+                : undefined,
+            repeatArtists: repeatArtists.length ? repeatArtists : undefined,
             topArtistsByMonth: stats?.topArtistsByMonth ?? [],
             topTracksByMonth: stats?.topTracksByMonth ?? [],
             topTracksCount: stats?.topTracksCount,

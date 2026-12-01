@@ -30,7 +30,7 @@ async function buildMusicPlayer(
 
   const bySource: Record<MusicSource, MusicPlayerData | null> = {
     youtube_music: ytm
-      ? withSource(
+        ? withSource(
           {
             name: ytm.name,
             artist: ytm.artist,
@@ -38,6 +38,17 @@ async function buildMusicPlayer(
             is_playing: false,
             // Prefer YTM history charts; fall back to Spotify tops if history is thin.
             stats: ytm.stats ?? spotify?.stats,
+            ...(ytm.url ? { url: ytm.url } : {}),
+            ...(ytm.recentTracks?.length
+              ? { recentTracks: ytm.recentTracks }
+              : {}),
+            ...(ytm.likedSongsCount !== undefined
+              ? { likedSongsCount: ytm.likedSongsCount }
+              : {}),
+            ...(ytm.onRepeat?.length ? { onRepeat: ytm.onRepeat } : {}),
+            ...(ytm.trackedPlaysCount !== undefined
+              ? { trackedPlaysCount: ytm.trackedPlaysCount }
+              : {}),
           },
           "youtube_music",
         )

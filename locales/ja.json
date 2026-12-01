@@ -707,6 +707,15 @@
         "lastPlayed": "最近再生した曲",
         "emptyHint": "いま再生中の曲はありません。今月のお気に入りはこちら。"
       },
+      "youtubeMusic": {
+        "likedSongs": "高評価の曲",
+        "plays30d": "30日間の再生",
+        "recentTitle": "最近再生した曲",
+        "onRepeat": "リピート",
+        "onRepeatArtists": "繰り返し聴いたアーティスト",
+        "playCount": "{count}回再生",
+        "openTrack": "YouTube Musicで開く"
+      },
       "blog": {
         "defaultTitle": "ブログ記事",
         "latestPost": "最新記事",

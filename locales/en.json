@@ -707,6 +707,15 @@
         "lastPlayed": "Last played",
         "emptyHint": "Nothing playing right now. Here are this month's favorites."
       },
+      "youtubeMusic": {
+        "likedSongs": "Liked songs",
+        "plays30d": "30-day plays",
+        "recentTitle": "Recently played",
+        "onRepeat": "On repeat",
+        "onRepeatArtists": "Artists on repeat",
+        "playCount": "{count} plays",
+        "openTrack": "Open on YouTube Music"
+      },
       "blog": {
         "defaultTitle": "Blog Post",
         "latestPost": "Latest post",

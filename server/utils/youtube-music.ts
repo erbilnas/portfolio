@@ -1,12 +1,18 @@
 import { createHash } from "node:crypto";
 import { Agent, fetch as undiciFetch } from "undici";
-import type { SpotifyStats } from "~/types/current-vibes";
+import type {
+  MusicOnRepeatItem,
+  MusicRecentTrack,
+  SpotifyStats,
+} from "~/types/current-vibes";
 import {
   buildYoutubeMusicStatsFromPlays,
   emptyYoutubeMusicHistoryState,
   ingestYoutubeMusicSnapshot,
   recordYoutubeMusicSnapshot,
   resetYoutubeMusicHistoryState,
+  type StoredYoutubeMusicPlay,
+  YOUTUBE_MUSIC_HISTORY_WINDOW_MS,
 } from "./youtube-music-history";
 
 const YTM_ORIGIN = "https://music.youtube.com";
@@ -51,6 +57,10 @@ export interface YoutubeMusicTrack {
 
 export interface YoutubeMusicPayload extends YoutubeMusicTrack {
   stats?: SpotifyStats;
+  recentTracks?: MusicRecentTrack[];
+  likedSongsCount?: number;
+  onRepeat?: MusicOnRepeatItem[];
+  trackedPlaysCount?: number;
 }
 
 export interface YoutubeMusicConfig {
@@ -529,6 +539,189 @@ export function parseYoutubeMusicHistory(
   return parseHistoryTracks(data)[0] ?? null;
 }
 
+const RECENT_TRACK_LIMIT = 8;
+const ON_REPEAT_LIMIT = 5;
+const ON_REPEAT_MIN_PLAYS = 2;
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+function normalizeTrackPart(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function watchUrlForId(id: string | undefined): string | undefined {
+  const videoId = id?.trim() ?? "";
+  if (!VIDEO_ID.test(videoId)) return undefined;
+  return `${YTM_ORIGIN}/watch?v=${encodeURIComponent(videoId)}`;
+}
+
+function watchUrlForTrack(track: YoutubeMusicTrack): string | undefined {
+  return track.url || watchUrlForId(track.videoId || track.id);
+}
+
+function sameTrack(a: YoutubeMusicTrack, b: YoutubeMusicTrack): boolean {
+  const aId = a.videoId || a.id;
+  const bId = b.videoId || b.id;
+  if (aId && bId && aId === bId) return true;
+  const name = normalizeTrackPart(a.name);
+  return (
+    name.length > 0 &&
+    name === normalizeTrackPart(b.name) &&
+    normalizeTrackPart(a.artist) === normalizeTrackPart(b.artist)
+  );
+}
+
+/** Tracks after the featured row, so the hero is not listed again. */
+export function recentYoutubeMusicTracks(
+  tracks: YoutubeMusicTrack[],
+  limit = RECENT_TRACK_LIMIT,
+): MusicRecentTrack[] {
+  const featured = tracks[0];
+  if (!featured) return [];
+  const recent: MusicRecentTrack[] = [];
+  for (const track of tracks.slice(1)) {
+    if (sameTrack(track, featured) || !track.name.trim()) continue;
+    const id = (track.videoId || track.id)?.trim();
+    const url = watchUrlForTrack(track);
+    recent.push({
+      ...(id ? { id } : {}),
+      name: track.name.trim(),
+      artist: track.artist.trim(),
+      image: track.albumArt || track.album.image || "",
+      ...(url ? { url } : {}),
+    });
+    if (recent.length >= limit) break;
+  }
+  return recent;
+}
+
+function collectStrings(node: unknown, out: string[] = []): string[] {
+  if (typeof node === "string") {
+    const text = node.trim();
+    if (text) out.push(text);
+    return out;
+  }
+  if (!node || typeof node !== "object") return out;
+  if (Array.isArray(node)) {
+    for (const item of node) collectStrings(item, out);
+    return out;
+  }
+  for (const value of Object.values(node as Record<string, unknown>)) {
+    collectStrings(value, out);
+  }
+  return out;
+}
+
+/** "4,278 songs" / "1 song" → integer. The last count wins. Ignores the account name. */
+export function parseSongCount(text: string): number | undefined {
+  const matches = text.matchAll(/(\d[\d.,\s\u00a0\u202f]*)\s+songs?\b/gi);
+  let last: number | undefined;
+  for (const match of matches) {
+    const digits = match[1]?.replace(/\D/g, "") ?? "";
+    if (!digits) continue;
+    const value = Number(digits);
+    if (Number.isSafeInteger(value)) last = value;
+  }
+  return last;
+}
+
+/**
+ * Song count from the Liked Music playlist tile in FEmusic_last_played.
+ * Song tiles have a watch id and are ignored.
+ */
+export function parseLikedSongsCount(data: unknown): number | undefined {
+  for (const tile of collectByKey(data, "tileRenderer")) {
+    const metadata = (
+      tile.metadata as { tileMetadataRenderer?: Record<string, unknown> } | undefined
+    )?.tileMetadataRenderer;
+    const title = textOf(metadata?.title);
+    if (!/^liked music$/i.test(title)) continue;
+    const count = parseSongCount(collectStrings(metadata?.lines ?? tile).join(" "));
+    if (count !== undefined) return count;
+  }
+  return undefined;
+}
+
+/** Repeated tracks from the 30-day log. One-play rows are left out. */
+export function buildYoutubeMusicOnRepeat(
+  plays: StoredYoutubeMusicPlay[],
+  nowMs = Date.now(),
+  limit = ON_REPEAT_LIMIT,
+): { onRepeat: MusicOnRepeatItem[]; trackedPlaysCount: number } {
+  const cutoff = nowMs - YOUTUBE_MUSIC_HISTORY_WINDOW_MS;
+  const recent = plays.filter(
+    (play) => Number.isFinite(play.playedAt) && play.playedAt >= cutoff,
+  );
+  const songs = new Map<
+    string,
+    { label: string; subtitle?: string; plays: number; latest: number; url?: string }
+  >();
+
+  for (const play of recent) {
+    const label = play.name.trim();
+    if (!label) continue;
+    const subtitle = play.artist.trim() || undefined;
+    const url = watchUrlForId(play.key);
+    const prev = songs.get(play.key);
+    if (!prev) {
+      songs.set(play.key, {
+        label,
+        subtitle,
+        plays: 1,
+        latest: play.playedAt,
+        url,
+      });
+      continue;
+    }
+    prev.plays += 1;
+    if (play.playedAt >= prev.latest) {
+      prev.latest = play.playedAt;
+      prev.label = label;
+      if (subtitle) prev.subtitle = subtitle;
+      if (url) prev.url = url;
+    }
+  }
+
+  const onRepeat = [...songs.values()]
+    .filter((row) => row.plays >= ON_REPEAT_MIN_PLAYS)
+    .sort((a, b) => {
+      if (b.plays !== a.plays) return b.plays - a.plays;
+      if (b.latest !== a.latest) return b.latest - a.latest;
+      return a.label.localeCompare(b.label, undefined, { sensitivity: "base" });
+    })
+    .slice(0, limit)
+    .map((row) => ({
+      label: row.label,
+      ...(row.subtitle ? { subtitle: row.subtitle } : {}),
+      plays: row.plays,
+      ...(row.url ? { url: row.url } : {}),
+    }));
+
+  return { onRepeat, trackedPlaysCount: recent.length };
+}
+
+function decoratePayload(
+  track: YoutubeMusicTrack,
+  tracks: YoutubeMusicTrack[],
+  browseData: unknown,
+  plays: StoredYoutubeMusicPlay[],
+  nowMs: number,
+  stats: SpotifyStats | undefined,
+): YoutubeMusicPayload {
+  const recentTracks = recentYoutubeMusicTracks(tracks);
+  const likedSongsCount = parseLikedSongsCount(browseData);
+  const { onRepeat, trackedPlaysCount } = buildYoutubeMusicOnRepeat(plays, nowMs);
+  const url = watchUrlForTrack(track);
+  return {
+    ...track,
+    ...(url ? { url } : {}),
+    ...(stats ? { stats } : {}),
+    ...(recentTracks.length ? { recentTracks } : {}),
+    ...(likedSongsCount !== undefined ? { likedSongsCount } : {}),
+    ...(onRepeat.length ? { onRepeat } : {}),
+    trackedPlaysCount,
+  };
+}
+
 /**
  * One-shot chart for a single list. Production fetches go through
  * `ingestYoutubeMusicSnapshot` so counts survive across requests.
@@ -767,6 +960,7 @@ async function browseMusicHistoryOauth(
 
 async function payloadFromTracks(
   tracks: YoutubeMusicTrack[],
+  browseData: unknown,
   nowMs: number,
 ): Promise<YoutubeMusicPayload | null> {
   const track = tracks[0];
@@ -774,16 +968,29 @@ async function payloadFromTracks(
 
   try {
     const history = await ingestYoutubeMusicSnapshot(tracks, nowMs);
-    return {
-      ...track,
-      stats: buildYoutubeMusicStatsFromPlays(history.plays, nowMs),
-    };
+    return decoratePayload(
+      track,
+      tracks,
+      browseData,
+      history.plays,
+      nowMs,
+      buildYoutubeMusicStatsFromPlays(history.plays, nowMs),
+    );
   } catch (err) {
     console.error("[YouTube Music] Could not record play history:", err);
-    return {
-      ...track,
-      stats: buildYoutubeMusicStatsFromHistory(tracks, 8, nowMs),
-    };
+    const seeded = recordYoutubeMusicSnapshot(
+      emptyYoutubeMusicHistoryState(),
+      tracks,
+      nowMs,
+    );
+    return decoratePayload(
+      track,
+      tracks,
+      browseData,
+      seeded.plays,
+      nowMs,
+      buildYoutubeMusicStatsFromPlays(seeded.plays, nowMs),
+    );
   }
 }
 
@@ -818,7 +1025,7 @@ async function fetchViaOauth(
     );
     return null;
   }
-  return payloadFromTracks(tracks, now());
+  return payloadFromTracks(tracks, result.data, now());
 }
 
 async function fetchViaCookie(
@@ -891,7 +1098,7 @@ async function fetchViaCookie(
       );
       continue;
     }
-    return payloadFromTracks(tracks, now());
+    return payloadFromTracks(tracks, result.data, now());
   }
 
   if (lastStatus) {
@@ -934,6 +1141,13 @@ export async function fetchYoutubeMusic(): Promise<YoutubeMusicPayload | null> {
 export async function fetchYoutubeMusicLastTrack(): Promise<YoutubeMusicTrack | null> {
   const payload = await fetchYoutubeMusic();
   if (!payload) return null;
-  const { stats: _stats, ...track } = payload;
+  const {
+    stats: _stats,
+    recentTracks: _recentTracks,
+    likedSongsCount: _likedSongsCount,
+    onRepeat: _onRepeat,
+    trackedPlaysCount: _trackedPlaysCount,
+    ...track
+  } = payload;
   return track;
 }
