@@ -857,7 +857,27 @@
       "preferred": "Preferred source",
       "youtubeMusic": "YouTube Music",
       "spotify": "Spotify",
-      "hint": "YouTube Music uses listening history from your browser cookie for the last track and top artist/track charts. Genres and live now-playing still need Spotify when that source wins."
+      "hint": "YouTube Music uses listening history from your browser cookie for the last track and top artist/track charts. Genres and live now-playing still need Spotify when that source wins.",
+      "howto": {
+        "title": "Refresh YouTube Music credentials",
+        "lead": "When history stops updating, replace the Coolify env vars below and restart the app.",
+        "cookieTitle": "Cookie",
+        "cookieSteps": {
+          "1": "Open music.youtube.com while signed in.",
+          "2": "DevTools → Network → reload → pick a music.youtube.com request.",
+          "3": "Copy the full cookie request header (must include SAPISID or __Secure-3PAPISID).",
+          "4": "Set it as YOUTUBE_MUSIC_COOKIE, then restart."
+        },
+        "datasyncTitle": "Datasync ID",
+        "datasyncOptional": "Optional. If unset, the server reads it from the homepage via the cookie.",
+        "datasyncSteps": {
+          "1": "On music.youtube.com, open DevTools → Console.",
+          "2": "Run the snippet below and copy the full result (keep both sides of ||).",
+          "3": "Set it as YOUTUBE_MUSIC_DATASYNC_ID. For a brand account, also set YOUTUBE_MUSIC_AUTH_USER to that account index.",
+          "4": "Restart the app."
+        },
+        "verify": "Check /api/music: preferredSource should be youtube_music with a real track and source youtube_music."
+      }
     },
     "errors": {
       "forbidden": "That GitHub account is not allowed.",
