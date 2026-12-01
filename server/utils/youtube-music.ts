@@ -10,23 +10,18 @@ const YTM_BROWSE_URL =
  * Google project, and the gateway answers 400 INVALID_ARGUMENT.
  * ytmusicapi appends the key only for browser cookies.
  */
-const YTM_BROWSE_OAUTH_URL =
-  "https://music.youtube.com/youtubei/v1/browse?alt=json";
 const OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token";
-/** Public WEB_REMIX client key used by YouTube Music web. */
+/** Public WEB_REMIX client key used by YouTube Music web. Cookie auth only. */
 const YTM_API_KEY = "AIzaSyC9XL3ZjWTdVeqN_tDtsVXjUldugfkq4A";
 const DEFAULT_UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36";
 const CLIENT_VERSION = "1.20261124.13.00";
 /**
- * TVHTML5 still accepts OAuth bearer tokens (ytmusicapi #813, bkanuka
- * oauth-tv-client, client version bumped 2025-09-23). WEB_REMIX is what
- * serves FEmusic_history in the web shape. A dummy bearer on 2026-12-01
- * reached the auth check (401) for both clients, so history tries WEB_REMIX
- * first and TVHTML5 when that browse does not return tracks.
+ * TV limited-input OAuth tokens get 400 INVALID_ARGUMENT for
+ * FEmusic_history on WEB_REMIX and TVHTML5. TVHTML5 + FEmusic_last_played
+ * returns recently played tracks. Cookie sessions stay on WEB_REMIX history.
  */
 const TV_CLIENT_VERSION = "7.20250923.13.00";
-const TV_USER_AGENT = "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version";
 const OAUTH_USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:88.0) Gecko/20100101 Firefox/88.0 Cobalt/Version";
 const STATS_LIMIT = 8;
@@ -40,6 +35,12 @@ export interface YoutubeMusicTrack {
   artist: string;
   album: { name: string; image: string };
   is_playing: false;
+  /** Playable YouTube video id. Absent on cookie history rows. */
+  id?: string;
+  videoId?: string;
+  title?: string;
+  albumArt?: string;
+  url?: string;
 }
 
 export interface YoutubeMusicPayload extends YoutubeMusicTrack {
@@ -263,9 +264,21 @@ function textOf(node: unknown): string {
 
 function lastThumbnailUrl(thumbs: unknown): string {
   if (!Array.isArray(thumbs) || !thumbs.length) return "";
-  const last = thumbs[thumbs.length - 1] as { url?: string } | undefined;
+  let bestIndex = -1;
+  let bestArea = 0;
+  for (let index = 0; index < thumbs.length; index++) {
+    const thumb = thumbs[index] as { width?: number; height?: number };
+    const area = (Number(thumb?.width) || 0) * (Number(thumb?.height) || 0);
+    if (area > 0 && area >= bestArea) {
+      bestArea = area;
+      bestIndex = index;
+    }
+  }
+  const chosen = thumbs[bestIndex >= 0 ? bestIndex : thumbs.length - 1] as
+    | { url?: string }
+    | undefined;
   const first = thumbs[0] as { url?: string } | undefined;
-  return last?.url || first?.url || "";
+  return chosen?.url || first?.url || "";
 }
 
 function parseFlexColumns(renderer: Record<string, unknown>): {
@@ -367,16 +380,20 @@ function lineParts(line: unknown): string[] {
     .filter((text) => text && text !== "•" && text !== "·");
 }
 
+function tileVideoId(tile: Record<string, unknown>): string {
+  const command = tile.onSelectCommand as
+    | { watchEndpoint?: { videoId?: unknown } }
+    | undefined;
+  const videoId = command?.watchEndpoint?.videoId;
+  return typeof videoId === "string" ? videoId.trim() : "";
+}
+
 function trackFromTvTile(
   tile: Record<string, unknown>,
 ): YoutubeMusicTrack | null {
-  const contentType = String(tile.contentType ?? "");
-  if (
-    contentType === "TILE_CONTENT_TYPE_PLAYLIST" ||
-    contentType === "TILE_CONTENT_TYPE_CHANNEL"
-  ) {
-    return null;
-  }
+  // Playlists such as "Liked Music" have no watchEndpoint.videoId.
+  const videoId = tileVideoId(tile);
+  if (!videoId) return null;
 
   const metadata = (
     tile.metadata as { tileMetadataRenderer?: Record<string, unknown> } | undefined
@@ -391,23 +408,25 @@ function trackFromTvTile(
   if (!name) return null;
 
   const lines = Array.isArray(header.lines) ? header.lines : [];
-  let artist = "";
-  for (const line of lines) {
-    const parts = lineParts(line).filter((part) => !/^\d+:\d{2}$/.test(part));
-    if (parts.length) {
-      artist = parts[0] ?? "";
-      break;
-    }
-  }
+  const artist = lineParts(lines[0])
+    .filter((part) => !/^\d+:\d{2}$/.test(part))
+    .join(" ")
+    .trim();
 
   const tileHeader = (
     tile.header as { tileHeaderRenderer?: { thumbnail?: { thumbnails?: unknown } } } | undefined
   )?.tileHeaderRenderer;
   const image = lastThumbnailUrl(tileHeader?.thumbnail?.thumbnails);
+  const url = `${YTM_ORIGIN}/watch?v=${encodeURIComponent(videoId)}`;
 
   return {
+    id: videoId,
+    videoId,
     name,
+    title: name,
     artist,
+    albumArt: image,
+    url,
     album: { name: "", image },
     is_playing: false,
   };
@@ -458,20 +477,43 @@ function trackFromLockup(
   };
 }
 
+function dedupeByVideoId(tracks: YoutubeMusicTrack[]): YoutubeMusicTrack[] {
+  const seen = new Set<string>();
+  const unique: YoutubeMusicTrack[] = [];
+  for (const track of tracks) {
+    const videoId = track.videoId;
+    if (videoId) {
+      if (seen.has(videoId)) continue;
+      seen.add(videoId);
+    }
+    unique.push(track);
+  }
+  return unique;
+}
+
 function parseHistoryTracks(data: unknown): YoutubeMusicTrack[] {
   const web = collectByKey(data, "musicResponsiveListItemRenderer")
     .map(trackFromWebRenderer)
     .filter((track): track is YoutubeMusicTrack => track !== null);
   if (web.length) return web;
 
-  const tiles = collectByKey(data, "tileRenderer")
-    .map(trackFromTvTile)
-    .filter((track): track is YoutubeMusicTrack => track !== null);
+  const tiles = dedupeByVideoId(
+    collectByKey(data, "tileRenderer")
+      .map(trackFromTvTile)
+      .filter((track): track is YoutubeMusicTrack => track !== null),
+  );
   if (tiles.length) return tiles;
 
   return collectByKey(data, "lockupViewModel")
     .map(trackFromLockup)
     .filter((track): track is YoutubeMusicTrack => track !== null);
+}
+
+/** Full history/last-played list. Production uses fetchYoutubeMusic. */
+export function parseYoutubeMusicHistoryTracks(
+  data: unknown,
+): YoutubeMusicTrack[] {
+  return parseHistoryTracks(data);
 }
 
 /** Exposed for a tiny self-check; production uses fetchYoutubeMusic. */
@@ -601,38 +643,6 @@ async function browseMusicHistory(
   return { ok: true, status: response.status, data: await response.json() };
 }
 
-function webRemixVersion(nowMs: number): string {
-  const date = new Date(nowMs);
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  return `1.${year}${month}${day}.01.00`;
-}
-
-interface OauthClient {
-  label: "WEB_REMIX" | "TVHTML5";
-  clientName: "WEB_REMIX" | "TVHTML5";
-  clientVersion: string;
-  userAgent: string;
-}
-
-function oauthClients(nowMs: number): OauthClient[] {
-  return [
-    {
-      label: "WEB_REMIX",
-      clientName: "WEB_REMIX",
-      clientVersion: webRemixVersion(nowMs),
-      userAgent: DEFAULT_UA,
-    },
-    {
-      label: "TVHTML5",
-      clientName: "TVHTML5",
-      clientVersion: TV_CLIENT_VERSION,
-      userAgent: TV_USER_AGENT,
-    },
-  ];
-}
-
 async function readJsonObject(
   response: { json: () => Promise<unknown> },
 ): Promise<Record<string, unknown>> {
@@ -752,19 +762,24 @@ async function getOauthAccessToken(
 }
 
 async function browseMusicHistoryOauth(
-  client: OauthClient,
   accessToken: string,
   config: ResolvedYoutubeMusicConfig,
   fetchImpl: YoutubeMusicFetch,
   nowMs: number,
 ): Promise<BrowseResult> {
   const session = parseDatasyncId(config.datasyncId);
-  const userContext: Record<string, string> = {};
+  const context: Record<string, unknown> = {
+    client: {
+      clientName: "TVHTML5",
+      clientVersion: TV_CLIENT_VERSION,
+      hl: "en",
+    },
+  };
   if (session.delegatedSessionId) {
-    userContext.onBehalfOfUser = session.delegatedSessionId;
+    context.user = { onBehalfOfUser: session.delegatedSessionId };
   }
 
-  const response = await fetchImpl(YTM_BROWSE_OAUTH_URL, {
+  const response = await fetchImpl(YTM_BROWSE_URL, {
     dispatcher: ytmAgent,
     method: "POST",
     headers: {
@@ -774,20 +789,12 @@ async function browseMusicHistoryOauth(
       Origin: YTM_ORIGIN,
       "X-Goog-Request-Time": String(Math.floor(nowMs / 1000)),
       "X-Goog-AuthUser": config.authUser,
-      "User-Agent": client.userAgent,
+      "User-Agent": OAUTH_USER_AGENT,
       Cookie: "SOCS=CAI",
     },
     body: JSON.stringify({
-      context: {
-        client: {
-          clientName: client.clientName,
-          clientVersion: client.clientVersion,
-          hl: "en",
-          gl: "TR",
-        },
-        user: userContext,
-      },
-      browseId: "FEmusic_history",
+      context,
+      browseId: "FEmusic_last_played",
     }),
   });
 
@@ -816,46 +823,30 @@ async function fetchViaOauth(
   let token = await getOauthAccessToken(config, fetchImpl, now, false);
   if (!token) return null;
 
-  for (const client of oauthClients(now())) {
-    let result = await browseMusicHistoryOauth(
-      client,
-      token,
-      config,
-      fetchImpl,
-      now(),
+  let result = await browseMusicHistoryOauth(token, config, fetchImpl, now());
+  if (result.status === 401) {
+    const refreshed = await getOauthAccessToken(config, fetchImpl, now, true);
+    if (!refreshed) return null;
+    token = refreshed;
+    result = await browseMusicHistoryOauth(token, config, fetchImpl, now());
+  }
+  if (!result.ok) {
+    console.warn(
+      "[YouTube Music] OAuth history browse failed:",
+      JSON.stringify({ status: result.status, client: "TVHTML5" }),
     );
-    if (result.status === 401) {
-      const refreshed = await getOauthAccessToken(config, fetchImpl, now, true);
-      if (!refreshed) return null;
-      token = refreshed;
-      result = await browseMusicHistoryOauth(
-        client,
-        token,
-        config,
-        fetchImpl,
-        now(),
-      );
-    }
-    if (!result.ok) {
-      console.warn(
-        "[YouTube Music] OAuth history browse failed:",
-        JSON.stringify({ status: result.status, client: client.label }),
-      );
-      continue;
-    }
-
-    const tracks = parseHistoryTracks(result.data);
-    if (!tracks.length) {
-      console.warn(
-        "[YouTube Music] OAuth history browse returned no parseable tracks:",
-        JSON.stringify({ client: client.label }),
-      );
-      continue;
-    }
-    return payloadFromTracks(tracks);
+    return null;
   }
 
-  return null;
+  const tracks = parseHistoryTracks(result.data);
+  if (!tracks.length) {
+    console.warn(
+      "[YouTube Music] OAuth history browse returned no parseable tracks:",
+      JSON.stringify({ client: "TVHTML5" }),
+    );
+    return null;
+  }
+  return payloadFromTracks(tracks);
 }
 
 async function fetchViaCookie(

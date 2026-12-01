@@ -5,6 +5,7 @@ import {
   fetchYoutubeMusicFromConfig,
   parseDatasyncId,
   parseYoutubeMusicHistory,
+  parseYoutubeMusicHistoryTracks,
   resetYoutubeMusicAuthState,
   sapisidAuthorization,
   youtubeMusicAuthMode,
@@ -74,39 +75,108 @@ function trackRow(name, artist, album) {
   };
 }
 
-const tvHistory = {
+const OAUTH_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:88.0) Gecko/20100101 Firefox/88.0 Cobalt/Version";
+const FALL_ART = "https://yt3.googleusercontent.com/fall=w544-h544-l90-rj";
+
+function textNode(value) {
+  return typeof value === "string" ? { simpleText: value } : value;
+}
+
+function lastPlayedTile({ title, artist, videoId, thumbs, line2 }) {
+  const lines = [
+    {
+      lineRenderer: {
+        items: [{ lineItemRenderer: { text: textNode(artist) } }],
+      },
+    },
+  ];
+  if (line2) {
+    lines.push({
+      lineRenderer: {
+        items: [{ lineItemRenderer: { text: { simpleText: line2 } } }],
+      },
+    });
+  }
+  const tile = {
+    metadata: {
+      tileMetadataRenderer: {
+        title: textNode(title),
+        lines,
+      },
+    },
+    header: {
+      tileHeaderRenderer: {
+        thumbnail: { thumbnails: thumbs },
+      },
+    },
+  };
+  if (videoId) tile.onSelectCommand = { watchEndpoint: { videoId } };
+  return { tileRenderer: tile };
+}
+
+/** Realistic FEmusic_last_played: playlist tile, song tiles, one duplicate video. */
+const lastPlayed = {
   contents: {
-    tvBrowseRenderer: {
-      content: {
-        tileRenderer: {
-          contentType: "TILE_CONTENT_TYPE_VIDEO",
-          metadata: {
-            tileMetadataRenderer: {
-              title: { simpleText: "Champagne Supernova" },
-              lines: [
-                {
-                  lineRenderer: {
-                    items: [
-                      {
-                        lineItemRenderer: {
-                          text: { simpleText: "Oasis" },
-                        },
-                      },
-                    ],
+    sectionListRenderer: {
+      contents: [
+        {
+          gridRenderer: {
+            items: [
+              lastPlayedTile({
+                title: "Liked Music",
+                artist: "Playlist",
+                thumbs: [
+                  {
+                    url: "https://yt3.googleusercontent.com/liked=w226",
+                    width: 226,
+                    height: 226,
                   },
-                },
-              ],
-            },
-          },
-          header: {
-            tileHeaderRenderer: {
-              thumbnail: {
-                thumbnails: [{ url: "https://i.ytimg.com/vi/tv/hqdefault.jpg" }],
-              },
-            },
+                ],
+              }),
+              lastPlayedTile({
+                title: "The Fall of Feathers",
+                artist: "Martin Rubashov",
+                videoId: "99TlTdIPjC0",
+                line2: "Song • 34 views",
+                thumbs: [
+                  { url: FALL_ART, width: 544, height: 544 },
+                  {
+                    url: "https://yt3.googleusercontent.com/fall=w60-h60-l90-rj",
+                    width: 60,
+                    height: 60,
+                  },
+                ],
+              }),
+              lastPlayedTile({
+                title: "Not This",
+                artist: "Someone Else",
+                videoId: "99TlTdIPjC0",
+                thumbs: [
+                  {
+                    url: "https://yt3.googleusercontent.com/fall=w60-h60-l90-rj",
+                    width: 60,
+                    height: 60,
+                  },
+                ],
+              }),
+              lastPlayedTile({
+                title: { runs: [{ text: "Numb" }] },
+                artist: { runs: [{ text: "Linkin" }, { text: " Park" }] },
+                videoId: "kXYiU_JCYtU",
+                line2: "116M views • 5y ago",
+                thumbs: [
+                  {
+                    url: "https://i.ytimg.com/vi/kXYiU_JCYtU/hqdefault.jpg",
+                    width: 480,
+                    height: 360,
+                  },
+                ],
+              }),
+            ],
           },
         },
-      },
+      ],
     },
   },
 };
@@ -300,8 +370,10 @@ await run("refreshes once after a 401 and retries with the new token", async () 
     assert.equal(init?.headers?.["X-Goog-AuthUser"], "0");
     assert.doesNotMatch(String(url), /[?&]key=/);
     const body = JSON.parse(String(init?.body));
-    assert.equal(body.browseId, "FEmusic_history");
-    assert.equal(body.context.client.clientName, "WEB_REMIX");
+    assert.equal(body.browseId, "FEmusic_last_played");
+    assert.equal(body.context.client.clientName, "TVHTML5");
+    assert.equal(body.context.client.clientVersion, "7.20250923.13.00");
+    assert.equal(init?.headers?.["User-Agent"], OAUTH_UA);
     return jsonResponse(200, webHistory);
   };
 
@@ -344,40 +416,82 @@ await run("prefers OAuth over a configured cookie", async () => {
   assert.doesNotMatch(browse.init.headers.Cookie ?? "", /SAPISID/);
   assert.doesNotMatch(browse.url, /[?&]key=/);
   const body = JSON.parse(browse.init.body);
+  assert.equal(body.browseId, "FEmusic_last_played");
+  assert.equal(body.context.client.clientName, "TVHTML5");
+  assert.equal(body.context.client.clientVersion, "7.20250923.13.00");
   assert.equal(body.context.user.onBehalfOfUser, "delegated-id");
-  assert.equal(body.context.client.clientVersion, "1.20261201.01.00");
+  assert.equal(browse.init.headers["User-Agent"], OAUTH_UA);
   assert.equal(
     seen.some((call) => String(call.init?.headers?.Authorization ?? "").includes("SAPISIDHASH")),
     false,
   );
 });
 
-await run("falls back to TVHTML5 when WEB_REMIX does not return tracks", async () => {
-  const clients = [];
+await run("parses FEmusic_last_played tiles and skips playlists", async () => {
+  const tracks = parseYoutubeMusicHistoryTracks(lastPlayed);
+  assert.equal(tracks.length, 2);
+  assert.equal(tracks[0].name, "The Fall of Feathers");
+  assert.equal(tracks[0].title, "The Fall of Feathers");
+  assert.equal(tracks[0].artist, "Martin Rubashov");
+  assert.equal(tracks[0].id, "99TlTdIPjC0");
+  assert.equal(tracks[0].videoId, "99TlTdIPjC0");
+  assert.equal(tracks[0].url, "https://music.youtube.com/watch?v=99TlTdIPjC0");
+  assert.equal(tracks[0].albumArt, FALL_ART);
+  assert.equal(tracks[0].album.image, FALL_ART);
+  assert.equal(tracks[0].album.name, "");
+  assert.equal(tracks[1].name, "Numb");
+  assert.equal(tracks[1].title, "Numb");
+  assert.equal(tracks[1].artist, "Linkin Park");
+  assert.equal(tracks[1].videoId, "kXYiU_JCYtU");
+  assert.equal(
+    tracks.some((track) => track.name === "Liked Music" || track.name === "Not This"),
+    false,
+  );
+  assert.equal(parseYoutubeMusicHistory(lastPlayed)?.videoId, "99TlTdIPjC0");
+});
+
+await run("oauth browse uses TVHTML5 FEmusic_last_played", async () => {
+  const browses = [];
   const fetch = async (url, init) => {
     if (String(url).includes("oauth2.googleapis.com/token")) {
       return tokenResponse("tv-tok");
     }
-    const body = JSON.parse(String(init?.body));
-    clients.push(body.context.client.clientName);
-    if (body.context.client.clientName === "WEB_REMIX") {
-      return jsonResponse(400, { error: { message: "Request contains an invalid argument." } });
-    }
-    assert.equal(body.context.client.clientName, "TVHTML5");
-    assert.equal(body.context.client.clientVersion, "7.20250923.13.00");
-    assert.equal(init?.headers?.["User-Agent"], "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version");
-    assert.equal(init?.headers?.Authorization, "Bearer tv-tok");
-    return jsonResponse(200, tvHistory);
+    browses.push({ url: String(url), init });
+    return jsonResponse(200, lastPlayed);
   };
 
   const result = await fetchYoutubeMusicFromConfig(oauthConfig(), {
     fetch,
     now: () => 1_700_000_000_000,
   });
-  assert.deepEqual(clients, ["WEB_REMIX", "TVHTML5"]);
-  assert.equal(result?.name, "Champagne Supernova");
-  assert.equal(result?.artist, "Oasis");
-  assert.match(result?.album.image ?? "", /ytimg/);
+
+  assert.equal(browses.length, 1);
+  assert.equal(
+    browses[0].url,
+    "https://music.youtube.com/youtubei/v1/browse?prettyPrint=false",
+  );
+  assert.equal(browses[0].init.headers.Authorization, "Bearer tv-tok");
+  assert.equal(browses[0].init.headers.Origin, ORIGIN);
+  assert.equal(browses[0].init.headers["Content-Type"], "application/json");
+  assert.equal(browses[0].init.headers["User-Agent"], OAUTH_UA);
+  assert.doesNotMatch(browses[0].url, /[?&]key=/);
+  const body = JSON.parse(browses[0].init.body);
+  assert.equal(body.browseId, "FEmusic_last_played");
+  assert.deepEqual(body.context.client, {
+    clientName: "TVHTML5",
+    clientVersion: "7.20250923.13.00",
+    hl: "en",
+  });
+  assert.equal(body.context.user, undefined);
+  assert.equal(result?.name, "The Fall of Feathers");
+  assert.equal(result?.artist, "Martin Rubashov");
+  assert.equal(result?.videoId, "99TlTdIPjC0");
+  assert.equal(result?.albumArt, FALL_ART);
+  const fall = result?.stats?.topTracksByMonth.find(
+    (item) => item.label === "The Fall of Feathers",
+  );
+  assert.equal(fall?.popularity, 1);
+  assert.equal(result?.stats?.topTracksByMonth.length, 2);
 });
 
 await run("uses the cookie when OAuth env vars are absent", async () => {
@@ -389,6 +503,7 @@ await run("uses the cookie when OAuth env vars are absent", async () => {
     assert.match(init?.headers?.Cookie ?? "", /SAPISID=abc/);
     assert.equal(init?.headers?.["X-Goog-AuthUser"], "1");
     const body = JSON.parse(String(init?.body));
+    assert.equal(body.browseId, "FEmusic_history");
     assert.equal(body.context.user.onBehalfOfUser, "delegated-id");
     assert.equal(body.context.client.clientName, "WEB_REMIX");
     return jsonResponse(200, webHistory);
