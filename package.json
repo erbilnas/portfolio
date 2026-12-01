@@ -11,6 +11,7 @@
     "generate": "nuxt generate",
     "preview": "NUXT_PREVIEW=true nuxt preview",
     "test:guestbook": "node --test server/utils/guestbook-sanitize.test.mjs",
+    "test:youtube-music": "bun server/utils/youtube-music.test.mjs",
     "postinstall": "nuxt prepare",
     "release": "semantic-release"
   },

@@ -7,13 +7,21 @@ definePageMeta({
 });
 
 const { t } = useI18n();
-const { data, refresh } = await useFetch<{ preferredSource: MusicSource }>(
-  "/api/admin/music",
-);
+const { data, refresh } = await useFetch<{
+  preferredSource: MusicSource;
+  youtubeMusicAuth?: "oauth" | "cookie" | "unconfigured";
+}>("/api/admin/music");
 
 const preferred = computed(
   () => data.value?.preferredSource ?? "youtube_music",
 );
+const authMode = computed(() => {
+  const mode = data.value?.youtubeMusicAuth;
+  if (mode === "oauth" || mode === "cookie" || mode === "unconfigured") {
+    return mode;
+  }
+  return "unconfigured";
+});
 const busy = ref(false);
 
 useSeoMeta({
@@ -29,6 +37,7 @@ const options: {
   { value: "spotify", labelKey: "admin.music.spotify" },
 ];
 
+const oauthSteps = ["1", "2", "3", "4"] as const;
 const cookieSteps = ["1", "2", "3", "4"] as const;
 const datasyncSteps = ["1", "2", "3", "4"] as const;
 const datasyncSnippet = "ytcfg.get('DATASYNC_ID')";
@@ -56,6 +65,9 @@ async function setPreferred(source: MusicSource) {
       </h1>
       <p class="mt-2 text-sm font-light text-neutral-500 dark:text-neutral-400">
         {{ t("admin.music.lead") }}
+      </p>
+      <p class="mt-3 text-sm text-neutral-700 dark:text-neutral-200">
+        {{ t(`admin.music.auth.${authMode}`) }}
       </p>
     </div>
 
@@ -101,6 +113,39 @@ async function setPreferred(source: MusicSource) {
         <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
           {{ t("admin.music.howto.lead") }}
         </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h3 class="text-base font-medium text-neutral-900 dark:text-neutral-50">
+          {{ t("admin.music.howto.oauthTitle") }}
+        </h3>
+        <ol
+          class="list-decimal space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300"
+        >
+          <li v-for="step in oauthSteps" :key="`oauth-${step}`">
+            {{ t(`admin.music.howto.oauthSteps.${step}`) }}
+          </li>
+        </ol>
+        <code
+          class="w-fit rounded-md bg-neutral-100 px-2 py-1 font-mono text-xs text-neutral-800 dark:bg-white/[0.06] dark:text-neutral-200"
+        >
+          bun scripts/youtube-music-oauth.mjs
+        </code>
+        <code
+          class="w-fit rounded-md bg-neutral-100 px-2 py-1 font-mono text-xs text-neutral-800 dark:bg-white/[0.06] dark:text-neutral-200"
+        >
+          YOUTUBE_MUSIC_CLIENT_ID
+        </code>
+        <code
+          class="w-fit rounded-md bg-neutral-100 px-2 py-1 font-mono text-xs text-neutral-800 dark:bg-white/[0.06] dark:text-neutral-200"
+        >
+          YOUTUBE_MUSIC_CLIENT_SECRET
+        </code>
+        <code
+          class="w-fit rounded-md bg-neutral-100 px-2 py-1 font-mono text-xs text-neutral-800 dark:bg-white/[0.06] dark:text-neutral-200"
+        >
+          YOUTUBE_MUSIC_REFRESH_TOKEN
+        </code>
       </div>
 
       <div class="flex flex-col gap-3">
