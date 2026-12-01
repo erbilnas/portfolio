@@ -1,3 +1,10 @@
+# [6.12.0-preview.3](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.2...v6.12.0-preview.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **music:** correct YouTube Music SAPISIDHASH session id ([c3aa677](https://github.com/erbilnas/portfolio/commit/c3aa6777dc6994ffc5b7831bcf2749bbcce8e1ca))
+
 # [6.12.0-preview.2](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.1...v6.12.0-preview.2) (2026-11-30)
 
 
