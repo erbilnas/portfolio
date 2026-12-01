@@ -1,3 +1,10 @@
+# [6.12.0-preview.5](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.4...v6.12.0-preview.5) (2026-12-01)
+
+
+### Features
+
+* **welcome:** add a quiet AI mark on Skills ([dfde81b](https://github.com/erbilnas/portfolio/commit/dfde81bd4d651d7ab2e6c606ede1c17d86250719))
+
 # [6.12.0-preview.4](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.3...v6.12.0-preview.4) (2026-12-01)
 
 
