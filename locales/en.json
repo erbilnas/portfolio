@@ -61,8 +61,9 @@
     "actionsLabel": "Resume and sites",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
+    "sitesSkillsMark": "AI",
     "sitesScriptsAria": "Scripts, a catalog of small browser and CLI scripts",
-    "sitesSkillsAria": "Skills, a catalog of agent skills",
+    "sitesSkillsAria": "AI Skills, a catalog of agent skills",
     "flippingWords": [
       "an ever-learning technology enthusiast",
       "a passionate software engineer",
