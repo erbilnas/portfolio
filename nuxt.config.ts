@@ -69,6 +69,10 @@ const runtimeConfig = {
     authUser: process.env.YOUTUBE_MUSIC_AUTH_USER || "0",
     // Optional full ytcfg DATASYNC_ID (`user||` or `delegated||user`); skips homepage scrape.
     datasyncId: process.env.YOUTUBE_MUSIC_DATASYNC_ID,
+    // Google OAuth (TVs and Limited Input devices). Preferred over the cookie when all three are set.
+    clientId: process.env.YOUTUBE_MUSIC_CLIENT_ID,
+    clientSecret: process.env.YOUTUBE_MUSIC_CLIENT_SECRET,
+    refreshToken: process.env.YOUTUBE_MUSIC_REFRESH_TOKEN,
   },
   lifetime_stats: {
     birthday: process.env.MY_BIRTHDAY_DATE,

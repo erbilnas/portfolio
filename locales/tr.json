@@ -858,10 +858,22 @@
       "preferred": "Tercih edilen kaynak",
       "youtubeMusic": "YouTube Music",
       "spotify": "Spotify",
-      "hint": "YouTube Music, son parça ve en çok dinlenen sanatçı/parça listeleri için tarayıcı çerezindeki dinleme geçmişini kullanır. Türler ve canlı çalma hâlâ Spotify kazanırsa oradan gelir.",
+      "hint": "OAuth env değişkenleri ayarlıysa dinleme geçmişi Google OAuth’tan gelir. Değilse tarayıcı çerezi kullanılmaya devam eder. Türler ve canlı çalma, kaynak Spotify olursa oradan gelir.",
+      "auth": {
+        "oauth": "YouTube Music, Google OAuth kullanıyor. Refresh token, access token’ı kendisi yeniler.",
+        "cookie": "YouTube Music tarayıcı çerezini kullanıyor. Çerez süresi dolar. Yerine geçmesi için OAuth env değişkenlerini ayarla.",
+        "unconfigured": "YouTube Music kimlik bilgisi yok."
+      },
       "howto": {
-        "title": "YouTube Music kimlik bilgilerini yenile",
-        "lead": "Geçmiş güncellenmeyi bırakınca Coolify’daki aşağıdaki env değerlerini değiştirip uygulamayı yeniden başlat.",
+        "title": "YouTube Music kimlik bilgileri",
+        "lead": "Üç OAuth env değişkeni doluysa OAuth kullanılır. Yoksa çerez çalışmaya devam eder.",
+        "oauthTitle": "OAuth",
+        "oauthSteps": {
+          "1": "Google Cloud Console’da YouTube Data API v3’ü aç. Türü TVs and Limited Input devices olan bir OAuth istemci kimliği oluştur.",
+          "2": "Kendi makinede, bu istemci kimliği ve sırrıyla aşağıdaki komutu çalıştır.",
+          "3": "Yazdırılan adresi aç, kodu gir ve erişimi onayla.",
+          "4": "Üç env değişkenini Coolify’a yaz, sonra yeniden başlat. Marka hesabıysa YOUTUBE_MUSIC_AUTH_USER o hesap indeksi kalsın."
+        },
         "cookieTitle": "Çerez",
         "cookieSteps": {
           "1": "Oturum açıkken music.youtube.com’u aç.",

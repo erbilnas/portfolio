@@ -858,10 +858,22 @@
       "preferred": "Preferred source",
       "youtubeMusic": "YouTube Music",
       "spotify": "Spotify",
-      "hint": "YouTube Music uses listening history from your browser cookie for the last track and top artist/track charts. Genres and live now-playing still need Spotify when that source wins.",
+      "hint": "When the OAuth env vars are set, listening history comes from Google OAuth. Otherwise it still uses the browser cookie. Genres and live now-playing still need Spotify when that source wins.",
+      "auth": {
+        "oauth": "YouTube Music is using Google OAuth. The refresh token renews the access token on its own.",
+        "cookie": "YouTube Music is using the browser cookie. It expires. Set the OAuth env vars to replace it.",
+        "unconfigured": "YouTube Music credentials are not set."
+      },
       "howto": {
-        "title": "Refresh YouTube Music credentials",
-        "lead": "When history stops updating, replace the Coolify env vars below and restart the app.",
+        "title": "YouTube Music credentials",
+        "lead": "OAuth is used when the three OAuth env vars are set. Otherwise the cookie still works.",
+        "oauthTitle": "OAuth",
+        "oauthSteps": {
+          "1": "In Google Cloud Console, enable YouTube Data API v3. Create an OAuth client ID of type TVs and Limited Input devices.",
+          "2": "On your machine, run the command below with that client id and secret.",
+          "3": "Open the printed URL, enter the code, and approve access.",
+          "4": "Set the three env vars in Coolify, then restart. For a brand account, keep YOUTUBE_MUSIC_AUTH_USER as that account index."
+        },
         "cookieTitle": "Cookie",
         "cookieSteps": {
           "1": "Open music.youtube.com while signed in.",

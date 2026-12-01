@@ -858,10 +858,22 @@
       "preferred": "優先ソース",
       "youtubeMusic": "YouTube Music",
       "spotify": "Spotify",
-      "hint": "YouTube Music はブラウザ Cookie の再生履歴から直近曲と人気アーティスト/曲を出します。ジャンルとライブ再生は Spotify が勝ったときだけそこからです。",
+      "hint": "OAuth の環境変数が揃っているときは再生履歴を Google OAuth から取ります。なければブラウザ Cookie のままです。ジャンルとライブ再生は Spotify が勝ったときだけそこからです。",
+      "auth": {
+        "oauth": "YouTube Music は Google OAuth を使っています。refresh token が access token を自分で更新します。",
+        "cookie": "YouTube Music はブラウザ Cookie を使っています。Cookie は期限切れになります。OAuth の環境変数を入れると切り替わります。",
+        "unconfigured": "YouTube Music の認証情報は未設定です。"
+      },
       "howto": {
-        "title": "YouTube Music の認証情報を更新",
-        "lead": "履歴が止まったら、Coolify の次の環境変数を差し替えてアプリを再起動します。",
+        "title": "YouTube Music の認証情報",
+        "lead": "OAuth の環境変数が3つ揃うと OAuth を使います。なければ Cookie のまま動きます。",
+        "oauthTitle": "OAuth",
+        "oauthSteps": {
+          "1": "Google Cloud Console で YouTube Data API v3 を有効にし、種類が TVs and Limited Input devices の OAuth クライアント ID を作る。",
+          "2": "手元のマシンで、そのクライアント ID とシークレットを渡して下のコマンドを実行する。",
+          "3": "表示された URL を開き、コードを入力して許可する。",
+          "4": "3つの環境変数を Coolify に入れて再起動する。ブランドアカウントなら YOUTUBE_MUSIC_AUTH_USER はその番号のまま。"
+        },
         "cookieTitle": "Cookie",
         "cookieSteps": {
           "1": "ログインした状態で music.youtube.com を開く。",
