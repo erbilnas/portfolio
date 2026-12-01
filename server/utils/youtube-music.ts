@@ -1,6 +1,13 @@
 import { createHash } from "node:crypto";
 import { Agent, fetch as undiciFetch } from "undici";
-import type { SpotifyRankItem, SpotifyStats } from "~/types/current-vibes";
+import type { SpotifyStats } from "~/types/current-vibes";
+import {
+  buildYoutubeMusicStatsFromPlays,
+  emptyYoutubeMusicHistoryState,
+  ingestYoutubeMusicSnapshot,
+  recordYoutubeMusicSnapshot,
+  resetYoutubeMusicHistoryState,
+} from "./youtube-music-history";
 
 const YTM_ORIGIN = "https://music.youtube.com";
 const YTM_BROWSE_URL =
@@ -24,7 +31,6 @@ const CLIENT_VERSION = "1.20261124.13.00";
 const TV_CLIENT_VERSION = "7.20250923.13.00";
 const OAUTH_USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:88.0) Gecko/20100101 Firefox/88.0 Cobalt/Version";
-const STATS_LIMIT = 8;
 const TOKEN_EXPIRY_SKEW_MS = 60_000;
 
 /** YouTube home Set-Cookie responses exceed Node's default header cap. */
@@ -523,68 +529,22 @@ export function parseYoutubeMusicHistory(
   return parseHistoryTracks(data)[0] ?? null;
 }
 
-function rankByCount(
-  counts: Map<string, { count: number; subtitle?: string }>,
-  limit: number,
-): SpotifyRankItem[] {
-  const max = Math.max(1, ...[...counts.values()].map((v) => v.count));
-  return [...counts.entries()]
-    .sort(
-      (a, b) =>
-        b[1].count - a[1].count || a[0].localeCompare(b[0], undefined, {
-          sensitivity: "base",
-        }),
-    )
-    .slice(0, limit)
-    .map(([label, { count, subtitle }]) => ({
-      label,
-      count: Math.max(1, Math.round((count / max) * 100)),
-      subtitle,
-      popularity: count,
-    }));
-}
-
-/** Aggregate recent-history plays into Spotify-shaped top charts. */
+/**
+ * One-shot chart for a single list. Production fetches go through
+ * `ingestYoutubeMusicSnapshot` so counts survive across requests.
+ */
 export function buildYoutubeMusicStatsFromHistory(
   tracks: YoutubeMusicTrack[],
-  limit = STATS_LIMIT,
+  limit = 8,
+  nowMs = Date.now(),
 ): SpotifyStats | undefined {
   if (!tracks.length) return undefined;
-
-  const artists = new Map<string, { count: number; subtitle?: string }>();
-  const songs = new Map<string, { count: number; subtitle?: string }>();
-
-  for (const track of tracks) {
-    const artistKey = track.artist.trim();
-    if (artistKey) {
-      const prev = artists.get(artistKey);
-      artists.set(artistKey, {
-        count: (prev?.count ?? 0) + 1,
-        subtitle: undefined,
-      });
-    }
-
-    const songKey = track.name.trim();
-    if (songKey) {
-      const prev = songs.get(songKey);
-      songs.set(songKey, {
-        count: (prev?.count ?? 0) + 1,
-        subtitle: [track.artist, track.album.name].filter(Boolean).join(" · ") || undefined,
-      });
-    }
-  }
-
-  const topArtistsByMonth = rankByCount(artists, limit);
-  const topTracksByMonth = rankByCount(songs, limit);
-  if (!topArtistsByMonth.length && !topTracksByMonth.length) return undefined;
-
-  return {
-    topArtistsByMonth,
-    topTracksByMonth,
-    topArtistsCount: topArtistsByMonth.length || undefined,
-    topTracksCount: topTracksByMonth.length || undefined,
-    timeRange: "history",
-  };
+  const seeded = recordYoutubeMusicSnapshot(
+    emptyYoutubeMusicHistoryState(),
+    tracks,
+    nowMs,
+  );
+  return buildYoutubeMusicStatsFromPlays(seeded.plays, nowMs, limit);
 }
 
 interface BrowseResult {
@@ -712,12 +672,13 @@ let cachedAccess: CachedAccessToken | null = null;
 let refreshInflight: Promise<string | null> | null = null;
 let refreshGeneration = 0;
 
-/** Test hook. Clears the in-memory access token and DATASYNC session. */
+/** Test hook. Clears the access token, DATASYNC session, and in-memory play log. */
 export function resetYoutubeMusicAuthState(): void {
   cachedAccess = null;
   refreshInflight = null;
   refreshGeneration = 0;
   cachedSession = null;
+  resetYoutubeMusicHistoryState();
 }
 
 async function getOauthAccessToken(
@@ -804,15 +765,26 @@ async function browseMusicHistoryOauth(
   return { ok: true, status: response.status, data: await response.json() };
 }
 
-function payloadFromTracks(
+async function payloadFromTracks(
   tracks: YoutubeMusicTrack[],
-): YoutubeMusicPayload | null {
+  nowMs: number,
+): Promise<YoutubeMusicPayload | null> {
   const track = tracks[0];
   if (!track) return null;
-  return {
-    ...track,
-    stats: buildYoutubeMusicStatsFromHistory(tracks),
-  };
+
+  try {
+    const history = await ingestYoutubeMusicSnapshot(tracks, nowMs);
+    return {
+      ...track,
+      stats: buildYoutubeMusicStatsFromPlays(history.plays, nowMs),
+    };
+  } catch (err) {
+    console.error("[YouTube Music] Could not record play history:", err);
+    return {
+      ...track,
+      stats: buildYoutubeMusicStatsFromHistory(tracks, 8, nowMs),
+    };
+  }
 }
 
 async function fetchViaOauth(
@@ -846,12 +818,13 @@ async function fetchViaOauth(
     );
     return null;
   }
-  return payloadFromTracks(tracks);
+  return payloadFromTracks(tracks, now());
 }
 
 async function fetchViaCookie(
   config: ResolvedYoutubeMusicConfig,
   fetchImpl: YoutubeMusicFetch,
+  now: () => number,
 ): Promise<YoutubeMusicPayload | null> {
   if (!config.cookie) {
     console.warn("[YouTube Music] Missing YOUTUBE_MUSIC_COOKIE");
@@ -918,7 +891,7 @@ async function fetchViaCookie(
       );
       continue;
     }
-    return payloadFromTracks(tracks);
+    return payloadFromTracks(tracks, now());
   }
 
   if (lastStatus) {
@@ -945,7 +918,7 @@ export async function fetchYoutubeMusicFromConfig(
       );
     }
     if (oauthReady(config)) return await fetchViaOauth(config, fetchImpl, now);
-    return await fetchViaCookie(config, fetchImpl);
+    return await fetchViaCookie(config, fetchImpl, now);
   } catch (err) {
     console.error("[YouTube Music] fetchYoutubeMusic error:", err);
     return null;
