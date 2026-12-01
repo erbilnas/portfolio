@@ -1,3 +1,10 @@
+# [6.12.0-preview.6](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.5...v6.12.0-preview.6) (2026-12-01)
+
+
+### Features
+
+* **music:** add YouTube Music OAuth refresh tokens ([20a02d3](https://github.com/erbilnas/portfolio/commit/20a02d364778d370f68911bdf74e436958221bc6))
+
 # [6.12.0-preview.5](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.4...v6.12.0-preview.5) (2026-12-01)
 
 
