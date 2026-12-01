@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
+  YOUTUBE_MUSIC_HISTORY_MAX_PLAYS,
+  YOUTUBE_MUSIC_HISTORY_WINDOW_MS,
+  buildYoutubeMusicStatsFromPlays,
+  emptyYoutubeMusicHistoryState,
+  ingestYoutubeMusicSnapshot,
+  recordYoutubeMusicSnapshot,
+} from "./youtube-music-history.ts";
+import {
   buildYoutubeMusicStatsFromHistory,
   fetchYoutubeMusicFromConfig,
   parseDatasyncId,
@@ -584,6 +592,270 @@ await run("returns null when nothing is configured", async () => {
   );
   assert.equal(result, null);
   assert.equal(called, false);
+});
+
+function snap(name, artist, album = "") {
+  return { name, artist, album: { name: album } };
+}
+
+function playsNamed(state, name) {
+  return state.plays.filter((play) => play.name === name).length;
+}
+
+await run("seeds one play per track on the first snapshot", async () => {
+  const input = emptyYoutubeMusicHistoryState();
+  const seeded = recordYoutubeMusicSnapshot(
+    input,
+    [
+      snap("Wonderwall", "Oasis", "What's the Story"),
+      snap("Song 2", "Blur", "Blur"),
+    ],
+    1_700_000_000_000,
+  );
+
+  assert.equal(input.plays.length, 0);
+  assert.deepEqual(input.lastSnapshotKeys, []);
+  assert.deepEqual(
+    seeded.plays.map((play) => play.name),
+    ["Wonderwall", "Song 2"],
+  );
+  assert.deepEqual(seeded.lastSnapshotKeys, [
+    "wonderwall::oasis",
+    "song 2::blur",
+  ]);
+  assert.equal(seeded.plays[0].albumName, "What's the Story");
+  assert.equal(seeded.plays[0].playedAt, 1_700_000_000_000);
+
+  const byId = recordYoutubeMusicSnapshot(
+    emptyYoutubeMusicHistoryState(),
+    [
+      { id: "99TlTdIPjC0", name: "The Fall of Feathers", artist: "Martin Rubashov" },
+      { id: "   ", name: "  Hey   Jude ", artist: "The Beatles" },
+    ],
+    50,
+  );
+  assert.deepEqual(byId.lastSnapshotKeys, [
+    "99TlTdIPjC0",
+    "hey jude::the beatles",
+  ]);
+});
+
+await run("does not inflate counts when the same snapshot is repeated", async () => {
+  const tracks = [snap("Wonderwall", "Oasis"), snap("Song 2", "Blur")];
+  const first = recordYoutubeMusicSnapshot(
+    emptyYoutubeMusicHistoryState(),
+    tracks,
+    1_000,
+  );
+  const second = recordYoutubeMusicSnapshot(first, tracks, 5_000);
+  assert.equal(second.plays.length, 2);
+  assert.deepEqual(second.lastSnapshotKeys, first.lastSnapshotKeys);
+
+  const cleared = recordYoutubeMusicSnapshot(second, [], 9_000);
+  assert.deepEqual(cleared.lastSnapshotKeys, second.lastSnapshotKeys);
+  assert.equal(cleared.plays.length, 2);
+});
+
+await run("records tracks prepended before the previous top", async () => {
+  const first = recordYoutubeMusicSnapshot(
+    emptyYoutubeMusicHistoryState(),
+    [snap("A", "Oasis"), snap("B", "Blur"), snap("C", "Coldplay")],
+    1_000,
+  );
+  const next = recordYoutubeMusicSnapshot(
+    first,
+    [
+      snap("D", "Radiohead"),
+      snap("E", "Radiohead"),
+      snap("A", "Oasis"),
+      snap("B", "Blur"),
+    ],
+    2_000,
+  );
+  assert.equal(playsNamed(next, "D"), 1);
+  assert.equal(playsNamed(next, "E"), 1);
+  assert.equal(playsNamed(next, "A"), 1);
+  assert.equal(playsNamed(next, "C"), 1);
+  assert.deepEqual(next.lastSnapshotKeys[0], "d::radiohead");
+});
+
+await run("increments a replay and ignores the following reload", async () => {
+  const first = recordYoutubeMusicSnapshot(
+    emptyYoutubeMusicHistoryState(),
+    [snap("A", "Oasis"), snap("B", "Blur"), snap("C", "Coldplay")],
+    1_000,
+  );
+  const replay = recordYoutubeMusicSnapshot(
+    first,
+    [snap("B", "Blur", "Blur"), snap("A", "Oasis"), snap("C", "Coldplay")],
+    2_000,
+  );
+  assert.equal(playsNamed(replay, "B"), 2);
+  assert.equal(playsNamed(replay, "A"), 1);
+
+  const reload = recordYoutubeMusicSnapshot(
+    replay,
+    [snap("B", "Blur", "Blur"), snap("A", "Oasis"), snap("C", "Coldplay")],
+    3_000,
+  );
+  assert.equal(playsNamed(reload, "B"), 2);
+
+  const stats = buildYoutubeMusicStatsFromPlays(reload.plays, 3_000);
+  assert.equal(stats?.timeRange, "history");
+  assert.equal(stats?.topTracksByMonth[0]?.label, "B");
+  assert.equal(stats?.topTracksByMonth[0]?.popularity, 2);
+  assert.equal(stats?.topTracksByMonth[0]?.count, 100);
+  assert.equal(stats?.topTracksByMonth[0]?.subtitle, "Blur · Blur");
+  assert.equal(stats?.topTracksByMonth[1]?.popularity, 1);
+  assert.equal(stats?.topTracksByMonth[1]?.count, 50);
+  assert.equal(stats?.topArtistsByMonth[0]?.label, "Blur");
+  assert.equal(stats?.topArtistsByMonth[0]?.popularity, 2);
+});
+
+await run("records unseen tracks when the previous top scrolls off", async () => {
+  const first = recordYoutubeMusicSnapshot(
+    emptyYoutubeMusicHistoryState(),
+    [snap("A", "Oasis"), snap("B", "Blur")],
+    1_000,
+  );
+  const swapped = recordYoutubeMusicSnapshot(
+    first,
+    [snap("X", "MGMT"), snap("Y", "MGMT")],
+    2_000,
+  );
+  assert.equal(playsNamed(swapped, "X"), 1);
+  assert.equal(playsNamed(swapped, "Y"), 1);
+  assert.equal(playsNamed(swapped, "A"), 1);
+});
+
+await run("counts a replay when the previous top has scrolled off", async () => {
+  const first = recordYoutubeMusicSnapshot(
+    emptyYoutubeMusicHistoryState(),
+    [snap("A", "Oasis"), snap("B", "Blur"), snap("C", "Coldplay")],
+    1_000,
+  );
+  const rotated = recordYoutubeMusicSnapshot(
+    first,
+    [snap("C", "Coldplay"), snap("B", "Blur")],
+    2_000,
+  );
+  assert.equal(playsNamed(rotated, "C"), 2);
+  assert.equal(playsNamed(rotated, "B"), 1);
+  assert.equal(playsNamed(rotated, "A"), 1);
+});
+
+await run("drops plays older than 30 days", async () => {
+  const now = 1_800_000_000_000;
+  const state = recordYoutubeMusicSnapshot(
+    {
+      lastSnapshotKeys: ["keep::ann"],
+      plays: [
+        {
+          key: "old::ann",
+          name: "Old",
+          artist: "Ann",
+          albumName: "",
+          playedAt: now - YOUTUBE_MUSIC_HISTORY_WINDOW_MS - 1,
+        },
+        {
+          key: "keep::ann",
+          name: "Keep",
+          artist: "Ann",
+          albumName: "LP",
+          playedAt: now - YOUTUBE_MUSIC_HISTORY_WINDOW_MS,
+        },
+      ],
+    },
+    [snap("Keep", "Ann", "LP")],
+    now,
+  );
+  assert.deepEqual(
+    state.plays.map((play) => play.name),
+    ["Keep"],
+  );
+});
+
+await run("ranks charts by play count, then recency, then name", async () => {
+  const now = 5_000_000;
+  const stats = buildYoutubeMusicStatsFromPlays(
+    [
+      { key: "zebra::mio", name: "Zebra", artist: "Mio", albumName: "", playedAt: 100 },
+      { key: "zebra::mio", name: "Zebra", artist: "Mio", albumName: "", playedAt: 100 },
+      { key: "alpha::mio", name: "Alpha", artist: "Mio", albumName: "Room", playedAt: 100 },
+      { key: "alpha::mio", name: "Alpha", artist: "Mio", albumName: "Room", playedAt: 100 },
+      { key: "middle::bea", name: "Middle", artist: "Bea", albumName: "", playedAt: 400 },
+      { key: "middle::bea", name: "Middle", artist: "Bea", albumName: "", playedAt: 900 },
+      { key: "middle::bea", name: "Middle", artist: "Bea", albumName: "", playedAt: 900 },
+      {
+        key: "expired::mio",
+        name: "Expired",
+        artist: "Mio",
+        albumName: "",
+        playedAt: now - YOUTUBE_MUSIC_HISTORY_WINDOW_MS - 5,
+      },
+    ],
+    now,
+  );
+
+  assert.deepEqual(
+    stats?.topTracksByMonth.map((item) => [item.label, item.popularity, item.count]),
+    [
+      ["Middle", 3, 100],
+      ["Alpha", 2, 67],
+      ["Zebra", 2, 67],
+    ],
+  );
+  assert.equal(stats?.topTracksByMonth[1]?.subtitle, "Mio · Room");
+  assert.deepEqual(
+    stats?.topArtistsByMonth.map((item) => [item.label, item.popularity, item.count]),
+    [
+      ["Mio", 4, 100],
+      ["Bea", 3, 75],
+    ],
+  );
+  assert.equal(stats?.topTracksCount, 3);
+  assert.equal(stats?.topArtistsCount, 2);
+});
+
+await run("keeps the newest 5000 plays", async () => {
+  const plays = Array.from({ length: YOUTUBE_MUSIC_HISTORY_MAX_PLAYS }, (_, i) => ({
+    key: `k${i}`,
+    name: `N${i}`,
+    artist: "A",
+    albumName: "",
+    playedAt: 1_000 + i,
+  }));
+  const next = recordYoutubeMusicSnapshot(
+    { lastSnapshotKeys: ["k4999"], plays },
+    [
+      { id: "new", name: "New", artist: "A" },
+      { id: "k4999", name: "N4999", artist: "A" },
+    ],
+    1_000 + YOUTUBE_MUSIC_HISTORY_MAX_PLAYS,
+  );
+  assert.equal(next.plays.length, YOUTUBE_MUSIC_HISTORY_MAX_PLAYS);
+  assert.equal(next.plays.at(-1)?.key, "new");
+  assert.equal(next.plays.some((play) => play.key === "k0"), false);
+  assert.equal(next.plays.some((play) => play.key === "k1"), true);
+});
+
+await run("accumulates in memory when site storage is unavailable", async () => {
+  const first = await ingestYoutubeMusicSnapshot(
+    [snap("A", "Oasis"), snap("B", "Blur")],
+    1_000,
+  );
+  assert.equal(first.plays.length, 2);
+  const same = await ingestYoutubeMusicSnapshot(
+    [snap("A", "Oasis"), snap("B", "Blur")],
+    2_000,
+  );
+  assert.equal(same.plays.length, 2);
+  const replay = await ingestYoutubeMusicSnapshot(
+    [snap("B", "Blur"), snap("A", "Oasis")],
+    3_000,
+  );
+  assert.equal(playsNamed(replay, "B"), 2);
+  assert.equal(playsNamed(replay, "A"), 1);
 });
 
 console.log("youtube-music: ok");
