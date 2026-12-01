@@ -1,3 +1,10 @@
+# [6.12.0-preview.4](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.3...v6.12.0-preview.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **i18n:** escape howto copy that broke vue-i18n build ([826d66b](https://github.com/erbilnas/portfolio/commit/826d66b0658fa36469842321d18895eb325b4a07))
+
 # [6.12.0-preview.3](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.2...v6.12.0-preview.3) (2026-12-01)
 
 
