@@ -872,7 +872,7 @@
         "datasyncOptional": "任意。未設定ならサーバーが Cookie 経由でホームページから取得します。",
         "datasyncSteps": {
           "1": "music.youtube.com で DevTools → Console を開く。",
-          "2": "下のスニペットを実行し、結果をそのままコピーする（|| の両側を残す）。",
+          "2": "下のスニペットを実行し、結果をそのままコピーする（値の両側を残す）。",
           "3": "YOUTUBE_MUSIC_DATASYNC_ID に設定する。ブランドアカウントなら YOUTUBE_MUSIC_AUTH_USER もその番号にする。",
           "4": "アプリを再起動する。"
         },
