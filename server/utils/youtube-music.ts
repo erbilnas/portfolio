@@ -26,8 +26,6 @@ export interface YoutubeMusicPayload extends YoutubeMusicTrack {
   stats?: SpotifyStats;
 }
 
-let cachedDatasyncId: string | null = null;
-
 function cookieValue(cookie: string, name: string): string | null {
   for (const part of cookie.split(";")) {
     const trimmed = part.trim();
@@ -44,14 +42,38 @@ function normalizeAuthUser(value: unknown): string {
 }
 
 /**
- * Modern YTM Authorization:
- * sha1(`${datasyncId} ${timestamp} ${sid} ${origin}`) → `{ts}_{hex}_u`
- * for SAPISIDHASH / SAPISID1PHASH / SAPISID3PHASH.
+ * DATASYNC_ID is `delegated||user` (brand/secondary) or `user||` (primary).
+ * SAPISIDHASH `_u` uses the user session id; brand requests also need delegated.
  */
-function sapisidAuthorization(
+export function parseDatasyncId(raw: string): {
+  userSessionId: string | null;
+  delegatedSessionId: string | null;
+} {
+  const value = raw.trim();
+  if (!value) return { userSessionId: null, delegatedSessionId: null };
+
+  const sep = value.indexOf("||");
+  if (sep === -1) {
+    return { userSessionId: value, delegatedSessionId: null };
+  }
+
+  const first = value.slice(0, sep).trim();
+  const second = value.slice(sep + 2).trim();
+  if (second) {
+    return { userSessionId: second, delegatedSessionId: first || null };
+  }
+  return { userSessionId: first || null, delegatedSessionId: null };
+}
+
+/**
+ * SAPISID authorization for Innertube.
+ * Modern: sha1(`${userSessionId} ${ts} ${sid} ${origin}`) → `{ts}_{hex}_u`
+ * Classic: sha1(`${ts} ${sid} ${origin}`) → `{ts}_{hex}`
+ */
+export function sapisidAuthorization(
   cookie: string,
   origin: string,
-  datasyncId: string,
+  userSessionId?: string | null,
 ): string | null {
   const sapisid =
     cookieValue(cookie, "SAPISID") ||
@@ -59,40 +81,50 @@ function sapisidAuthorization(
   if (!sapisid) return null;
 
   const timestamp = Math.floor(Date.now() / 1000);
+  // Only emit 1P/3P hashes for their own cookies (matches yt-dlp / Chrome).
   const pairs: [string, string | null][] = [
     ["SAPISIDHASH", sapisid],
-    [
-      "SAPISID1PHASH",
-      cookieValue(cookie, "__Secure-1PAPISID") || sapisid,
-    ],
-    [
-      "SAPISID3PHASH",
-      cookieValue(cookie, "__Secure-3PAPISID") || sapisid,
-    ],
+    ["SAPISID1PHASH", cookieValue(cookie, "__Secure-1PAPISID")],
+    ["SAPISID3PHASH", cookieValue(cookie, "__Secure-3PAPISID")],
   ];
 
   const parts: string[] = [];
   for (const [scheme, sid] of pairs) {
     if (!sid) continue;
     const digest = createHash("sha1")
-      .update(`${datasyncId} ${timestamp} ${sid} ${origin}`)
+      .update(
+        userSessionId
+          ? `${userSessionId} ${timestamp} ${sid} ${origin}`
+          : `${timestamp} ${sid} ${origin}`,
+      )
       .digest("hex");
-    parts.push(`${scheme} ${timestamp}_${digest}_u`);
+    parts.push(
+      userSessionId
+        ? `${scheme} ${timestamp}_${digest}_u`
+        : `${scheme} ${timestamp}_${digest}`,
+    );
   }
   return parts.length ? parts.join(" ") : null;
 }
 
-async function resolveDatasyncId(cookie: string): Promise<string | null> {
+interface YoutubeMusicSession {
+  userSessionId: string | null;
+  delegatedSessionId: string | null;
+}
+
+let cachedSession: YoutubeMusicSession | null = null;
+
+async function resolveYoutubeMusicSession(
+  cookie: string,
+): Promise<YoutubeMusicSession> {
   const config = useRuntimeConfig();
-  const fromEnv = String(config.youtubeMusic?.datasyncId ?? "")
-    .trim()
-    .split("||")[0]
-    .trim();
+  const fromEnv = String(config.youtubeMusic?.datasyncId ?? "").trim();
   if (fromEnv) {
-    cachedDatasyncId = fromEnv;
-    return fromEnv;
+    const parsed = parseDatasyncId(fromEnv);
+    cachedSession = parsed;
+    return parsed;
   }
-  if (cachedDatasyncId) return cachedDatasyncId;
+  if (cachedSession) return cachedSession;
 
   try {
     const response = await undiciFetch(`${YTM_ORIGIN}/`, {
@@ -105,23 +137,23 @@ async function resolveDatasyncId(cookie: string): Promise<string | null> {
     });
     const html = await response.text();
     const match = html.match(/"DATASYNC_ID":"([^"]+)"/);
-    const id = match?.[1]?.split("||")[0]?.trim() || null;
-    if (!id) {
+    const parsed = parseDatasyncId(match?.[1] ?? "");
+    if (!parsed.userSessionId) {
       console.warn(
         "[YouTube Music] Could not find DATASYNC_ID on music.youtube.com (cookie may be expired)",
       );
-      return null;
+      return { userSessionId: null, delegatedSessionId: null };
     }
     if (!/"LOGGED_IN"\s*:\s*true/.test(html)) {
       console.warn(
         "[YouTube Music] music.youtube.com session is not logged in",
       );
     }
-    cachedDatasyncId = id;
-    return id;
+    cachedSession = parsed;
+    return parsed;
   } catch (err) {
     console.error("[YouTube Music] DATASYNC_ID fetch failed:", err);
-    return null;
+    return { userSessionId: null, delegatedSessionId: null };
   }
 }
 
@@ -286,6 +318,55 @@ export function buildYoutubeMusicStatsFromHistory(
   };
 }
 
+async function browseMusicHistory(
+  cookie: string,
+  authorization: string,
+  authUser: string,
+  delegatedSessionId: string | null,
+): Promise<{ ok: boolean; status: number; data: unknown }> {
+  const userContext: Record<string, string> = {};
+  if (delegatedSessionId) {
+    // Brand / secondary channel: history is scoped to onBehalfOfUser.
+    userContext.onBehalfOfUser = delegatedSessionId;
+  }
+
+  const response = await undiciFetch(`${YTM_BROWSE_URL}&key=${YTM_API_KEY}`, {
+    dispatcher: ytmAgent,
+    method: "POST",
+    headers: {
+      Accept: "*/*",
+      "Content-Type": "application/json",
+      Cookie: `${cookie}; SOCS=CAI`,
+      Authorization: authorization,
+      Origin: YTM_ORIGIN,
+      "X-Origin": YTM_ORIGIN,
+      Referer: `${YTM_ORIGIN}/`,
+      "X-Goog-AuthUser": authUser,
+      "X-Youtube-Client-Name": "67",
+      "X-Youtube-Client-Version": CLIENT_VERSION,
+      "User-Agent": DEFAULT_UA,
+    },
+    body: JSON.stringify({
+      context: {
+        client: {
+          clientName: "WEB_REMIX",
+          clientVersion: CLIENT_VERSION,
+          hl: "en",
+          gl: "TR",
+        },
+        user: userContext,
+      },
+      browseId: "FEmusic_history",
+    }),
+  });
+
+  if (!response.ok) {
+    return { ok: false, status: response.status, data: null };
+  }
+
+  return { ok: true, status: response.status, data: await response.json() };
+}
+
 export async function fetchYoutubeMusic(): Promise<YoutubeMusicPayload | null> {
   const config = useRuntimeConfig();
   const cookie = String(config.youtubeMusic?.cookie ?? "").trim();
@@ -301,65 +382,69 @@ export async function fetchYoutubeMusic(): Promise<YoutubeMusicPayload | null> {
     return null;
   }
 
-  const datasyncId = await resolveDatasyncId(cookie);
-  if (!datasyncId) return null;
-
+  const session = await resolveYoutubeMusicSession(cookie);
   const authUser = normalizeAuthUser(config.youtubeMusic?.authUser);
-  const authorization = sapisidAuthorization(cookie, YTM_ORIGIN, datasyncId);
-  if (!authorization) return null;
+
+  // Prefer modern `_u` hash when we have a user session id; fall back to classic.
+  const authModes: Array<{
+    label: "modern" | "classic";
+    authorization: string;
+  }> = [];
+  const modern = sapisidAuthorization(
+    cookie,
+    YTM_ORIGIN,
+    session.userSessionId,
+  );
+  if (modern && session.userSessionId) {
+    authModes.push({ label: "modern", authorization: modern });
+  }
+  const classic = sapisidAuthorization(cookie, YTM_ORIGIN, null);
+  if (classic) {
+    authModes.push({ label: "classic", authorization: classic });
+  }
+  if (!authModes.length) return null;
 
   try {
-    const response = await undiciFetch(`${YTM_BROWSE_URL}&key=${YTM_API_KEY}`, {
-      dispatcher: ytmAgent,
-      method: "POST",
-      headers: {
-        Accept: "*/*",
-        "Content-Type": "application/json",
-        Cookie: `${cookie}; SOCS=CAI`,
-        Authorization: authorization,
-        Origin: YTM_ORIGIN,
-        "X-Origin": YTM_ORIGIN,
-        Referer: `${YTM_ORIGIN}/`,
-        "X-Goog-AuthUser": authUser,
-        "X-Youtube-Client-Name": "67",
-        "X-Youtube-Client-Version": CLIENT_VERSION,
-        "User-Agent": DEFAULT_UA,
-      },
-      body: JSON.stringify({
-        context: {
-          client: {
-            clientName: "WEB_REMIX",
-            clientVersion: CLIENT_VERSION,
-            hl: "en",
-            gl: "TR",
-          },
-        },
-        browseId: "FEmusic_history",
-      }),
-    });
-
-    if (!response.ok) {
-      console.warn(
-        "[YouTube Music] History browse failed:",
-        JSON.stringify({ status: response.status }),
+    let lastStatus = 0;
+    for (const mode of authModes) {
+      const result = await browseMusicHistory(
+        cookie,
+        mode.authorization,
+        authUser,
+        session.delegatedSessionId,
       );
-      return null;
+      lastStatus = result.status;
+      if (!result.ok) {
+        console.warn(
+          "[YouTube Music] History browse failed:",
+          JSON.stringify({ status: result.status, auth: mode.label }),
+        );
+        continue;
+      }
+
+      const tracks = parseHistoryTracks(result.data);
+      const track = tracks[0];
+      if (!track) {
+        console.warn(
+          "[YouTube Music] History browse returned no parseable tracks:",
+          JSON.stringify({ auth: mode.label }),
+        );
+        continue;
+      }
+
+      return {
+        ...track,
+        stats: buildYoutubeMusicStatsFromHistory(tracks),
+      };
     }
 
-    const data = await response.json();
-    const tracks = parseHistoryTracks(data);
-    const track = tracks[0];
-    if (!track) {
+    if (lastStatus) {
       console.warn(
-        "[YouTube Music] History browse returned no parseable tracks",
+        "[YouTube Music] All history auth modes failed:",
+        JSON.stringify({ lastStatus }),
       );
-      return null;
     }
-
-    return {
-      ...track,
-      stats: buildYoutubeMusicStatsFromHistory(tracks),
-    };
+    return null;
   } catch (err) {
     console.error("[YouTube Music] fetchYoutubeMusic error:", err);
     return null;
