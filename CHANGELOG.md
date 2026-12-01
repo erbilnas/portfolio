@@ -8,6 +8,20 @@
 
 ### Features
 
+* **music:** add YouTube Music card variant ([b70ff02](https://github.com/erbilnas/portfolio/commit/b70ff02522bc409ab383ce76bd2cdf3be3e0ca27))
+* **music:** add YouTube Music OAuth refresh tokens ([20a02d3](https://github.com/erbilnas/portfolio/commit/20a02d364778d370f68911bdf74e436958221bc6))
+* **music:** persist 30-day youtube music plays ([9fa6edc](https://github.com/erbilnas/portfolio/commit/9fa6edc63c90ec2cc3f7f968cbe24535281fbbe5))
+
+# [6.12.0-preview.6](https://github.com/erbilnas/portfolio/compare/v6.12.0-preview.5...v6.12.0-preview.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **music:** load oauth recents from last played ([b2f60f9](https://github.com/erbilnas/portfolio/commit/b2f60f9202428cb5bc0b8a4f68657618f4050885))
+
+
+### Features
+
 * **music:** add YouTube Music OAuth refresh tokens ([20a02d3](https://github.com/erbilnas/portfolio/commit/20a02d364778d370f68911bdf74e436958221bc6))
 * **music:** persist 30-day youtube music plays ([9fa6edc](https://github.com/erbilnas/portfolio/commit/9fa6edc63c90ec2cc3f7f968cbe24535281fbbe5))
 
