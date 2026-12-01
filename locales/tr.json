@@ -61,8 +61,9 @@
     "actionsLabel": "Özgeçmiş ve siteler",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
+    "sitesSkillsMark": "AI",
     "sitesScriptsAria": "Scripts, küçük tarayıcı ve komut satırı betikleri kataloğu",
-    "sitesSkillsAria": "Skills, agent skill kataloğu",
+    "sitesSkillsAria": "AI Skills, agent skill kataloğu",
     "flippingWords": [
       "sürekli öğrenen bir teknoloji tutkunu",
       "tutkulu bir yazılım mühendisi",
