@@ -67,7 +67,7 @@ const runtimeConfig = {
   youtubeMusic: {
     cookie: process.env.YOUTUBE_MUSIC_COOKIE,
     authUser: process.env.YOUTUBE_MUSIC_AUTH_USER || "0",
-    // Optional: first segment of ytcfg DATASYNC_ID (skips homepage scrape).
+    // Optional full ytcfg DATASYNC_ID (`user||` or `delegated||user`); skips homepage scrape.
     datasyncId: process.env.YOUTUBE_MUSIC_DATASYNC_ID,
   },
   lifetime_stats: {

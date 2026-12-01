@@ -45,6 +45,32 @@ function parseFixture(data) {
   return null;
 }
 
+/** Mirrors parseDatasyncId in youtube-music.ts */
+function parseDatasyncId(raw) {
+  const value = String(raw ?? "").trim();
+  if (!value) return { userSessionId: null, delegatedSessionId: null };
+
+  const sep = value.indexOf("||");
+  if (sep === -1) {
+    return { userSessionId: value, delegatedSessionId: null };
+  }
+
+  const first = value.slice(0, sep).trim();
+  const second = value.slice(sep + 2).trim();
+  if (second) {
+    return { userSessionId: second, delegatedSessionId: first || null };
+  }
+  return { userSessionId: first || null, delegatedSessionId: null };
+}
+
+/** Mirrors sapisidAuthorization hash body selection. */
+function sapisidDigest(timestamp, sid, origin, userSessionId) {
+  const input = userSessionId
+    ? `${userSessionId} ${timestamp} ${sid} ${origin}`
+    : `${timestamp} ${sid} ${origin}`;
+  return createHash("sha1").update(input).digest("hex");
+}
+
 const fixture = {
   contents: {
     singleColumnBrowseResultsRenderer: {
@@ -111,15 +137,51 @@ assert.equal(track?.artist, "Oasis");
 assert.equal(track?.album.name, "What's the Story");
 assert.match(track?.album.image ?? "", /ytimg/);
 
+const primary = parseDatasyncId("user-session-id||");
+assert.equal(primary.userSessionId, "user-session-id");
+assert.equal(primary.delegatedSessionId, null);
+
+const brand = parseDatasyncId("delegated-id||user-session-id");
+assert.equal(brand.userSessionId, "user-session-id");
+assert.equal(brand.delegatedSessionId, "delegated-id");
+
+const bare = parseDatasyncId("just-user");
+assert.equal(bare.userSessionId, "just-user");
+assert.equal(bare.delegatedSessionId, null);
+
+// Regression: taking split("||")[0] on brand accounts hashes the delegated id.
+assert.notEqual(
+  brand.userSessionId,
+  "delegated-id||user-session-id".split("||")[0],
+);
+
 const ts = 1700000000;
 const sapisid = "abc";
 const origin = "https://music.youtube.com";
-const digest = createHash("sha1")
-  .update(`${ts} ${sapisid} ${origin}`)
-  .digest("hex");
+const userSessionId = "user-session-id";
+
+const classicDigest = sapisidDigest(ts, sapisid, origin, null);
 assert.equal(
-  `SAPISIDHASH ${ts}_${digest}`,
-  `SAPISIDHASH ${ts}_${createHash("sha1").update(`${ts} ${sapisid} ${origin}`).digest("hex")}`,
+  classicDigest,
+  createHash("sha1").update(`${ts} ${sapisid} ${origin}`).digest("hex"),
+);
+
+const modernDigest = sapisidDigest(ts, sapisid, origin, userSessionId);
+assert.equal(
+  modernDigest,
+  createHash("sha1")
+    .update(`${userSessionId} ${ts} ${sapisid} ${origin}`)
+    .digest("hex"),
+);
+assert.notEqual(classicDigest, modernDigest);
+
+const modernHeader = `SAPISIDHASH ${ts}_${modernDigest}_u`;
+assert.match(modernHeader, /_u$/);
+assert.equal(
+  modernHeader,
+  `SAPISIDHASH ${ts}_${createHash("sha1")
+    .update(`${userSessionId} ${ts} ${sapisid} ${origin}`)
+    .digest("hex")}_u`,
 );
 
 /** Mirrors buildYoutubeMusicStatsFromHistory ranking. */
