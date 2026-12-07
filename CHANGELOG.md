@@ -1,3 +1,10 @@
+# [6.13.0-preview.3](https://github.com/erbilnas/portfolio/compare/v6.13.0-preview.2...v6.13.0-preview.3) (2026-12-07)
+
+
+### Features
+
+* **writing:** dedupe Medium republications onto X Articles ([3bcb9e6](https://github.com/erbilnas/portfolio/commit/3bcb9e66e908a21e59257644099d87a2540dfccc))
+
 # [6.13.0-preview.2](https://github.com/erbilnas/portfolio/compare/v6.13.0-preview.1...v6.13.0-preview.2) (2026-12-07)
 
 
