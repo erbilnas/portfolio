@@ -775,8 +775,8 @@
         "thisYear": "This year",
         "inProgress": "In progress",
         "toRead": "Want to read",
-        "avgMyRating": "Avg. rating",
-        "pagesRead": "Pages read",
+        "avgMyRating": "Avg. this year",
+        "pagesRead": "Pages this year",
         "topAuthors": "Top authors"
       },
       "github": {

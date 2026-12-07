@@ -775,8 +775,8 @@
         "thisYear": "今年",
         "inProgress": "読書中",
         "toRead": "読みたい",
-        "avgMyRating": "平均評価",
-        "pagesRead": "読んだページ",
+        "avgMyRating": "今年の平均評価",
+        "pagesRead": "今年読んだページ",
         "topAuthors": "よく読む著者"
       },
       "github": {
