@@ -415,6 +415,16 @@ const coverTransitionClass = computed(() =>
                       : t("currentVibes.cards.blog.sourceMedium")
                   }}
                 </span>
+                <template v-if="metadata.blogOriginalSource === 'medium'">
+                  <span
+                    class="text-neutral-300 dark:text-neutral-600"
+                    aria-hidden="true"
+                    >·</span
+                  >
+                  <span class="text-neutral-500 dark:text-neutral-400">
+                    {{ t("currentVibes.cards.blog.sourceOriginallyMedium") }}
+                  </span>
+                </template>
               </template>
             </template>
             <template v-else-if="card.type === 'github'">
@@ -1241,6 +1251,10 @@ const coverTransitionClass = computed(() =>
                           : t("currentVibes.cards.blog.sourceMedium")
                       }}
                     </span>
+                    <template v-if="post.originalSource === 'medium'">
+                      ·
+                      {{ t("currentVibes.cards.blog.sourceOriginallyMedium") }}
+                    </template>
                     <template v-if="post.source && post.publishedDate">·</template>
                     {{ post.publishedDate }}
                     <template v-if="post.readTime">

@@ -728,7 +728,8 @@
         "topics": "Konular",
         "recentTitle": "Diğer yazılar",
         "sourceMedium": "Medium",
-        "sourceX": "X"
+        "sourceX": "X",
+        "sourceOriginallyMedium": "Önce Medium'da yayımlandı"
       },
       "map": {
         "title": "Gittiğim Yerler",

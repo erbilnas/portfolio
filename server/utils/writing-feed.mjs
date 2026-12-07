@@ -202,6 +202,126 @@ export const mergeStoredArticles = (existing, incoming) => {
   );
 };
 
+
+const MONTHS = {
+  january: "01",
+  february: "02",
+  march: "03",
+  april: "04",
+  may: "05",
+  june: "06",
+  july: "07",
+  august: "08",
+  september: "09",
+  october: "10",
+  november: "11",
+  december: "12",
+};
+
+const FIRST_PUBLISHED_RE =
+  /this article was first published on medium on\s+(.+?):\s*(https?:\/\/[^\s]+)/i;
+
+/**
+ * Strip query, hash, and trailing slashes so Medium URLs can be compared.
+ * @param {string | undefined} url
+ * @returns {string}
+ */
+export const normalizeMediumUrl = (url) => {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  try {
+    const parsed = new URL(trimmed);
+    const path = parsed.pathname.replace(/\/+$/, "") || "";
+    return `${parsed.protocol}//${parsed.host.toLowerCase()}${path}`;
+  } catch {
+    return trimmed.replace(/[?#].*$/, "").replace(/\/+$/, "");
+  }
+};
+
+/**
+ * @param {string | undefined} url
+ * @returns {{ slug: string, id?: string } | null}
+ */
+export const mediumPostKey = (url) => {
+  const normalized = normalizeMediumUrl(url);
+  if (!normalized) return null;
+  let path = normalized;
+  try {
+    path = new URL(normalized).pathname;
+  } catch {
+    const withoutHost = normalized.replace(/^https?:\/\/[^/]+/i, "");
+    path = withoutHost || normalized;
+  }
+  const segments = path.split("/").filter(Boolean);
+  const last = (segments[segments.length - 1] || "").replace(/\.html?$/i, "");
+  if (!last) return null;
+  const slug = last.toLowerCase();
+  const idMatch = slug.match(/([0-9a-f]{8,16})$/i);
+  return { slug, id: idMatch?.[1]?.toLowerCase() };
+};
+
+/**
+ * Match across hosts (erbilnas.medium.com vs medium.com/trendyol-tech)
+ * using the post slug or the trailing Medium id.
+ * @param {{ slug?: string, id?: string } | null} a
+ * @param {{ slug?: string, id?: string } | null} b
+ */
+export const mediumKeysMatch = (a, b) => {
+  if (!a || !b) return false;
+  if (a.slug && b.slug && a.slug === b.slug) return true;
+  if (a.id && b.id && a.id === b.id) return true;
+  return false;
+};
+
+/**
+ * @param {string | undefined} dateText
+ * @returns {string | undefined} YYYY-MM-DD when the English month form parses
+ */
+export const formatAttributionDate = (dateText) => {
+  if (!dateText) return undefined;
+  const match = String(dateText).trim().match(
+    /^([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})$/,
+  );
+  if (!match) {
+    const parsed = new Date(dateText);
+    return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+  }
+  const month = MONTHS[match[1].toLowerCase()];
+  if (!month) return undefined;
+  return `${match[3]}-${month}-${String(match[2]).padStart(2, "0")}`;
+};
+
+/**
+ * Parse the "first published on Medium" line from an X Article preview.
+ * @param {string | undefined} text
+ * @returns {{ dateText: string, publishedAt?: string, url: string } | null}
+ */
+export const parseFirstPublishedOnMedium = (text) => {
+  if (!text) return null;
+  const match = String(text).match(FIRST_PUBLISHED_RE);
+  if (!match) return null;
+  const dateText = match[1].trim();
+  const url = match[2].replace(/[),.;]+$/g, "");
+  if (!/^https?:\/\//i.test(url)) return null;
+  return {
+    dateText,
+    publishedAt: formatAttributionDate(dateText),
+    url,
+  };
+};
+
+/**
+ * @param {string | undefined} text
+ * @returns {string}
+ */
+export const stripFirstPublishedOnMedium = (text) => {
+  if (!text) return "";
+  return String(text)
+    .replace(FIRST_PUBLISHED_RE, "")
+    .replace(/^[ \t]*\n+/, "")
+    .trim();
+};
+
 /**
  * @param {object[]} mediumItems
  * @returns {object[]}
@@ -220,6 +340,10 @@ export const writingItemsFromMedium = (mediumItems) => {
         : [],
       readTime: estimateReadTime(item.description || item.content),
       source: "medium",
+      cover:
+        typeof item.thumbnail === "string" && item.thumbnail.trim()
+          ? item.thumbnail.trim()
+          : undefined,
     }));
 };
 
@@ -231,27 +355,94 @@ export const writingItemsFromX = (articles) => {
   if (!Array.isArray(articles)) return [];
   return articles
     .filter((item) => item && item.title && item.url)
-    .map((item) => ({
-      title: item.title,
-      link: item.url,
-      published_at: item.date,
-      description: item.preview || "",
-      categories: [],
-      readTime: estimateReadTime(item.preview),
-      source: "x",
-      cover: item.cover || undefined,
-    }));
+    .map((item) => {
+      const attribution = parseFirstPublishedOnMedium(item.preview);
+      const description = attribution
+        ? stripFirstPublishedOnMedium(item.preview)
+        : item.preview || "";
+      return {
+        title: item.title,
+        link: item.url,
+        published_at: item.date,
+        description,
+        categories: [],
+        readTime: estimateReadTime(description),
+        source: "x",
+        cover: item.cover || undefined,
+        mediumUrl: attribution?.url,
+        mediumPublishedAt: attribution?.publishedAt,
+      };
+    });
+};
+
+const combineRepublished = (xItem, mediumItem) => {
+  const description =
+    (xItem.description && xItem.description.trim()) ||
+    mediumItem.description ||
+    "";
+  return {
+    title: xItem.title || mediumItem.title,
+    link: xItem.link,
+    published_at:
+      mediumItem.published_at ||
+      xItem.mediumPublishedAt ||
+      xItem.published_at,
+    description,
+    categories: mediumItem.categories ?? [],
+    readTime:
+      mediumItem.readTime ||
+      estimateReadTime(mediumItem.description) ||
+      estimateReadTime(description),
+    source: "x",
+    originalSource: "medium",
+    cover: xItem.cover || mediumItem.cover,
+  };
 };
 
 /**
+ * Merge Medium and X items, collapsing X republications of a Medium post
+ * into a single entry that links to the X Article.
  * @param {object[]} mediumItems
  * @param {ReturnType<typeof normalizeStoredArticle>[]} xArticles
  */
 export const mergeWritingItems = (mediumItems, xArticles) => {
-  return [
-    ...writingItemsFromMedium(mediumItems),
-    ...writingItemsFromX(xArticles),
-  ].sort(comparePublishedDesc);
+  const medium = writingItemsFromMedium(mediumItems);
+  const xItems = writingItemsFromX(xArticles);
+  const usedMedium = new Set();
+  const merged = [];
+
+  for (const xItem of xItems) {
+    let match = null;
+    let matchIndex = -1;
+    if (xItem.mediumUrl) {
+      const xKey = mediumPostKey(xItem.mediumUrl);
+      matchIndex = medium.findIndex(
+        (item, index) =>
+          !usedMedium.has(index) && mediumKeysMatch(xKey, mediumPostKey(item.link)),
+      );
+      if (matchIndex >= 0) match = medium[matchIndex];
+    }
+
+    if (match) {
+      usedMedium.add(matchIndex);
+      merged.push(combineRepublished(xItem, match));
+    } else if (xItem.mediumUrl) {
+      merged.push({
+        ...xItem,
+        published_at: xItem.mediumPublishedAt || xItem.published_at,
+        source: "x",
+        originalSource: "medium",
+      });
+    } else {
+      merged.push(xItem);
+    }
+  }
+
+  for (let index = 0; index < medium.length; index += 1) {
+    if (!usedMedium.has(index)) merged.push(medium[index]);
+  }
+
+  return merged.sort(comparePublishedDesc);
 };
 
 /**
@@ -309,6 +500,7 @@ export const buildWritingPayload = (items) => {
     categories: (recentPost.categories ?? []).filter(Boolean),
     readTime: recentPost.readTime ?? estimateReadTime(recentPost.description),
     source: recentPost.source,
+    originalSource: recentPost.originalSource,
     stats: buildWritingStats(items),
     recent: items.slice(0, 5).map((item) => ({
       title: item.title,
@@ -316,6 +508,7 @@ export const buildWritingPayload = (items) => {
       published_at: item.published_at,
       readTime: item.readTime ?? estimateReadTime(item.description),
       source: item.source,
+      originalSource: item.originalSource,
     })),
   };
 };
