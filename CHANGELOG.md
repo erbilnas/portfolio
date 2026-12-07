@@ -1,3 +1,18 @@
+# [6.13.0](https://github.com/erbilnas/portfolio/compare/v6.12.0...v6.13.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **guestbook:** rate-limit on proxy-appended client IP ([61b0c0b](https://github.com/erbilnas/portfolio/commit/61b0c0ba35373d436f09a33d801a2c94b952fe8e))
+* **writing:** allow X Articles sync when main has no data dir ([b0abcfa](https://github.com/erbilnas/portfolio/commit/b0abcfadeba13479528473801a566e59c241cced))
+
+
+### Features
+
+* **goodreads:** replace retired RSS with Year in Books ([bfb39c3](https://github.com/erbilnas/portfolio/commit/bfb39c3373487cc6168279eba7605f58787a81f8))
+* **writing:** dedupe Medium republications onto X Articles ([3bcb9e6](https://github.com/erbilnas/portfolio/commit/3bcb9e66e908a21e59257644099d87a2540dfccc))
+* **writing:** merge X Articles with the Medium feed ([8982ddb](https://github.com/erbilnas/portfolio/commit/8982ddb713def4e8b1893a8a31868f29452baaab))
+
 # [6.13.0-preview.4](https://github.com/erbilnas/portfolio/compare/v6.13.0-preview.3...v6.13.0-preview.4) (2026-12-07)
 
 
