@@ -34,6 +34,11 @@ jobs:
         run: |
           git fetch origin preview
           git checkout origin/preview -- scripts/sync-x-articles.mjs server/utils/writing-feed.mjs
+          if git checkout origin/preview -- data/x-articles.json; then
+            echo "Seeded data/x-articles.json from preview."
+          else
+            echo "preview has no data/x-articles.json yet; the script will start from an empty list."
+          fi
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v1

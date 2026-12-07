@@ -2,8 +2,9 @@
 /**
  * Fetch @erbilnas X Articles via API v2 user timeline and write data/x-articles.json.
  * Exits 0 with a notice when X_BEARER_TOKEN is missing. Never prints the token.
+ * A missing data/ directory or JSON file is treated as an empty list.
  */
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -19,19 +20,11 @@ const MAX_RESULTS = 100;
 const API_BASE = "https://api.x.com/2";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outFile = join(root, "data", "x-articles.json");
+export const defaultOutFile = join(root, "data", "x-articles.json");
 
-const token = process.env.X_BEARER_TOKEN?.trim() ?? "";
-if (!token) {
-  console.log(
-    "X_BEARER_TOKEN is not set; skipping X Articles sync. Add the repo secret and re-run the workflow.",
-  );
-  process.exit(0);
-}
-
-const readExisting = async () => {
+export const loadExistingXArticles = async (file = defaultOutFile) => {
   try {
-    const raw = await readFile(outFile, "utf8");
+    const raw = await readFile(file, "utf8");
     return parseXArticlesFile(JSON.parse(raw));
   } catch (error) {
     if (error && error.code === "ENOENT") return { articles: [] };
@@ -39,7 +32,12 @@ const readExisting = async () => {
   }
 };
 
-const fetchPage = async (params, attempt = 1) => {
+export const writeXArticlesFile = async (file, serialized) => {
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, serialized, "utf8");
+};
+
+const fetchPage = async (token, params, attempt = 1) => {
   const url = new URL(`${API_BASE}/users/${USER_ID}/tweets`);
   for (const [key, value] of Object.entries(params)) {
     if (value != null && value !== "") url.searchParams.set(key, String(value));
@@ -59,7 +57,7 @@ const fetchPage = async (params, attempt = 1) => {
       : 5_000 * attempt;
     console.log(`X API rate-limited (429); retrying in ${Math.round(waitMs / 1000)}s.`);
     await new Promise((resolve) => setTimeout(resolve, waitMs));
-    return fetchPage(params, attempt + 1);
+    return fetchPage(token, params, attempt + 1);
   }
 
   if (!response.ok) {
@@ -69,60 +67,76 @@ const fetchPage = async (params, attempt = 1) => {
   return response.json();
 };
 
-const existing = await readExisting();
-const incremental = Boolean(existing.newestId);
-const found = [];
-let newestId = existing.newestId;
-let paginationToken;
-
-for (let page = 0; page < MAX_PAGES; page += 1) {
-  const body = await fetchPage({
-    max_results: String(MAX_RESULTS),
-    "tweet.fields": "article,article_title,created_at,entities",
-    expansions: "article.cover_media,attachments.media_keys",
-    "media.fields": "url,preview_image_url,width,height,type,alt_text",
-    exclude: "replies,retweets",
-    ...(incremental && existing.newestId ? { since_id: existing.newestId } : {}),
-    ...(paginationToken ? { pagination_token: paginationToken } : {}),
-  });
-
-  const pageArticles = articlesFromTimeline(body);
-  found.push(...pageArticles);
-
-  const pagePosts = Array.isArray(body?.data) ? body.data : [];
-  for (const post of pagePosts) {
-    if (typeof post.id === "string" && (!newestId || post.id > newestId)) {
-      newestId = post.id;
-    }
-  }
-  if (typeof body?.meta?.newest_id === "string") {
-    if (!newestId || body.meta.newest_id > newestId) {
-      newestId = body.meta.newest_id;
-    }
+const sync = async () => {
+  const token = process.env.X_BEARER_TOKEN?.trim() ?? "";
+  if (!token) {
+    console.log(
+      "X_BEARER_TOKEN is not set; skipping X Articles sync. Add the repo secret and re-run the workflow.",
+    );
+    process.exit(0);
   }
 
-  paginationToken = body?.meta?.next_token;
-  if (!paginationToken) break;
-  // Incremental sync only needs new tweets; stop after the first empty page.
-  if (incremental && pagePosts.length === 0) break;
-}
+  const outFile = process.env.X_ARTICLES_FILE?.trim() || defaultOutFile;
+  const existing = await loadExistingXArticles(outFile);
+  const incremental = Boolean(existing.newestId);
+  const found = [];
+  let newestId = existing.newestId;
+  let paginationToken;
 
-const articles = mergeStoredArticles(existing.articles, found);
-const updatedAt = new Date().toISOString();
-const serialized = serializeXArticlesFile(
-  existing,
-  { articles, newestId },
-  updatedAt,
-);
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const body = await fetchPage(token, {
+      max_results: String(MAX_RESULTS),
+      "tweet.fields": "article,article_title,created_at,entities",
+      expansions: "article.cover_media,attachments.media_keys",
+      "media.fields": "url,preview_image_url,width,height,type,alt_text",
+      exclude: "replies,retweets",
+      ...(incremental && existing.newestId ? { since_id: existing.newestId } : {}),
+      ...(paginationToken ? { pagination_token: paginationToken } : {}),
+    });
 
-if (!serialized) {
-  console.log(
-    `X Articles unchanged (${articles.length} stored). Nothing to commit.`,
+    const pageArticles = articlesFromTimeline(body);
+    found.push(...pageArticles);
+
+    const pagePosts = Array.isArray(body?.data) ? body.data : [];
+    for (const post of pagePosts) {
+      if (typeof post.id === "string" && (!newestId || post.id > newestId)) {
+        newestId = post.id;
+      }
+    }
+    if (typeof body?.meta?.newest_id === "string") {
+      if (!newestId || body.meta.newest_id > newestId) {
+        newestId = body.meta.newest_id;
+      }
+    }
+
+    paginationToken = body?.meta?.next_token;
+    if (!paginationToken) break;
+    // Incremental sync only needs new tweets; stop after the first empty page.
+    if (incremental && pagePosts.length === 0) break;
+  }
+
+  const articles = mergeStoredArticles(existing.articles, found);
+  const updatedAt = new Date().toISOString();
+  const serialized = serializeXArticlesFile(
+    existing,
+    { articles, newestId },
+    updatedAt,
   );
-  process.exit(0);
-}
 
-await writeFile(outFile, serialized, "utf8");
-console.log(
-  `Wrote ${articles.length} X Article(s) to data/x-articles.json (${found.length} in this fetch).`,
-);
+  if (!serialized) {
+    console.log(
+      `X Articles unchanged (${articles.length} stored). Nothing to commit.`,
+    );
+    process.exit(0);
+  }
+
+  await writeXArticlesFile(outFile, serialized);
+  console.log(
+    `Wrote ${articles.length} X Article(s) to data/x-articles.json (${found.length} in this fetch).`,
+  );
+};
+
+const isDirectRun = process.argv[1] === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  await sync();
+}
