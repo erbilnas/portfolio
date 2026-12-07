@@ -2,6 +2,7 @@ import {
   NAME_MAX,
   NOTE_MAX,
   RATE_WINDOW_MS,
+  GLOBAL_SIGN_MAX,
   createRateLimiter,
   isHoneypotFilled,
   sanitizeField,
@@ -20,7 +21,7 @@ export interface GuestbookEntry {
 const ENTRIES_KEY = "entries";
 const APPROVED_CAP = 40;
 
-const limiter = createRateLimiter(RATE_WINDOW_MS);
+const limiter = createRateLimiter(RATE_WINDOW_MS, GLOBAL_SIGN_MAX);
 
 const storage = () => useStorage("guestbook");
 
