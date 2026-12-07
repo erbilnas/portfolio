@@ -1,3 +1,10 @@
+# [6.13.0-preview.4](https://github.com/erbilnas/portfolio/compare/v6.13.0-preview.3...v6.13.0-preview.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* **writing:** allow X Articles sync when main has no data dir ([b0abcfa](https://github.com/erbilnas/portfolio/commit/b0abcfadeba13479528473801a566e59c241cced))
+
 # [6.13.0-preview.3](https://github.com/erbilnas/portfolio/compare/v6.13.0-preview.2...v6.13.0-preview.3) (2026-12-07)
 
 
