@@ -1,3 +1,10 @@
+# [6.13.0-preview.2](https://github.com/erbilnas/portfolio/compare/v6.13.0-preview.1...v6.13.0-preview.2) (2026-12-07)
+
+
+### Features
+
+* **writing:** merge X Articles with the Medium feed ([8982ddb](https://github.com/erbilnas/portfolio/commit/8982ddb713def4e8b1893a8a31868f29452baaab))
+
 # [6.13.0-preview.1](https://github.com/erbilnas/portfolio/compare/v6.12.1-preview.1...v6.13.0-preview.1) (2026-12-07)
 
 
