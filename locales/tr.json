@@ -726,7 +726,9 @@
         "thisYear": "Bu yıl",
         "avgReadTime": "Ort. okuma",
         "topics": "Konular",
-        "recentTitle": "Diğer yazılar"
+        "recentTitle": "Diğer yazılar",
+        "sourceMedium": "Medium",
+        "sourceX": "X"
       },
       "map": {
         "title": "Gittiğim Yerler",

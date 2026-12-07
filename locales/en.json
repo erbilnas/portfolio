@@ -726,7 +726,9 @@
         "thisYear": "This year",
         "avgReadTime": "Avg. read",
         "topics": "Topics",
-        "recentTitle": "More posts"
+        "recentTitle": "More posts",
+        "sourceMedium": "Medium",
+        "sourceX": "X"
       },
       "map": {
         "title": "Places I've Been",

@@ -10,6 +10,7 @@ import type {
   MusicSource,
   SingleGameDetail,
   TraktWatchedDetail,
+  WritingSource,
 } from "~/types/current-vibes";
 import {
   groupTravelPlacesByCountry,
@@ -75,7 +76,9 @@ export interface CardMetadata {
     link: string;
     publishedDate: string;
     readTime?: number;
+    source?: WritingSource;
   }[];
+  blogSource?: WritingSource;
   // Map specific
   cities?: number;
   countries?: number;
@@ -380,7 +383,9 @@ export const useCardsMetadata = () => {
               link: item.link,
               publishedDate: formatDate(item.published_at, locale.value),
               readTime: item.readTime,
+              source: item.source,
             })),
+            blogSource: post?.source,
             statsCategory: hasStats
               ? t("currentVibes.cards.blog.statsTitle")
               : undefined,

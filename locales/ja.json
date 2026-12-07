@@ -726,7 +726,9 @@
         "thisYear": "今年",
         "avgReadTime": "平均読了",
         "topics": "トピック",
-        "recentTitle": "ほかの記事"
+        "recentTitle": "ほかの記事",
+        "sourceMedium": "Medium",
+        "sourceX": "X"
       },
       "map": {
         "title": "訪れた場所",
