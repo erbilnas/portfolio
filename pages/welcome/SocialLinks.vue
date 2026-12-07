@@ -176,7 +176,7 @@ const linkStyle = (href: string) => {
         <a
           :href="href"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="me noopener noreferrer"
           :class="iconLinkClass"
           :style="linkStyle(href)"
           :aria-label="label"
@@ -229,7 +229,7 @@ const linkStyle = (href: string) => {
         <a
           :href="link.href"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="me noopener noreferrer"
           :class="moreItemClass"
           @pointerenter="onLinkPointerEnter(link.label)"
           @pointerleave="activeLabel = moreOpen ? moreLabel : ''"
