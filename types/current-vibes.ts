@@ -178,10 +178,10 @@ export interface GitHubStats {
 }
 
 export interface GoodreadsReadingStats {
-  booksRead: number;
-  booksThisYear: number;
-  currentlyReading: number;
-  toRead: number;
+  booksRead?: number;
+  booksThisYear?: number;
+  currentlyReading?: number;
+  toRead?: number;
   averageRating?: number;
   pagesRead?: number;
   topAuthors?: string[];

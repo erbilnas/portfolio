@@ -775,8 +775,8 @@
         "thisYear": "Bu yıl",
         "inProgress": "Devam eden",
         "toRead": "Okunacak",
-        "avgMyRating": "Ort. puan",
-        "pagesRead": "Okunan sayfa",
+        "avgMyRating": "Bu yıl ort.",
+        "pagesRead": "Bu yıl okunan sayfa",
         "topAuthors": "En çok okunan yazarlar"
       },
       "github": {
