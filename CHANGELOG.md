@@ -1,3 +1,10 @@
+## [6.12.1-preview.1](https://github.com/erbilnas/portfolio/compare/v6.12.0...v6.12.1-preview.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **guestbook:** rate-limit on proxy-appended client IP ([61b0c0b](https://github.com/erbilnas/portfolio/commit/61b0c0ba35373d436f09a33d801a2c94b952fe8e))
+
 # [6.12.0](https://github.com/erbilnas/portfolio/compare/v6.11.1...v6.12.0) (2026-12-01)
 
 
