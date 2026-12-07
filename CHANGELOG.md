@@ -1,3 +1,10 @@
+# [6.13.0-preview.1](https://github.com/erbilnas/portfolio/compare/v6.12.1-preview.1...v6.13.0-preview.1) (2026-12-07)
+
+
+### Features
+
+* **goodreads:** replace retired RSS with Year in Books ([bfb39c3](https://github.com/erbilnas/portfolio/commit/bfb39c3373487cc6168279eba7605f58787a81f8))
+
 ## [6.12.1-preview.1](https://github.com/erbilnas/portfolio/compare/v6.12.0...v6.12.1-preview.1) (2026-12-07)
 
 
