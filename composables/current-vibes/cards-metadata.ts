@@ -77,8 +77,10 @@ export interface CardMetadata {
     publishedDate: string;
     readTime?: number;
     source?: WritingSource;
+    originalSource?: WritingSource;
   }[];
   blogSource?: WritingSource;
+  blogOriginalSource?: WritingSource;
   // Map specific
   cities?: number;
   countries?: number;
@@ -384,8 +386,10 @@ export const useCardsMetadata = () => {
               publishedDate: formatDate(item.published_at, locale.value),
               readTime: item.readTime,
               source: item.source,
+              originalSource: item.originalSource,
             })),
             blogSource: post?.source,
+            blogOriginalSource: post?.originalSource,
             statsCategory: hasStats
               ? t("currentVibes.cards.blog.statsTitle")
               : undefined,

@@ -10,11 +10,19 @@ import {
   estimateReadTime,
   mergeStoredArticles,
   mergeWritingItems,
+  mediumKeysMatch,
+  mediumPostKey,
+  normalizeMediumUrl,
+  parseFirstPublishedOnMedium,
   parseXArticlesFile,
   serializeXArticlesFile,
+  stripFirstPublishedOnMedium,
   writingItemsFromMedium,
   writingItemsFromX,
 } from "./writing-feed.mjs";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const mediumItem = (overrides = {}) => ({
   title: "Medium post",
@@ -264,4 +272,235 @@ test("comparePublishedDesc prefers valid dates over invalid ones", () => {
     { published_at: "2026-01-01T00:00:00.000Z" },
   ].sort(comparePublishedDesc);
   assert.equal(rows[0].published_at, "2026-01-01T00:00:00.000Z");
+});
+
+
+const realXFile = parseXArticlesFile(
+  JSON.parse(
+    readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), "../../data/x-articles.json"),
+      "utf8",
+    ),
+  ),
+);
+
+const realMediumItems = [
+  {
+    title: "How I keep improving my personal site",
+    pubDate: "2026-11-27 13:07:06",
+    link: "https://erbilnas.medium.com/how-i-keep-improving-my-personal-site-aafc6093c9cb?source=rss-c024944475d2------2",
+    description:
+      "<p>I treat my portfolio as a ecosystem I keep shipping: live Spotify and Trakt data, a curated projects stage, a guestbook with moderation, three languages, and a Coolify deploy on a Hetzner box.</p>",
+    thumbnail: "https://cdn-images-1.medium.com/max/1024/personal-site.jpg",
+    categories: [
+      "self-improvement",
+      "portfolio",
+      "web-development",
+      "software-engineering",
+      "nuxtjs",
+    ],
+  },
+  {
+    title: "Implementing RTL Support in Baklava: A Deep Dive",
+    pubDate: "2024-11-04 07:29:42",
+    link: "https://medium.com/trendyol-tech/implementing-rtl-support-in-baklava-a-deep-dive-23a2d4d95674?source=rss-c024944475d2------2",
+    description:
+      "<figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/baklava.jpg\"></figure><p>In today’s interconnected world, creating web applications that cater to a global audience means taking right-to-left languages seriously.</p>",
+    thumbnail: "https://cdn-images-1.medium.com/max/1024/baklava.jpg",
+    categories: ["design-systems", "css-custom-properties", "baklava", "rtl-design"],
+  },
+  {
+    title: "Vite: Webpack Killer or Something Else?",
+    pubDate: "2023-01-24 08:35:17",
+    link: "https://medium.com/trendyol-tech/vite-webpack-killer-or-something-else-87019b4aeca2?source=rss-c024944475d2------2",
+    description:
+      "<p>Vite.js is a rapid development tool for modern web projects. What is Vite? Vite is a build tool and development server that aims to provide a faster and leaner development experience.</p>",
+    thumbnail: "https://cdn-images-1.medium.com/max/1024/vite.jpg",
+    categories: ["javascript", "frontend", "bundling", "vitejs", "typescript"],
+  },
+  {
+    title: "What’s Web3 Authentication? How Can We Use It?",
+    pubDate: "2022-04-13 22:27:56",
+    link: "https://medium.com/trendyol-tech/whats-web3-authentication-how-can-we-use-it-4911130869ac?source=rss-c024944475d2------2",
+    description:
+      "<p>Today, everyone is talking about Web3 (also known as Web 3.0 or the decentralized web) and how passwordless authentication might work in practice.</p>",
+    thumbnail: "https://cdn-images-1.medium.com/max/1024/web3.jpg",
+    categories: ["passwordless", "auth", "javascript", "web3", "security"],
+  },
+];
+
+test("normalizeMediumUrl strips query strings and trailing slashes", () => {
+  assert.equal(
+    normalizeMediumUrl(
+      "https://erbilnas.medium.com/how-i-keep-improving-my-personal-site-aafc6093c9cb?source=rss-c024944475d2------2/",
+    ),
+    "https://erbilnas.medium.com/how-i-keep-improving-my-personal-site-aafc6093c9cb",
+  );
+  assert.equal(
+    normalizeMediumUrl(
+      "https://medium.com/trendyol-tech/vite-webpack-killer-or-something-else-87019b4aeca2/",
+    ),
+    "https://medium.com/trendyol-tech/vite-webpack-killer-or-something-else-87019b4aeca2",
+  );
+});
+
+test("mediumPostKey matches the same post across different Medium hosts", () => {
+  const personal = mediumPostKey(
+    "https://erbilnas.medium.com/how-i-keep-improving-my-personal-site-aafc6093c9cb?source=rss",
+  );
+  const dotted = mediumPostKey(
+    "https://medium.com/@erbilnas/how-i-keep-improving-my-personal-site-aafc6093c9cb/",
+  );
+  assert.equal(personal.slug, "how-i-keep-improving-my-personal-site-aafc6093c9cb");
+  assert.equal(personal.id, "aafc6093c9cb");
+  assert.equal(mediumKeysMatch(personal, dotted), true);
+
+  const trendyol = mediumPostKey(
+    "https://medium.com/trendyol-tech/implementing-rtl-support-in-baklava-a-deep-dive-23a2d4d95674",
+  );
+  const byIdOnly = mediumPostKey("https://medium.com/p/23a2d4d95674");
+  assert.equal(mediumKeysMatch(trendyol, byIdOnly), true);
+  assert.equal(mediumKeysMatch(personal, trendyol), false);
+});
+
+test("parseFirstPublishedOnMedium reads the real 4-article previews", () => {
+  assert.equal(realXFile.articles.length, 4);
+  const parsed = realXFile.articles.map((article) =>
+    parseFirstPublishedOnMedium(article.preview),
+  );
+  assert.deepEqual(
+    parsed.map((item) => item.publishedAt),
+    ["2026-11-27", "2024-11-04", "2023-01-24", "2022-04-13"],
+  );
+  assert.equal(
+    parsed[0].url,
+    "https://erbilnas.medium.com/how-i-keep-improving-my-personal-site-aafc6093c9cb",
+  );
+  assert.equal(
+    parsed[1].url,
+    "https://medium.com/trendyol-tech/implementing-rtl-support-in-baklava-a-deep-dive-23a2d4d95674",
+  );
+  assert.equal(
+    stripFirstPublishedOnMedium(realXFile.articles[0].preview).startsWith(
+      "I treat my portfolio as a ecosystem",
+    ),
+    true,
+  );
+  assert.equal(
+    /first published on Medium/i.test(
+      stripFirstPublishedOnMedium(realXFile.articles[0].preview),
+    ),
+    false,
+  );
+});
+
+test("mergeWritingItems dedupes the real 4 Medium republications onto X", () => {
+  const items = mergeWritingItems(realMediumItems, realXFile.articles);
+  assert.equal(items.length, 4);
+  assert.deepEqual(
+    items.map((item) => ({
+      title: item.title,
+      published_at: item.published_at,
+      link: item.link,
+      source: item.source,
+      originalSource: item.originalSource,
+    })),
+    [
+      {
+        title: "How I keep improving my personal site",
+        published_at: "2026-11-27 13:07:06",
+        link: "https://x.com/i/article/2129871927590162432",
+        source: "x",
+        originalSource: "medium",
+      },
+      {
+        title: "Implementing RTL Support in Baklava: A Deep Dive",
+        published_at: "2024-11-04 07:29:42",
+        link: "https://x.com/i/article/2129874785010135040",
+        source: "x",
+        originalSource: "medium",
+      },
+      {
+        title: "Vite: Webpack Killer or Something Else?",
+        published_at: "2023-01-24 08:35:17",
+        link: "https://x.com/i/article/2129878528313200640",
+        source: "x",
+        originalSource: "medium",
+      },
+      {
+        title: "What’s Web3 Authentication? How Can We Use It?",
+        published_at: "2022-04-13 22:27:56",
+        link: "https://x.com/i/article/2129874803993554944",
+        source: "x",
+        originalSource: "medium",
+      },
+    ],
+  );
+
+  assert.equal(items[0].cover, "https://pbs.twimg.com/media/HY7mL8IWwAAtwZY.jpg");
+  assert.deepEqual(items[0].categories, realMediumItems[0].categories);
+  assert.ok(items[0].readTime >= writingItemsFromMedium([realMediumItems[0]])[0].readTime);
+  assert.equal(/first published on Medium/i.test(items[0].description), false);
+  assert.match(items[0].description, /ecosystem I keep shipping/);
+
+  const payload = buildWritingPayload(items);
+  assert.equal(payload.source, "x");
+  assert.equal(payload.originalSource, "medium");
+  assert.equal(payload.recent.length, 4);
+  assert.equal(payload.stats.postsInFeed, 4);
+  assert.equal(payload.stats.postsThisYear, 1);
+  assert.ok(payload.stats.topics.includes("javascript"));
+  assert.ok(payload.stats.topics.includes("baklava"));
+});
+
+test("mergeWritingItems keeps unmatched Medium and original X items as they are", () => {
+  const items = mergeWritingItems(
+    [
+      mediumItem({
+        title: "Only on Medium",
+        pubDate: "2021-01-01T00:00:00Z",
+        link: "https://medium.com/@erbilnas/only-on-medium-aaaaaaaaaaaa",
+      }),
+      ...realMediumItems,
+    ],
+    [
+      ...realXFile.articles,
+      xArticle({
+        id: "original",
+        title: "Original X Article",
+        preview: "A post that never lived on Medium.",
+        url: "https://x.com/i/article/original",
+        date: "2026-12-01T00:00:00.000Z",
+      }),
+    ],
+  );
+  assert.equal(items.length, 6);
+  const onlyMedium = items.find((item) => item.title === "Only on Medium");
+  const originalX = items.find((item) => item.title === "Original X Article");
+  assert.equal(onlyMedium.source, "medium");
+  assert.equal(onlyMedium.link.includes("only-on-medium"), true);
+  assert.equal(onlyMedium.originalSource, undefined);
+  assert.equal(originalX.source, "x");
+  assert.equal(originalX.published_at, "2026-12-01T00:00:00.000Z");
+  assert.equal(originalX.originalSource, undefined);
+});
+
+test("mergeWritingItems uses the parsed Medium date when the feed has no match", () => {
+  const items = mergeWritingItems([], [realXFile.articles[0]]);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].source, "x");
+  assert.equal(items[0].originalSource, "medium");
+  assert.equal(items[0].published_at, "2026-11-27");
+  assert.equal(items[0].link, realXFile.articles[0].url);
+  assert.equal(/first published on Medium/i.test(items[0].description), false);
+});
+
+test("mergeWritingItems falls back to the Medium thumbnail when X has no cover", () => {
+  const withoutCover = {
+    ...realXFile.articles[0],
+    cover: null,
+  };
+  const [item] = mergeWritingItems([realMediumItems[0]], [withoutCover]);
+  assert.equal(item.cover, realMediumItems[0].thumbnail);
+  assert.equal(item.link, withoutCover.url);
 });

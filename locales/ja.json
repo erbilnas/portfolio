@@ -728,7 +728,8 @@
         "topics": "トピック",
         "recentTitle": "ほかの記事",
         "sourceMedium": "Medium",
-        "sourceX": "X"
+        "sourceX": "X",
+        "sourceOriginallyMedium": "もともとはMedium"
       },
       "map": {
         "title": "訪れた場所",

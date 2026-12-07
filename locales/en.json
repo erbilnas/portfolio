@@ -728,7 +728,8 @@
         "topics": "Topics",
         "recentTitle": "More posts",
         "sourceMedium": "Medium",
-        "sourceX": "X"
+        "sourceX": "X",
+        "sourceOriginallyMedium": "Originally on Medium"
       },
       "map": {
         "title": "Places I've Been",

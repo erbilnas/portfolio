@@ -13,6 +13,7 @@ export interface MediumRecentPost {
   published_at: string;
   readTime: number;
   source?: WritingSource;
+  originalSource?: WritingSource;
 }
 
 export interface MediumPost {
@@ -23,6 +24,7 @@ export interface MediumPost {
   categories?: string[];
   readTime?: number;
   source?: WritingSource;
+  originalSource?: WritingSource;
   stats?: MediumWritingStats;
   recent?: MediumRecentPost[];
 }
