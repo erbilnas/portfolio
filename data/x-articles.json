@@ -1,3 +1,38 @@
 {
-  "articles": []
+  "updatedAt": "2026-12-07T11:37:57.429Z",
+  "newestId": "2129902370888769582",
+  "articles": [
+    {
+      "id": "2129871927590162432",
+      "title": "How I keep improving my personal site",
+      "preview": "This article was first published on Medium on November 27, 2026: https://erbilnas.medium.com/how-i-keep-improving-my-personal-site-aafc6093c9cb\nI treat my portfolio as a ecosystem I keep shipping: live Spotify and Trakt data, a curated projects stage, a",
+      "url": "https://x.com/i/article/2129871927590162432",
+      "cover": "https://pbs.twimg.com/media/HY7mL8IWwAAtwZY.jpg",
+      "date": "2026-12-07T11:34:31.000Z"
+    },
+    {
+      "id": "2129874785010135040",
+      "title": "Implementing RTL Support in Baklava: A Deep Dive",
+      "preview": "This article was first published on Medium on November 4, 2024: https://medium.com/trendyol-tech/implementing-rtl-support-in-baklava-a-deep-dive-23a2d4d95674\n \nFeatured image of Baklava Design System\nIn today’s interconnected world, creating web applications that cater",
+      "url": "https://x.com/i/article/2129874785010135040",
+      "cover": "https://pbs.twimg.com/media/HY7mJ7jXgAAXeyt.jpg",
+      "date": "2026-12-07T11:34:25.000Z"
+    },
+    {
+      "id": "2129878528313200640",
+      "title": "Vite: Webpack Killer or Something Else?",
+      "preview": "This article was first published on Medium on January 24, 2023: https://medium.com/trendyol-tech/vite-webpack-killer-or-something-else-87019b4aeca2\n \nVite. js is a rapid development tool for modern web projects\nWhat is Vite?\nVite is a build tool and",
+      "url": "https://x.com/i/article/2129878528313200640",
+      "cover": "https://pbs.twimg.com/media/HY7mFaLW4AAVuRm.jpg",
+      "date": "2026-12-07T11:34:19.000Z"
+    },
+    {
+      "id": "2129874803993554944",
+      "title": "What’s Web3 Authentication? How Can We Use It?",
+      "preview": "This article was first published on Medium on April 13, 2022: https://medium.com/trendyol-tech/whats-web3-authentication-how-can-we-use-it-4911130869ac\n \nPhoto by Batyrkhan Shalgimbekov on Unsplash\nToday, everyone is talking about Web3 (also known as Web 3.0 or",
+      "url": "https://x.com/i/article/2129874803993554944",
+      "cover": "https://pbs.twimg.com/media/HY7mISVW0AAtLEh.jpg",
+      "date": "2026-12-07T11:34:03.000Z"
+    }
+  ]
 }
