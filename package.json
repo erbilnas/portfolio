@@ -11,7 +11,10 @@
     "generate": "nuxt generate",
     "preview": "NUXT_PREVIEW=true nuxt preview",
     "test:guestbook": "node --test server/utils/guestbook-sanitize.test.mjs",
+    "test:writing": "node --test server/utils/writing-feed.test.mjs scripts/sync-x-articles.test.mjs",
     "test:youtube-music": "bun server/utils/youtube-music.test.mjs",
+    "test:goodreads": "bun test server/utils/goodreads.test.mjs",
+    "test": "node --test server/utils/guestbook-sanitize.test.mjs server/utils/writing-feed.test.mjs scripts/sync-x-articles.test.mjs && bun test server/utils/goodreads.test.mjs",
     "postinstall": "nuxt prepare",
     "release": "semantic-release"
   },
@@ -68,5 +71,5 @@
   "engines": {
     "node": ">=19.0.0"
   },
-  "version": "6.12.0"
+  "version": "6.13.0-preview.4"
 }

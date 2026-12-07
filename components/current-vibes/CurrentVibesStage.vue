@@ -390,6 +390,42 @@ const coverTransitionClass = computed(() =>
                   {{ t("currentVibes.cards.minRead") }}</span
                 >
               </template>
+              <template v-if="metadata.blogSource">
+                <span
+                  v-if="metadata.publishedDate || metadata.readTime"
+                  class="text-neutral-300 dark:text-neutral-600"
+                  aria-hidden="true"
+                  >·</span
+                >
+                <span
+                  class="inline-flex items-center gap-1 font-medium text-neutral-900 dark:text-white"
+                >
+                  <Icon
+                    :name="
+                      metadata.blogSource === 'x'
+                        ? 'ph:x-logo'
+                        : 'ph:medium-logo'
+                    "
+                    :size="14"
+                    class="shrink-0"
+                  />
+                  {{
+                    metadata.blogSource === "x"
+                      ? t("currentVibes.cards.blog.sourceX")
+                      : t("currentVibes.cards.blog.sourceMedium")
+                  }}
+                </span>
+                <template v-if="metadata.blogOriginalSource === 'medium'">
+                  <span
+                    class="text-neutral-300 dark:text-neutral-600"
+                    aria-hidden="true"
+                    >·</span
+                  >
+                  <span class="text-neutral-500 dark:text-neutral-400">
+                    {{ t("currentVibes.cards.blog.sourceOriginallyMedium") }}
+                  </span>
+                </template>
+              </template>
             </template>
             <template v-else-if="card.type === 'github'">
               <span
@@ -1196,8 +1232,30 @@ const coverTransitionClass = computed(() =>
                     {{ post.title }}
                   </a>
                   <p
-                    class="mt-1 text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400"
+                    class="mt-1 flex flex-wrap items-center gap-x-1.5 text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400"
                   >
+                    <span
+                      v-if="post.source"
+                      class="inline-flex items-center gap-1"
+                    >
+                      <Icon
+                        :name="
+                          post.source === 'x' ? 'ph:x-logo' : 'ph:medium-logo'
+                        "
+                        :size="12"
+                        class="shrink-0"
+                      />
+                      {{
+                        post.source === "x"
+                          ? t("currentVibes.cards.blog.sourceX")
+                          : t("currentVibes.cards.blog.sourceMedium")
+                      }}
+                    </span>
+                    <template v-if="post.originalSource === 'medium'">
+                      ·
+                      {{ t("currentVibes.cards.blog.sourceOriginallyMedium") }}
+                    </template>
+                    <template v-if="post.source && post.publishedDate">·</template>
                     {{ post.publishedDate }}
                     <template v-if="post.readTime">
                       · {{ post.readTime }}

@@ -1,7 +1,16 @@
 import { addPending, allowSign, parseSignBody } from "../utils/guestbook";
+import { clientIpFromProxyHeaders } from "../utils/guestbook-sanitize.mjs";
+
+function signClientIp(event: Parameters<typeof getHeader>[0]) {
+  return clientIpFromProxyHeaders({
+    xRealIp: getHeader(event, "x-real-ip"),
+    xForwardedFor: getHeader(event, "x-forwarded-for"),
+    socketIp: getRequestIP(event),
+  });
+}
 
 export default defineEventHandler(async (event) => {
-  const ip = getRequestIP(event, { xForwardedFor: true }) || "unknown";
+  const ip = signClientIp(event);
   if (!allowSign(ip)) {
     setResponseStatus(event, 429);
     return { status: 429, message: "rate_limited" };

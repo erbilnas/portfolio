@@ -1,3 +1,5 @@
+export type WritingSource = "medium" | "x";
+
 export interface MediumWritingStats {
   postsInFeed: number;
   postsThisYear: number;
@@ -10,6 +12,8 @@ export interface MediumRecentPost {
   link: string;
   published_at: string;
   readTime: number;
+  source?: WritingSource;
+  originalSource?: WritingSource;
 }
 
 export interface MediumPost {
@@ -19,6 +23,8 @@ export interface MediumPost {
   description: string;
   categories?: string[];
   readTime?: number;
+  source?: WritingSource;
+  originalSource?: WritingSource;
   stats?: MediumWritingStats;
   recent?: MediumRecentPost[];
 }
@@ -178,10 +184,10 @@ export interface GitHubStats {
 }
 
 export interface GoodreadsReadingStats {
-  booksRead: number;
-  booksThisYear: number;
-  currentlyReading: number;
-  toRead: number;
+  booksRead?: number;
+  booksThisYear?: number;
+  currentlyReading?: number;
+  toRead?: number;
   averageRating?: number;
   pagesRead?: number;
   topAuthors?: string[];

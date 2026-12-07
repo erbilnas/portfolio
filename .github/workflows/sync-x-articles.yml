@@ -1,0 +1,99 @@
+name: Sync X Articles
+
+on:
+  schedule:
+    - cron: "42 3 * * *"
+  workflow_dispatch:
+
+# schedule and workflow_dispatch always run the copy of this file on the
+# default branch (currently preview). The job itself writes to main.
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-x-articles
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync X Articles
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+          token: ${{ github.token }}
+
+      # The sync script and its helper live on preview until that work is
+      # merged to main. Borrow them for this run; only the JSON is committed.
+      - name: Fetch the sync script from preview
+        run: |
+          git fetch origin preview
+          git checkout origin/preview -- scripts/sync-x-articles.mjs server/utils/writing-feed.mjs
+          if git checkout origin/preview -- data/x-articles.json; then
+            echo "Seeded data/x-articles.json from preview."
+          else
+            echo "preview has no data/x-articles.json yet; the script will start from an empty list."
+          fi
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Sync X Articles
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: bun scripts/sync-x-articles.mjs
+
+      - name: Commit to main and mirror the file to preview
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ ! -f data/x-articles.json ]; then
+            echo "No data/x-articles.json produced; stopping."
+            exit 0
+          fi
+          cp data/x-articles.json /tmp/x-articles.json
+
+          # Drop the borrowed script files so main only receives the JSON.
+          git reset --hard HEAD
+          mkdir -p data
+          cp /tmp/x-articles.json data/x-articles.json
+          git add data/x-articles.json
+
+          main_push_ok=1
+          if git diff --cached --quiet; then
+            echo "main: nothing changed."
+          else
+            git commit -m "chore(writing): sync X Articles [skip ci]"
+            if ! git push origin HEAD:main; then
+              echo "::warning::Push to main failed. preview will still be updated."
+              main_push_ok=0
+            fi
+          fi
+
+          # Keep preview's copy identical so a later preview → main merge
+          # does not conflict on this generated file.
+          git fetch origin preview
+          git checkout -B preview origin/preview
+          mkdir -p data
+          cp /tmp/x-articles.json data/x-articles.json
+          git add data/x-articles.json
+          if git diff --cached --quiet; then
+            echo "preview: already in sync."
+          else
+            git commit -m "chore(writing): sync X Articles [skip ci]"
+            git push origin HEAD:preview
+          fi
+
+          if [ "$main_push_ok" -ne 1 ]; then
+            echo "::error::Failed to push data/x-articles.json to main. Check branch protection on main."
+            exit 1
+          fi

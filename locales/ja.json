@@ -726,7 +726,10 @@
         "thisYear": "今年",
         "avgReadTime": "平均読了",
         "topics": "トピック",
-        "recentTitle": "ほかの記事"
+        "recentTitle": "ほかの記事",
+        "sourceMedium": "Medium",
+        "sourceX": "X",
+        "sourceOriginallyMedium": "もともとはMedium"
       },
       "map": {
         "title": "訪れた場所",
@@ -775,8 +778,8 @@
         "thisYear": "今年",
         "inProgress": "読書中",
         "toRead": "読みたい",
-        "avgMyRating": "平均評価",
-        "pagesRead": "読んだページ",
+        "avgMyRating": "今年の平均評価",
+        "pagesRead": "今年読んだページ",
         "topAuthors": "よく読む著者"
       },
       "github": {
