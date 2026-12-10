@@ -17,9 +17,12 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # Runtime image and .nvmrc are Node 24. `bun run test` shells out to `node --test`.
       - name: Setup Node
@@ -27,13 +30,15 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # Dockerfile build stage is oven/bun:1 (floating Bun 1; latest is 1.4.5).
-      # setup-bun@v1 sends this string to bun.sh/download, which accepts
-      # `latest` and exact versions and rejects ranges such as `1.x`.
+      # Dockerfile `oven/bun:1` image label org.opencontainers.image.version=1.4.5
+      # (revision a7733435cf40429e3b35c36072769df2052b80f1). bun.lock has no Bun
+      # version, only lockfileVersion 1, so the image label is the pin.
+      # setup-bun@v2 resolves an exact version; v1 forwarded "1.x" to
+      # bun.sh/download and got HTTP 400, and it uses the deprecated cache API.
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v1
+        uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: "1.4.5"
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
