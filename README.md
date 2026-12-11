@@ -70,7 +70,7 @@ The digital showcase about me, a passionate software engineer with a love for vi
 
 #### APIs & Integrations
 
-- [HowLongToBeat API](https://github.com/ckatzorke/howlongtobeat) - Game completion time data
+- HowLongToBeat - Game completion time data (direct HTTP in `server/api/video-games.ts`)
 - Spotify API - Music player integration
 - YouTube Music listening history. Set `YOUTUBE_MUSIC_CLIENT_ID`, `YOUTUBE_MUSIC_CLIENT_SECRET`, and `YOUTUBE_MUSIC_REFRESH_TOKEN` (Google Cloud OAuth client type **TVs and Limited Input devices**, YouTube Data API v3 enabled). Mint the refresh token once with `bun scripts/youtube-music-oauth.mjs`. If those three are unset, the server keeps using `YOUTUBE_MUSIC_COOKIE` plus optional `YOUTUBE_MUSIC_DATASYNC_ID` and `YOUTUBE_MUSIC_AUTH_USER`. Admin → Music shows which mode is active. Tokens are not logged. A consent screen left in Testing expires refresh tokens after 7 days; move it to Production for a token that lasts until you revoke it.
 - RSS2JSON API - Blog feed parsing
