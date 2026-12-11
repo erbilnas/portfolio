@@ -42,7 +42,7 @@
     "lucide-vue-next": "^0.469.0",
     "mime": "^2.6.0",
     "motion-v": "^1.7.4",
-    "nuxt": "^3.10.1",
+    "nuxt": "3.21.11",
     "ofetch": "^1.5.1",
     "radix-vue": "^1.9.12",
     "reka-ui": "^2.8.0",
@@ -51,7 +51,7 @@
     "tailwind-merge": "^3.4.0",
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.185.1",
-    "vue": "^3.4.15",
+    "vue": "^3.5.47",
     "vue-sonner": "^2.0.9",
     "vue-use-spring": "^0.3.3"
   },
