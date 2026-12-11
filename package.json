@@ -38,7 +38,6 @@
     "cobe": "^0.6.3",
     "estree-walker": "^2.0.0",
     "gsap": "^3.12.5",
-    "howlongtobeat": "^1.8.0",
     "lucide-vue-next": "^0.469.0",
     "mime": "^2.6.0",
     "motion-v": "^1.7.4",
@@ -51,6 +50,7 @@
     "tailwind-merge": "^3.4.0",
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.185.1",
+    "undici": "^7.30.5",
     "vue": "^3.4.15",
     "vue-sonner": "^2.0.9",
     "vue-use-spring": "^0.3.3"
@@ -67,6 +67,10 @@
     "@types/three": "^0.185.4",
     "baseline-browser-mapping": "^2.11.14",
     "semantic-release": "^23.0.2"
+  },
+  "overrides": {
+    "devalue": "5.9.4",
+    "h3": "1.15.11"
   },
   "engines": {
     "node": ">=24.0.0"
