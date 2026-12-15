@@ -1,3 +1,25 @@
+## [6.13.1-preview.3](https://github.com/erbilnas/portfolio/compare/v6.13.1-preview.2...v6.13.1-preview.3) (2026-12-15)
+
+
+### Bug Fixes
+
+* **hltb:** pass fastly and read the live games list ([acbb2ae](https://github.com/erbilnas/portfolio/commit/acbb2ae51f96ef113e31ef5d4b5b675372c99c6c))
+
+## [6.13.1-preview.2](https://github.com/erbilnas/portfolio/compare/v6.13.1-preview.1...v6.13.1-preview.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** remove unused howlongtobeat and patch runtime deps ([c77e64f](https://github.com/erbilnas/portfolio/commit/c77e64ffd28da7779270730a44bd039741838fc1))
+* **deps:** upgrade nuxt to 3.21.11 for security advisories ([c1d93e7](https://github.com/erbilnas/portfolio/commit/c1d93e70857e91f297a80781bc47d61bf8d158f0))
+
+## [6.13.1-preview.1](https://github.com/erbilnas/portfolio/compare/v6.13.0...v6.13.1-preview.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **docker:** move runtime image to node 24 ([b66c518](https://github.com/erbilnas/portfolio/commit/b66c5180d88ac86060e004e2a90ebc820f2b4e59))
+
 # [6.13.0](https://github.com/erbilnas/portfolio/compare/v6.12.0...v6.13.0) (2026-12-07)
 
 

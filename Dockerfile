@@ -13,7 +13,7 @@ RUN bun run build
 
 # Nitro's node_modules layout (e.g. ipx → ofetch) follows Node resolution; Bun
 # does not resolve sibling packages the same way and crashes at runtime.
-FROM node:20-bookworm-slim
+FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 # Coolify Dockerfile deploys probe with curl/wget; slim has neither.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends curl \
