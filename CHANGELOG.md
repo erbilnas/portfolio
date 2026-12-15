@@ -1,3 +1,10 @@
+## [6.13.2](https://github.com/erbilnas/portfolio/compare/v6.13.1...v6.13.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **vibes:** proxy HLTB game covers ([46cbd34](https://github.com/erbilnas/portfolio/commit/46cbd342ba7265c17ca6843fa33425a1ae67b272))
+
 ## [6.13.2-preview.1](https://github.com/erbilnas/portfolio/compare/v6.13.1...v6.13.2-preview.1) (2026-12-15)
 
 
