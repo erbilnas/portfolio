@@ -26,7 +26,7 @@ jobs:
 
       # Runtime image and .nvmrc are Node 24. `bun run test` shells out to `node --test`.
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
