@@ -16,6 +16,14 @@ const props = withDefaults(
 
 const { reducedMotion } = useSettings();
 
+const coverBroken = ref(false);
+watch(
+  () => props.preview.image,
+  () => {
+    coverBroken.value = false;
+  },
+);
+
 const sizeClass = computed(() =>
   props.size === "md" ? "h-3.5 w-3.5" : "h-3 w-3",
 );
@@ -44,11 +52,13 @@ const coverMotionClass = computed(() => {
       ]"
     >
       <img
+        v-if="!coverBroken"
         :src="preview.image"
         alt=""
         class="h-full w-full object-cover"
         loading="lazy"
         decoding="async"
+        @error="coverBroken = true"
       />
     </span>
     <span

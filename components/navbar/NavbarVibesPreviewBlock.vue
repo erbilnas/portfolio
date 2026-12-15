@@ -46,6 +46,18 @@ const coverMotionClass = computed(() => {
 const titleNeedsMarquee = computed(
   () => !reducedMotion.value && props.preview.title.length > 28,
 );
+
+const coverBroken = ref(false);
+watch(
+  () => props.preview.image,
+  () => {
+    coverBroken.value = false;
+  },
+);
+const coverInitial = computed(() => {
+  const ch = props.preview.title.match(/[A-Za-z0-9]/)?.[0];
+  return ch ? ch.toUpperCase() : "";
+});
 </script>
 
 <template>
@@ -63,12 +75,20 @@ const titleNeedsMarquee = computed(
       ]"
     >
       <img
+        v-if="!coverBroken"
         :src="preview.image"
         alt=""
         :class="['h-full w-full object-cover', coverMotionClass]"
         loading="lazy"
         decoding="async"
+        @error="coverBroken = true"
       />
+      <span
+        v-else
+        class="flex h-full w-full items-center justify-center text-[12px] font-semibold leading-none text-neutral-950 dark:text-white"
+      >
+        {{ coverInitial }}
+      </span>
       <span
         v-if="preview.isLive && preview.kind === 'music'"
         class="pointer-events-none absolute inset-[28%] rounded-full bg-neutral-950/80 dark:bg-neutral-950/70"

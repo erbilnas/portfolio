@@ -317,18 +317,26 @@ function paintFrontFrame(
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(art!, dx, dy, dw, dh);
     ctx.restore();
-  } else if (title) {
-    ctx.fillStyle = "#111111";
+  } else {
+    // Same label well as the art, so a missing cover does not resize the cart.
+    ctx.fillStyle = "#141414";
     ctx.beginPath();
     ctx.roundRect(insetX, insetTop, labelW, labelH, 6);
     ctx.fill();
 
-    const pad = labelW * 0.1;
-    ctx.fillStyle = "#f5f5f5";
-    ctx.font = `600 ${Math.round(labelW * 0.085)}px system-ui, sans-serif`;
+    const label = title.trim();
+    const initial = label.match(/[A-Za-z0-9]/)?.[0]?.toUpperCase() ?? "";
+    ctx.fillStyle = "#f4f4f4";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    wrapTitle(ctx, title, w / 2, insetTop + labelH * 0.42, labelW - pad * 2);
+    if (initial) {
+      ctx.font = `600 ${Math.round(labelW * 0.22)}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.fillText(initial, w / 2, insetTop + labelH * (label ? 0.38 : 0.5));
+    }
+    if (label) {
+      ctx.font = `500 ${Math.round(labelW * 0.058)}px ui-sans-serif, system-ui, sans-serif`;
+      wrapTitle(ctx, label, w / 2, insetTop + labelH * 0.72, labelW * 0.78, 2);
+    }
   }
 
   // Soft inner shadow on the label well
@@ -394,6 +402,7 @@ function wrapTitle(
   x: number,
   y: number,
   maxW: number,
+  maxLines = 4,
 ) {
   const words = text.split(/\s+/);
   const lines: string[] = [];
@@ -408,9 +417,10 @@ function wrapTitle(
     }
   }
   if (line) lines.push(line);
-  const lineH = Math.round(maxW * 0.12);
-  const startY = y - ((lines.length - 1) * lineH) / 2;
-  lines.slice(0, 4).forEach((l, i) => {
+  const shown = lines.slice(0, maxLines);
+  const lineH = Math.round(maxW * 0.16);
+  const startY = y - ((shown.length - 1) * lineH) / 2;
+  shown.forEach((l, i) => {
     ctx.fillText(l, x, startY + i * lineH);
   });
 }

@@ -11,6 +11,14 @@ import {
   summarizeHltbStats,
   toGamesListUrl,
 } from "./hltb.ts";
+import {
+  hltbCoverFileFromUrl,
+  hltbCoverFilename,
+  isHltbImageContentType,
+  loadHltbCover,
+  resolveHltbCoverFilename,
+  toProxiedHltbCoverPath,
+} from "../../utils/hltb-cover.ts";
 
 const HOME_FIXTURE = `<!DOCTYPE html><html><head>
 <script src="/_next/static/eyAc7SsT-mE86xHYXQ6bN/_buildManifest.js"></script>
@@ -123,4 +131,149 @@ test("summarizeHltbStats reads the stats page payload", () => {
     [1, 0, 0, 0, 1],
   );
   assert.equal(summarizeHltbStats({ userStats: {} }), null);
+});
+
+const COVER = "104609_Grand_Theft_Auto_VI.jpg";
+const COVER_URL = `https://howlongtobeat.com/games/${COVER}`;
+
+test("cover filename allowlist accepts id files and rejects traversal", () => {
+  assert.equal(hltbCoverFilename(COVER), COVER);
+  assert.equal(hltbCoverFilename("94075_Metroid_Dread.png"), "94075_Metroid_Dread.png");
+  assert.equal(hltbCoverFilename("box.webp"), "box.webp");
+  assert.equal(hltbCoverFilename("box.gif"), "box.gif");
+  assert.equal(hltbCoverFilename("Game.JPEG"), "Game.JPEG");
+  assert.equal(hltbCoverFilename("../secret.jpg"), null);
+  assert.equal(hltbCoverFilename("..%2Fsecret.jpg"), null);
+  assert.equal(hltbCoverFilename("foo/bar.jpg"), null);
+  assert.equal(hltbCoverFilename("foo%2Fbar.jpg"), null);
+  assert.equal(hltbCoverFilename("foo%5Cbar.jpg"), null);
+  assert.equal(hltbCoverFilename("notes.txt"), null);
+  assert.equal(hltbCoverFilename("game.svg"), null);
+  assert.equal(hltbCoverFilename("game.jpg?x=1"), null);
+  assert.equal(hltbCoverFilename(""), null);
+
+  assert.equal(hltbCoverFileFromUrl(COVER_URL), COVER);
+  assert.equal(hltbCoverFileFromUrl("https://evil.example/games/a.jpg"), null);
+  assert.equal(
+    hltbCoverFileFromUrl("https://howlongtobeat.com.evil.example/games/a.jpg"),
+    null,
+  );
+  assert.equal(
+    hltbCoverFileFromUrl("https://www.howlongtobeat.com/games/a.jpg"),
+    null,
+  );
+  assert.equal(hltbCoverFileFromUrl("http://howlongtobeat.com/games/a.jpg"), null);
+  assert.equal(
+    hltbCoverFileFromUrl("https://user@howlongtobeat.com/games/a.jpg"),
+    null,
+  );
+  assert.equal(hltbCoverFileFromUrl(`${COVER_URL}?x=1`), null);
+  assert.equal(
+    hltbCoverFileFromUrl("https://howlongtobeat.com/games/foo%2Fbar.jpg"),
+    null,
+  );
+  assert.equal(
+    hltbCoverFileFromUrl("https://howlongtobeat.com/not-games/a.jpg"),
+    null,
+  );
+
+  assert.equal(toProxiedHltbCoverPath(COVER_URL), `/api/hltb-cover/${COVER}`);
+  assert.equal(
+    toProxiedHltbCoverPath("https://i.scdn.co/image/abc"),
+    "https://i.scdn.co/image/abc",
+  );
+
+  assert.equal(
+    resolveHltbCoverFilename(`/api/hltb-cover/${COVER}`, COVER),
+    COVER,
+  );
+  assert.equal(resolveHltbCoverFilename(`/api/hltb-cover/a.jpg?x=1`, "a.jpg"), null);
+  assert.equal(
+    resolveHltbCoverFilename("/api/hltb-cover/foo%2Fbar.jpg", "foo/bar.jpg"),
+    null,
+  );
+  assert.equal(
+    resolveHltbCoverFilename("/api/hltb-cover/../secret.jpg", "../secret.jpg"),
+    null,
+  );
+  assert.equal(resolveHltbCoverFilename("/api/hltb-cover/notes.txt", "notes.txt"), null);
+});
+
+test("cover content-type accepts images and rejects the html challenge", () => {
+  assert.equal(isHltbImageContentType("image/jpeg"), true);
+  assert.equal(isHltbImageContentType("image/png; charset=binary"), true);
+  assert.equal(isHltbImageContentType("image/webp"), true);
+  assert.equal(isHltbImageContentType("text/html"), false);
+  assert.equal(isHltbImageContentType("text/html; charset=utf-8"), false);
+  assert.equal(isHltbImageContentType("application/octet-stream"), false);
+  assert.equal(isHltbImageContentType("image/svg+xml"), false);
+  assert.equal(isHltbImageContentType(null), false);
+});
+
+test("loadHltbCover returns image bytes and drops html", async () => {
+  const jpeg = Uint8Array.from([0xff, 0xd8, 0xff, 0xd9]);
+  const ok = await loadHltbCover(COVER, async (url, init) => {
+    assert.equal(url, COVER_URL);
+    const accept = new Headers(init?.headers).get("accept") ?? "";
+    assert.equal(accept.startsWith("image/jpeg"), true);
+    return new Response(jpeg, {
+      status: 200,
+      headers: { "content-type": "image/jpeg" },
+    });
+  });
+  assert.equal(ok.ok, true);
+  if (ok.ok) {
+    assert.equal(ok.contentType, "image/jpeg");
+    assert.deepEqual(ok.body, jpeg);
+  }
+
+  const html = await loadHltbCover(COVER, async () => {
+    return new Response("<!DOCTYPE html><title>Client Challenge</title>", {
+      status: 200,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  });
+  assert.equal(html.ok, false);
+  if (!html.ok) assert.equal(html.status, 502);
+
+  const disguised = await loadHltbCover(COVER, async () => {
+    return new Response("<html>challenge</html>", {
+      status: 200,
+      headers: { "content-type": "image/jpeg" },
+    });
+  });
+  assert.equal(disguised.ok, false);
+  if (!disguised.ok) assert.equal(disguised.status, 502);
+
+  const missing = await loadHltbCover(COVER, async () => {
+    return new Response(null, { status: 404 });
+  });
+  assert.equal(missing.ok, false);
+  if (!missing.ok) assert.equal(missing.status, 404);
+});
+
+test("loadHltbCover does not fetch an invalid path and caps the body", async () => {
+  const bad = await loadHltbCover("../secret.jpg", async () => {
+    throw new Error("fetcher should not run");
+  });
+  assert.equal(bad.ok, false);
+  if (!bad.ok) assert.equal(bad.status, 400);
+
+  let pulls = 0;
+  const oversized = await loadHltbCover(COVER, async () => {
+    const stream = new ReadableStream({
+      pull(controller) {
+        pulls += 1;
+        // Infinite on purpose: the reader has to stop at the byte cap.
+        controller.enqueue(new Uint8Array(1024 * 1024));
+      },
+    });
+    return new Response(stream, {
+      status: 200,
+      headers: { "content-type": "image/png" },
+    });
+  });
+  assert.equal(oversized.ok, false);
+  if (!oversized.ok) assert.equal(oversized.status, 502);
+  assert.ok(pulls > 0 && pulls <= 8, `stopped after ${pulls} chunks`);
 });
