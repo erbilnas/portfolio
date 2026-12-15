@@ -1,3 +1,11 @@
+## [6.13.1-preview.2](https://github.com/erbilnas/portfolio/compare/v6.13.1-preview.1...v6.13.1-preview.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** remove unused howlongtobeat and patch runtime deps ([c77e64f](https://github.com/erbilnas/portfolio/commit/c77e64ffd28da7779270730a44bd039741838fc1))
+* **deps:** upgrade nuxt to 3.21.11 for security advisories ([c1d93e7](https://github.com/erbilnas/portfolio/commit/c1d93e70857e91f297a80781bc47d61bf8d158f0))
+
 ## [6.13.1-preview.1](https://github.com/erbilnas/portfolio/compare/v6.13.0...v6.13.1-preview.1) (2026-12-09)
 
 
