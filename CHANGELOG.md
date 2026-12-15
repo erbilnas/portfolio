@@ -1,3 +1,10 @@
+## [6.13.1-preview.3](https://github.com/erbilnas/portfolio/compare/v6.13.1-preview.2...v6.13.1-preview.3) (2026-12-15)
+
+
+### Bug Fixes
+
+* **hltb:** pass fastly and read the live games list ([acbb2ae](https://github.com/erbilnas/portfolio/commit/acbb2ae51f96ef113e31ef5d4b5b675372c99c6c))
+
 ## [6.13.1-preview.2](https://github.com/erbilnas/portfolio/compare/v6.13.1-preview.1...v6.13.1-preview.2) (2026-12-15)
 
 
