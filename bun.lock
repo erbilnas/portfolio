@@ -21,6 +21,7 @@
         "cobe": "^0.6.3",
         "estree-walker": "^3.0.3",
         "gsap": "^3.15.1",
+        "impit": "0.14.10",
         "lucide-vue-next": "^0.469.0",
         "mime": "^2.6.0",
         "motion-v": "^1.7.4",
@@ -1166,6 +1167,24 @@
     "ignore": ["ignore@7.0.17", "", {}, "sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q=="],
 
     "image-meta": ["image-meta@0.3.1", "", {}, "sha512-rKANCbmsJCZ3/q87GTWZ+8MhOvhPLjsScznVtqvBoTu6Tyq8FzdPoBUMl/ZxQXy+/5I+C1vxXwS1jSwmHgmDLQ=="],
+
+    "impit": ["impit@0.14.10", "", { "optionalDependencies": { "impit-darwin-arm64": "0.14.10", "impit-darwin-x64": "0.14.10", "impit-linux-arm64-gnu": "0.14.10", "impit-linux-arm64-musl": "0.14.10", "impit-linux-x64-gnu": "0.14.10", "impit-linux-x64-musl": "0.14.10", "impit-win32-arm64-msvc": "0.14.10", "impit-win32-x64-msvc": "0.14.10" } }, "sha512-tQ/pJy8M1e0111+4F8tNgvlUjYTOAHzqF6hDnTJhoLPWBNFUXYo7a5gxhaJl3QuwiR0X3OmKXDZfhQyhPE9Fqg=="],
+
+    "impit-darwin-arm64": ["impit-darwin-arm64@0.14.10", "", { "os": "darwin", "cpu": "arm64" }, "sha512-GiiicKOq0cYzAUTLgxvcfOt9WdQ5RH0FQUdQE99BjxqDFyBO9LIHHWDzZHxXsge/S24JZIGASXy54w7iDB40Cg=="],
+
+    "impit-darwin-x64": ["impit-darwin-x64@0.14.10", "", { "os": "darwin", "cpu": "x64" }, "sha512-CreSnstF/ZUwcG8ZDxq5QzfCEIKy47KyQNVTFnOsaVUr9fdECOpheZbWa4R2f/U58hATWmR3XwPNqS67RwaRBQ=="],
+
+    "impit-linux-arm64-gnu": ["impit-linux-arm64-gnu@0.14.10", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-AUjwju9/DmuzdhINaptU74O7ED3GxxodnsJ1WZ/E0YIwoZDlDHERN7ulPoA1N88dPRpKaa3Jo1a9DK7K9l4ApQ=="],
+
+    "impit-linux-arm64-musl": ["impit-linux-arm64-musl@0.14.10", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-cN+S4bF3b/ava9aUjXTneT6M3zUcpiuojl2huLyy0viGxxiJPxCj8DOvZWPaHMcKddkoPE7c3K55Ti1amkqpKQ=="],
+
+    "impit-linux-x64-gnu": ["impit-linux-x64-gnu@0.14.10", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-QbV+rcRx/I0q08qi6pgKVhapiROjN1pDKM9XSOv12m/d0CXWHvYEp/j8xZ9JOto3hldB0Ure5Xuljc7QDxQl9A=="],
+
+    "impit-linux-x64-musl": ["impit-linux-x64-musl@0.14.10", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-NODpMp7jbpwcx4jcgt985k94AThQhas0zFpVAwZILKoBqb5TIEy0fZoCOkR4FV0Q2svbcWMH40Y14lH/+Aw73A=="],
+
+    "impit-win32-arm64-msvc": ["impit-win32-arm64-msvc@0.14.10", "", { "os": "win32", "cpu": "arm64" }, "sha512-mwGb7BNWukJr3xA1/8UjuyTpvhEXGSKtowcOWElxR+l/UOS1NNxj+jxWEwRgB1W2qQgec0GZ3isdWlJ/bUKZhw=="],
+
+    "impit-win32-x64-msvc": ["impit-win32-x64-msvc@0.14.10", "", { "os": "win32", "cpu": "x64" }, "sha512-8YttCSpBcXzzyvZFTPJ6J3RaXgVLcAxl/qGSXN+ZZyaKjAo0ur8CPhdhwVlAtRTmnGBQkKdCjvVOWblHOtch2Q=="],
 
     "import-fresh": ["import-fresh@3.3.1", "", { "dependencies": { "parent-module": "^1.0.0", "resolve-from": "^4.0.0" } }, "sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ=="],
 
