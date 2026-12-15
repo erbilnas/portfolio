@@ -26,7 +26,7 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: true
-          token: ${{ github.token }}
+          token: ${{ secrets.GH_TOKEN }}
 
       # The sync script and its helper live on preview until that work is
       # merged to main. Borrow them for this run; only the JSON is committed.
