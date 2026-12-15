@@ -262,9 +262,7 @@ export const useCardsMetadata = () => {
               game?.status === "playing"
                 ? t("currentVibes.cards.game.currentlyPlaying")
                 : t("currentVibes.cards.game.recentlyCompleted"),
-            src: proxiedMediaUrl(
-              game?.image || "/images/blog-post-card-bg.jpg",
-            ),
+            src: proxiedMediaUrl(game?.image || ""),
             progress: game?.progress,
             progressPercentage: calculateProgressPercentage(game),
             platform,

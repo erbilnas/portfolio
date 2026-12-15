@@ -1,4 +1,5 @@
 import { hltbFetch } from "~/server/utils/hltb-client";
+import { toProxiedHltbCoverPath } from "~/utils/hltb-cover";
 import {
   DEFAULT_HLTB_USER_ID,
   HLTB_ORIGIN,
@@ -402,8 +403,12 @@ const extractGameData = (
         // Fallback: try games path
         imageUrl = `https://howlongtobeat.com/games/${imageUrl}`;
       }
+      // Browser fetches cannot pass the Fastly challenge on this host.
+      imageUrl = toProxiedHltbCoverPath(imageUrl);
     } else if (!imageUrl) {
       console.warn("No image URL found in game data");
+    } else {
+      imageUrl = toProxiedHltbCoverPath(imageUrl);
     }
 
     // Extract description - HLTB uses 'profile_summary' field

@@ -1,3 +1,5 @@
+import { toProxiedHltbCoverPath } from "./hltb-cover";
+
 /** Hosts served via `/api/image-proxy` (keep in sync with server/api/image-proxy.get.ts). */
 const PROXY_HOSTS = new Set([
   "howlongtobeat.com",
@@ -19,6 +21,8 @@ const PROXY_HOSTS = new Set([
  */
 export function proxiedMediaUrl(src: string): string {
   if (!src || src.startsWith("/") || src.startsWith("data:")) return src;
+  const cover = toProxiedHltbCoverPath(src);
+  if (cover !== src) return cover;
   try {
     const { hostname } = new URL(src);
     if (
