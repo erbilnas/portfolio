@@ -42,7 +42,9 @@ const runtimeConfig = {
       "The digital showcase about me, a passionate software engineer with a love for video games, technology, and insightful writing.",
   },
   howlongtobeat: {
-    api: process.env.HOWLONGTOBEAT_API_URL,
+    api:
+      process.env.HOWLONGTOBEAT_API_URL ||
+      "https://howlongtobeat.com/api/user/82755/games/list",
     statsApi:
       process.env.HOWLONGTOBEAT_STATS_API_URL ||
       (process.env.HOWLONGTOBEAT_API_URL
@@ -230,6 +232,10 @@ export default defineNuxtConfig({
     client: isPreview || process.env.NODE_ENV !== "production",
   },
   nitro: {
+    externals: {
+      // Native Chrome-TLS client. Bundling it drops the platform binary.
+      external: ["impit"],
+    },
     logLevel:
       isPreview || process.env.NODE_ENV !== "production" ? "verbose" : "silent",
     sourceMap: isPreview || process.env.NODE_ENV !== "production",

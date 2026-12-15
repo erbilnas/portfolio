@@ -14,7 +14,7 @@
     "test:writing": "node --test server/utils/writing-feed.test.mjs scripts/sync-x-articles.test.mjs",
     "test:youtube-music": "bun server/utils/youtube-music.test.mjs",
     "test:goodreads": "bun test server/utils/goodreads.test.mjs",
-    "test": "node --test server/utils/guestbook-sanitize.test.mjs server/utils/writing-feed.test.mjs scripts/sync-x-articles.test.mjs && bun test server/utils/goodreads.test.mjs",
+    "test": "node --test server/utils/guestbook-sanitize.test.mjs server/utils/writing-feed.test.mjs scripts/sync-x-articles.test.mjs && bun test server/utils/goodreads.test.mjs server/utils/hltb.test.mjs",
     "postinstall": "nuxt prepare",
     "release": "semantic-release"
   },
@@ -38,6 +38,7 @@
     "cobe": "^0.6.3",
     "estree-walker": "^3.0.3",
     "gsap": "^3.15.1",
+    "impit": "0.14.10",
     "lucide-vue-next": "^0.469.0",
     "mime": "^2.6.0",
     "motion-v": "^1.7.4",

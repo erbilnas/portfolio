@@ -1,4 +1,17 @@
-// Removed howlongtobeat library import - using direct API instead
+import { hltbFetch } from "~/server/utils/hltb-client";
+import {
+  DEFAULT_HLTB_USER_ID,
+  HLTB_ORIGIN,
+  type HltbUserStatsPageProps,
+  buildGamesListBody,
+  discoverGamesListPath,
+  gamesListCandidates,
+  hltbNonJsonMessage,
+  isJsonContentType,
+  parseBuildId,
+  summarizeHltbStats,
+  toGamesListUrl,
+} from "~/server/utils/hltb";
 
 type GameStatus = "playing" | "completed";
 type GameSortBy = "date_complete" | "date_updated" | "alpha";
@@ -46,100 +59,95 @@ const headers = {
   "x-nextjs-data": "1",
 } as const;
 
-const RELEASE_CHART_KEYS = [
-  "pre1990",
-  "year1990s",
-  "year2000s",
-  "year2010s",
-  "year2020s",
-] as const;
-
-interface ReleaseByYear {
-  label: string;
-  count: number;
-}
-
-interface HLTBStats {
-  totalHours: number;
-  gamesPlayed: number;
-  gamesCompleted: number;
-  completionRate: number;
-  platforms: string[];
-  releaseByYear: ReleaseByYear[];
-}
-
-interface HltbStatsGameRow {
-  release_year?: number | string | null;
-  platform?: string | null;
-}
-
-interface HltbUserStatsPageProps {
-  userData?: {
-    user_platforms?: {
-      platform?: string[];
-      storefront?: string[];
-    };
-  };
-  userStats?: {
-    userStatsSummary?: {
-      investedSpAll?: number;
-      investedCoAll?: number;
-      investedMpAll?: number;
-      playthroughCount?: { totalCompletions?: number };
-      platformTotal?: number;
-      releaseChart?: number[];
-    };
-    gameList?: HltbStatsGameRow[];
-    chart?: {
-      platforms?: { platform?: string; count_total?: number }[];
-    };
-  };
-}
-
 interface HltbUserStatsNextData {
   pageProps?: HltbUserStatsPageProps;
 }
 
 const FALLBACK_HLTB_BUILD_ID = "4crXj-7dC8uKpmhzQ0Ojf";
 
-const default_request_body = {
-  user_id: 82755,
-  set_playstyle: "comp_plus",
-  name: "",
-  platform: "",
-  storefront: "",
-  sortFlip: 0,
-  view: "blox",
-  random: 0,
-  limit: 102,
-  currentUserHome: false,
-} as const;
+let discoveredGamesListUrl: string | null = null;
+let discoveredGamesListAt = 0;
+const GAMES_LIST_DISCOVERY_TTL_MS = 60 * 60 * 1000;
+
+const discoverGamesListUrl = async (userId: number): Promise<string | null> => {
+  if (
+    discoveredGamesListUrl &&
+    Date.now() - discoveredGamesListAt < GAMES_LIST_DISCOVERY_TTL_MS
+  ) {
+    return discoveredGamesListUrl;
+  }
+
+  try {
+    const buildId = (await getBuildId()) || FALLBACK_HLTB_BUILD_ID;
+    const response = await hltbFetch(
+      `${HLTB_ORIGIN}/_next/static/${buildId}/_buildManifest.js`,
+      { headers: { Accept: "*/*", Referer: `${HLTB_ORIGIN}/` } },
+    );
+    const source = await response.text();
+    if (source.trimStart().startsWith("<")) {
+      console.error(
+        hltbNonJsonMessage(response.status, response.headers.get("content-type")),
+      );
+      return null;
+    }
+    const path = discoverGamesListPath(source);
+    if (!path) return null;
+    discoveredGamesListUrl = toGamesListUrl(path, userId);
+    discoveredGamesListAt = Date.now();
+    return discoveredGamesListUrl;
+  } catch (error) {
+    console.warn("HLTB games endpoint discovery failed:", error);
+    return null;
+  }
+};
 
 const fetchGames = async ({
   status,
   sortBy,
 }: GameRequestParams): Promise<GameResponse> => {
-  try {
-    const response = await fetch(howlongtobeat.api, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        ...default_request_body,
-        lists: [status],
-        sortBy,
-      }),
-    });
+  const configured = (howlongtobeat as { api?: string }).api;
+  const body = JSON.stringify(
+    buildGamesListBody(DEFAULT_HLTB_USER_ID, status, sortBy),
+  );
+  const init: RequestInit = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "*/*",
+      "Accept-Language": headers["Accept-Language"],
+      Origin: HLTB_ORIGIN,
+      Referer: `${HLTB_ORIGIN}/`,
+    },
+    body,
+  };
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-
+  const attempt = async (url: string): Promise<GameResponse | null> => {
+    const response = await hltbFetch(url, init);
     const contentType = response.headers.get("content-type");
-    if (!contentType?.includes("application/json")) {
-      throw new Error("API did not return JSON");
+    if (response.ok && isJsonContentType(contentType)) {
+      return (await response.json()) as GameResponse;
+    }
+    if (!isJsonContentType(contentType)) {
+      console.error(hltbNonJsonMessage(response.status, contentType));
+      return null;
+    }
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  };
+
+  try {
+    const primary = gamesListCandidates(configured, null);
+    for (const url of primary) {
+      const data = await attempt(url);
+      if (data) return data;
     }
 
-    return response.json();
+    const discovered = await discoverGamesListUrl(DEFAULT_HLTB_USER_ID);
+    if (discovered && !primary.includes(discovered)) {
+      const data = await attempt(discovered);
+      if (data) return data;
+    }
+
+    throw new Error(hltbNonJsonMessage(0, null));
   } catch (error) {
     console.error("Error fetching games:", error);
     throw error;
@@ -148,29 +156,11 @@ const fetchGames = async ({
 
 const getBuildId = async (): Promise<string | null> => {
   try {
-    const response = await fetch("https://howlongtobeat.com/", {
-      headers: {
-        "User-Agent": headers["User-Agent"],
-        Accept: "text/html",
-      },
+    const response = await hltbFetch(`${HLTB_ORIGIN}/`, {
+      headers: { Accept: "text/html", Referer: `${HLTB_ORIGIN}/` },
     });
-    const html = await response.text();
-
-    // Try multiple patterns to extract build ID
-    const patterns = [
-      /__NEXT_DATA__[^>]*"buildId":"([^"]+)"/,
-      /_next\/data\/([^/]+)\//,
-      /"buildId":"([^"]+)"/,
-    ];
-
-    for (const pattern of patterns) {
-      const match = html.match(pattern);
-      if (match && match[1]) {
-        return match[1];
-      }
-    }
-
-    return null;
+    if (!response.ok) return null;
+    return parseBuildId(await response.text());
   } catch (error) {
     console.warn("Failed to fetch build ID:", error);
     return null;
@@ -188,7 +178,7 @@ const fetchGameDetailsFromHTML = async (
   try {
     const url = `https://howlongtobeat.com/game/${gameId}`;
 
-    const response = await fetch(url, {
+    const response = await hltbFetch(url, {
       headers: {
         Accept: "text/html",
         "Accept-Language": "en-US,en;q=0.9,tr;q=0.8",
@@ -246,7 +236,7 @@ const fetchGameDetailsFromAPI = async (
 
     const url = `https://howlongtobeat.com/_next/data/${buildId}/game/${gameId}.json?gameId=${gameId}`;
 
-    const response = await fetch(url, {
+    const response = await hltbFetch(url, {
       headers: {
         Accept: "*/*",
         "Accept-Language": "en-US,en;q=0.9,tr;q=0.8",
@@ -266,7 +256,7 @@ const fetchGameDetailsFromAPI = async (
         const freshBuildId = await getBuildId();
         if (freshBuildId && freshBuildId !== buildId) {
           const retryUrl = `https://howlongtobeat.com/_next/data/${freshBuildId}/game/${gameId}.json?gameId=${gameId}`;
-          const retryResponse = await fetch(retryUrl, {
+          const retryResponse = await hltbFetch(retryUrl, {
             headers: {
               Accept: "*/*",
               "Accept-Language": "en-US,en;q=0.9,tr;q=0.8",
@@ -626,35 +616,6 @@ const getLastCompletedGame = async (): Promise<GameDetails | null> => {
   }
 };
 
-const buildReleaseByYearFromGames = (
-  gameList: HltbStatsGameRow[],
-): ReleaseByYear[] => {
-  const counts = [0, 0, 0, 0, 0];
-  for (const game of gameList) {
-    const year = Number(game.release_year);
-    if (!Number.isFinite(year) || year <= 0) continue;
-    if (year < 1990) counts[0] += 1;
-    else if (year < 2000) counts[1] += 1;
-    else if (year < 2010) counts[2] += 1;
-    else if (year < 2020) counts[3] += 1;
-    else counts[4] += 1;
-  }
-  return RELEASE_CHART_KEYS.map((label, i) => ({
-    label,
-    count: counts[i],
-  }));
-};
-
-const buildReleaseByYearFromChart = (
-  releaseChart: number[] | undefined,
-): ReleaseByYear[] => {
-  if (!Array.isArray(releaseChart) || releaseChart.length < 4) return [];
-  return RELEASE_CHART_KEYS.map((label, i) => ({
-    label,
-    count: typeof releaseChart[i] === "number" ? releaseChart[i] : 0,
-  }));
-};
-
 const resolveHltbUsername = (): string => {
   const config = howlongtobeat as { username?: string };
   return config.username?.trim() || "mentalmynx";
@@ -673,8 +634,14 @@ const fetchUserStatsPageProps = async (
 
   const tryNextData = async (buildId: string) => {
     const url = `https://howlongtobeat.com/_next/data/${buildId}/user/${encodeURIComponent(username)}/stats.json?userName=${encodeURIComponent(username)}`;
-    const response = await fetch(url, { headers: nextHeaders });
-    if (!response.ok) return { ok: false as const, status: response.status };
+    const response = await hltbFetch(url, { headers: nextHeaders });
+    const contentType = response.headers.get("content-type");
+    if (!response.ok || !isJsonContentType(contentType)) {
+      if (!isJsonContentType(contentType)) {
+        console.error(hltbNonJsonMessage(response.status, contentType));
+      }
+      return { ok: false as const, status: response.status };
+    }
     const data = (await response.json()) as HltbUserStatsNextData;
     return { ok: true as const, pageProps: data.pageProps ?? null };
   };
@@ -694,7 +661,7 @@ const fetchUserStatsPageProps = async (
   }
 
   try {
-    const htmlRes = await fetch(
+    const htmlRes = await hltbFetch(
       `https://howlongtobeat.com/user/${encodeURIComponent(username)}/stats`,
       {
         headers: {
@@ -718,60 +685,11 @@ const fetchUserStatsPageProps = async (
   }
 };
 
-const fetchUserStats = async (): Promise<HLTBStats | null> => {
+const fetchUserStats = async () => {
   try {
     const username = resolveHltbUsername();
     const pageProps = await fetchUserStatsPageProps(username);
-    const summary = pageProps?.userStats?.userStatsSummary;
-    if (!summary) {
-      return null;
-    }
-
-    const investedSp = summary.investedSpAll ?? 0;
-    const investedCo = summary.investedCoAll ?? 0;
-    const investedMp = summary.investedMpAll ?? 0;
-    const totalHours = Math.round(
-      (investedSp + investedCo + investedMp) / 3600,
-    );
-
-    const gamesCompleted = summary.playthroughCount?.totalCompletions ?? 0;
-    const gamesPlayed = summary.platformTotal ?? 0;
-    const completionRate =
-      gamesPlayed > 0
-        ? Math.round((gamesCompleted / gamesPlayed) * 100)
-        : 0;
-
-    const gameList = pageProps?.userStats?.gameList ?? [];
-    const releaseByYearFromGames = buildReleaseByYearFromGames(gameList);
-    const releaseByYear = releaseByYearFromGames.some((item) => item.count > 0)
-      ? releaseByYearFromGames
-      : buildReleaseByYearFromChart(summary.releaseChart);
-
-    const platformsFromProfile =
-      pageProps?.userData?.user_platforms?.platform ?? [];
-    const platformsFromChart =
-      pageProps?.userStats?.chart?.platforms
-        ?.map((item) => item.platform?.trim())
-        .filter((name): name is string => Boolean(name)) ?? [];
-    const platforms = Array.from(
-      new Set(
-        (platformsFromProfile.length > 0
-          ? platformsFromProfile
-          : platformsFromChart
-        )
-          .map((name) => name.trim())
-          .filter(Boolean),
-      ),
-    ).sort((a, b) => a.localeCompare(b));
-
-    return {
-      totalHours,
-      gamesPlayed,
-      gamesCompleted,
-      completionRate,
-      platforms,
-      releaseByYear,
-    };
+    return summarizeHltbStats(pageProps);
   } catch (error) {
     console.error("Error fetching user stats:", error);
     return null;
