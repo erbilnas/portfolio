@@ -8,6 +8,11 @@ on:
 jobs:
   preview:
     name: Preview Release
+    # Release commits are pushed with a PAT, so they re-trigger this push
+    # workflow. Skip that tip so the message can omit [skip ci] (which also
+    # suppresses the required pull_request Build check). A merge commit's
+    # message does not start with this prefix, so real merges still release.
+    if: "!startsWith(github.event.head_commit.message, 'chore(release):')"
     runs-on: ubuntu-latest
     permissions:
       contents: write
