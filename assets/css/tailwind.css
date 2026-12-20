@@ -192,6 +192,77 @@
     display: none;
   }
 
+  /* Secret retro CRT: warm phosphor, quiet scanlines, readable in both modes. */
+  html[data-secret-theme="retro-crt"] {
+    --background: 40 28% 96%;
+    --foreground: 28 22% 12%;
+    --card: 40 28% 96%;
+    --card-foreground: 28 22% 12%;
+    --popover: 40 28% 96%;
+    --popover-foreground: 28 22% 12%;
+    --primary: 28 22% 12%;
+    --primary-foreground: 40 28% 96%;
+    --secondary: 38 18% 91%;
+    --secondary-foreground: 28 22% 12%;
+    --muted: 38 18% 91%;
+    --muted-foreground: 28 12% 32%;
+    --accent: 38 18% 91%;
+    --accent-foreground: 28 22% 12%;
+    --border: 34 14% 78%;
+    --input: 34 14% 78%;
+    --ring: 28 22% 12%;
+    --crt-scan: 28 22% 12%;
+  }
+
+  html.dark[data-secret-theme="retro-crt"] {
+    --background: 30 14% 6%;
+    --foreground: 38 42% 86%;
+    --card: 30 14% 6%;
+    --card-foreground: 38 42% 86%;
+    --popover: 30 14% 6%;
+    --popover-foreground: 38 42% 86%;
+    --primary: 38 42% 86%;
+    --primary-foreground: 30 14% 6%;
+    --secondary: 32 12% 12%;
+    --secondary-foreground: 38 42% 86%;
+    --muted: 32 12% 12%;
+    --muted-foreground: 36 18% 70%;
+    --accent: 32 12% 12%;
+    --accent-foreground: 38 42% 86%;
+    --border: 32 10% 20%;
+    --input: 32 10% 20%;
+    --ring: 38 42% 86%;
+    --crt-scan: 38 42% 86%;
+  }
+
+  html[data-secret-theme="retro-crt"] body {
+    letter-spacing: 0;
+  }
+
+  html[data-secret-theme="retro-crt"] body::after {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      hsl(var(--crt-scan) / 0.045) 3px
+    );
+  }
+
+  html[data-secret-theme="retro-crt"] ::selection {
+    background: hsl(36 40% 48% / 0.28);
+    color: inherit;
+  }
+
+  html.dark[data-secret-theme="retro-crt"] ::selection {
+    background: hsl(38 42% 62% / 0.28);
+    color: inherit;
+  }
+
   /* Live sky: quiet wash only. New Year keeps its own seasonal field. */
   html[data-live-sky] body {
     background-repeat: no-repeat;

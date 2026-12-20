@@ -23,11 +23,13 @@ import type { MediumPost } from "~/types/current-vibes";
 import type { Locale } from "~/types/i18n";
 import type { NavbarSection } from "~/components/navbar/navbar.types";
 import {
+  TERMINAL_COMMAND_KEYWORDS,
   filterCommands,
   moveActiveIndex,
   type CommandGroup,
   type PaletteCommand,
 } from "~/utils/command-palette";
+import { useUiSounds } from "~/composables/use-ui-sounds";
 import { toast } from "vue-sonner";
 
 interface ActionCommand extends PaletteCommand {
@@ -49,6 +51,7 @@ const { openTerminalDrawer } = useTerminalDrawer();
 const { scrollToSection } = useNavbarNavigation();
 const { projects } = useProjectsData();
 const settings = useSettings();
+const sounds = useUiSounds();
 const colorMode = useColorMode();
 
 const { data: writingData } = useFetch<
@@ -174,7 +177,10 @@ const actionCommands = computed<ActionCommand[]>(() => {
       label: t("commandPalette.toggleTheme"),
       keywords: ["theme", "dark", "light", "mode"],
       hint: nextTheme === "dark" ? t("settings.dark") : t("settings.light"),
-      run: () => settings.setTheme(nextTheme),
+      run: () => {
+        settings.setTheme(nextTheme);
+        sounds.playTheme();
+      },
     },
     {
       id: "action-new-year-theme",
@@ -183,6 +189,24 @@ const actionCommands = computed<ActionCommand[]>(() => {
       keywords: ["new year", "seasonal", "snow", "lights", "holiday"],
       run: () => settings.toggleNewYearTheme(),
     },
+    {
+      id: "action-ui-sounds",
+      group: "actions",
+      label: t("commandPalette.toggleUiSounds"),
+      keywords: ["sound", "audio", "sfx", "mute", "chime"],
+      run: () => settings.toggleUiSounds(),
+    },
+    ...(settings.retroCrtUnlocked.value
+      ? [
+          {
+            id: "action-retro-crt",
+            group: "actions" as const,
+            label: t("commandPalette.toggleRetroCrt"),
+            keywords: ["retro", "crt", "phosphor", "secret", "theme", "scanline"],
+            run: () => settings.toggleRetroCrt(),
+          },
+        ]
+      : []),
     {
       id: "action-live-sky",
       group: "actions",
@@ -235,7 +259,8 @@ const actionCommands = computed<ActionCommand[]>(() => {
       id: "action-terminal",
       group: "actions",
       label: t("commandPalette.openTerminal"),
-      keywords: ["terminal", "cli", "shell", "console"],
+      keywords: [...TERMINAL_COMMAND_KEYWORDS],
+      hint: "`",
       run: () => openTerminalDrawer(),
     },
     {
@@ -276,6 +301,9 @@ watch(open, async (isOpen) => {
     activeIndex.value = 0;
     return;
   }
+  settings.hydrateUiSounds();
+  settings.hydrateRetroCrt();
+  settings.hydrateLiveSky();
   await nextTick();
   inputRef.value?.focus();
 });
@@ -289,6 +317,7 @@ const scrollActiveIntoView = async () => {
 
 const runCommand = async (command: ActionCommand | null) => {
   if (!command) return;
+  if (command.id !== "action-theme") sounds.playClick();
   closeCommandPalette();
   await command.run();
 };
@@ -380,6 +409,12 @@ const flatIndex = (command: ActionCommand) =>
             >
               {{ t("commandPalette.empty") }}
             </p>
+            <p
+              v-if="filtered.length === 0"
+              class="px-3 pb-4 text-center text-xs text-neutral-500 dark:text-neutral-400"
+            >
+              {{ t("commandPalette.terminalHint") }}
+            </p>
 
             <div
               v-for="entry in grouped"
@@ -418,6 +453,12 @@ const flatIndex = (command: ActionCommand) =>
               </button>
             </div>
           </div>
+
+          <p
+            class="border-t border-neutral-950/10 px-4 py-2 text-xs text-neutral-500 dark:border-white/10 dark:text-neutral-400"
+          >
+            {{ t("commandPalette.terminalHint") }}
+          </p>
         </div>
       </LiquidGlass>
       </DialogContent>

@@ -1,6 +1,8 @@
 import { useSettings } from "@/composables/settings";
+import { useUiSounds } from "@/composables/use-ui-sounds";
 
 export const useNavbarSettings = () => {
+  const sounds = useUiSounds();
   const settingsDrawerOpen = ref(false);
   const cursorDisabled = ref(false);
   const theme = ref<"light" | "dark" | "system">("system");
@@ -10,6 +12,9 @@ export const useNavbarSettings = () => {
   const highContrast = ref(false);
   const languageSwitchToastEnabled = ref(true);
   const newYearThemeEnabled = ref(false);
+  const uiSounds = ref(false);
+  const retroCrtUnlocked = ref(false);
+  const retroCrtEnabled = ref(false);
   const liveSkyEnabled = ref(true);
 
   // Lazy load settings to avoid initialization order issues
@@ -34,6 +39,8 @@ export const useNavbarSettings = () => {
       try {
         settingsComposable = useSettings();
         const settings = settingsComposable;
+        settings.hydrateUiSounds();
+        settings.hydrateRetroCrt();
         settings.hydrateLiveSky();
         // Sync initial values
         cursorDisabled.value = settings.cursorDisabled.value;
@@ -48,6 +55,9 @@ export const useNavbarSettings = () => {
         highContrast.value = settings.highContrast.value;
         languageSwitchToastEnabled.value = settings.languageSwitchToastEnabled.value;
         newYearThemeEnabled.value = settings.newYearThemeEnabled.value;
+        uiSounds.value = settings.uiSounds.value;
+        retroCrtUnlocked.value = settings.retroCrtUnlocked.value;
+        retroCrtEnabled.value = settings.retroCrtEnabled.value;
         liveSkyEnabled.value = settings.liveSkyEnabled.value;
 
         toggleCursor = settings.toggleCursor;
@@ -100,6 +110,21 @@ export const useNavbarSettings = () => {
           { immediate: true }
         );
         watch(
+          settings.uiSounds,
+          (newValue) => { uiSounds.value = newValue; },
+          { immediate: true }
+        );
+        watch(
+          settings.retroCrtUnlocked,
+          (newValue) => { retroCrtUnlocked.value = newValue; },
+          { immediate: true }
+        );
+        watch(
+          settings.retroCrtEnabled,
+          (newValue) => { retroCrtEnabled.value = newValue; },
+          { immediate: true }
+        );
+        watch(
           settings.liveSkyEnabled,
           (newValue) => { liveSkyEnabled.value = newValue; },
           { immediate: true }
@@ -119,21 +144,61 @@ export const useNavbarSettings = () => {
     settingsDrawerOpen.value = false;
   };
 
-  const setLightTheme = () => setTheme?.("light");
-  const setDarkTheme = () => setTheme?.("dark");
-  const setSystemTheme = () => setTheme?.("system");
+  const setLightTheme = () => {
+    setTheme?.("light");
+    sounds.playTheme();
+  };
+  const setDarkTheme = () => {
+    setTheme?.("dark");
+    sounds.playTheme();
+  };
+  const setSystemTheme = () => {
+    setTheme?.("system");
+    sounds.playTheme();
+  };
 
-  const handleToggleCursor = () => toggleCursor?.();
+  const handleToggleCursor = () => {
+    toggleCursor?.();
+    sounds.playClick();
+  };
 
-  const handleToggleReducedMotion = () => settingsComposable?.toggleReducedMotion();
-  const handleSetFontSize = (size: "default" | "large" | "xlarge") => settingsComposable?.setFontSize(size);
-  const handleSetFontFamily = (family: "sans" | "serif" | "mono") => settingsComposable?.setFontFamily(family);
-  const handleToggleHighContrast = () => settingsComposable?.toggleHighContrast();
-  const handleToggleLanguageSwitchToast = () =>
+  const handleToggleReducedMotion = () => {
+    settingsComposable?.toggleReducedMotion();
+    sounds.playClick();
+  };
+  const handleSetFontSize = (size: "default" | "large" | "xlarge") => {
+    settingsComposable?.setFontSize(size);
+    sounds.playClick();
+  };
+  const handleSetFontFamily = (family: "sans" | "serif" | "mono") => {
+    settingsComposable?.setFontFamily(family);
+    sounds.playClick();
+  };
+  const handleToggleHighContrast = () => {
+    settingsComposable?.toggleHighContrast();
+    sounds.playClick();
+  };
+  const handleToggleLanguageSwitchToast = () => {
     settingsComposable?.toggleLanguageSwitchToast();
-  const handleToggleNewYearTheme = () =>
+    sounds.playClick();
+  };
+  const handleToggleNewYearTheme = () => {
     settingsComposable?.toggleNewYearTheme();
-  const handleToggleLiveSky = () => settingsComposable?.toggleLiveSky();
+    sounds.playClick();
+  };
+  const handleToggleUiSounds = () => {
+    const enabling = !settingsComposable?.uiSounds.value;
+    settingsComposable?.toggleUiSounds();
+    if (enabling) sounds.playClick();
+  };
+  const handleToggleRetroCrt = () => {
+    settingsComposable?.toggleRetroCrt();
+    sounds.playClick();
+  };
+  const handleToggleLiveSky = () => {
+    settingsComposable?.toggleLiveSky();
+    sounds.playClick();
+  };
   const handleResetToDefaults = () => settingsComposable?.resetToDefaults();
 
   return {
@@ -146,6 +211,9 @@ export const useNavbarSettings = () => {
     highContrast,
     languageSwitchToastEnabled,
     newYearThemeEnabled,
+    uiSounds,
+    retroCrtUnlocked,
+    retroCrtEnabled,
     liveSkyEnabled,
     initializeSettings,
     openSettingsDrawer,
@@ -160,6 +228,8 @@ export const useNavbarSettings = () => {
     handleToggleHighContrast,
     handleToggleLanguageSwitchToast,
     handleToggleNewYearTheme,
+    handleToggleUiSounds,
+    handleToggleRetroCrt,
     handleToggleLiveSky,
     handleResetToDefaults,
   };

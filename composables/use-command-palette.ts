@@ -10,7 +10,11 @@ export const useCommandPalette = () => {
   };
 
   const toggleCommandPalette = () => {
-    open.value = !open.value;
+    if (open.value) {
+      open.value = false;
+      return;
+    }
+    openCommandPalette();
   };
 
   return {

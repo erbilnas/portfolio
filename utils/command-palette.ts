@@ -1,5 +1,24 @@
 export type CommandGroup = "sections" | "projects" | "writing" | "actions";
 
+/** Search aliases so the hidden terminal is easy to find from the palette. */
+export const TERMINAL_COMMAND_KEYWORDS = [
+  "terminal",
+  "cli",
+  "shell",
+  "console",
+  "secret",
+  "easter egg",
+  "quest",
+  "`",
+  "~",
+  "uçbirim",
+  "gizli",
+  "ipucu",
+  "ターミナル",
+  "秘密",
+  "ヒント",
+] as const;
+
 export interface PaletteCommand {
   id: string;
   group: CommandGroup;
