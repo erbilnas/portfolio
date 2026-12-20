@@ -13,7 +13,8 @@
     "multipleLanguagesSupported": "Multiple languages are supported",
     "menu": "Menu",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "bots": "Bots"
   },
   "settings": {
     "title": "Settings",
@@ -1048,7 +1049,8 @@
     "copyEmail": "Copy email",
     "emailCopied": "Email copied",
     "emailCopyFailed": "Could not copy email",
-    "openTerminal": "Open terminal"
+    "openTerminal": "Open terminal",
+    "openBots": "Bots"
   },
   "terminal": {
     "title": "Terminal",
@@ -1074,5 +1076,133 @@
   },
   "og": {
     "alt": "Erbil Nas, Senior Software Engineer, erbilnas.com"
+  },
+  "bots": {
+    "title": "Bots",
+    "seoTitle": "Bots · Erbil Nas",
+    "seoDescription": "Public architecture of a personal fleet of single-purpose AI assistants, with routing, independent review, and human approval.",
+    "lead": "Single-purpose assistants, routed by a chief of staff. Irreversible work waits for human approval.",
+    "backHome": "Home",
+    "openBots": "Bots",
+    "filterLabel": "Filter by category",
+    "orgLabel": "Organization",
+    "agentsLabel": "Assistants",
+    "filters": {
+      "all": "All",
+      "leadership": "Leadership",
+      "technology": "Technology",
+      "operation": "Operation",
+      "finance": "Finance",
+      "shared": "Shared"
+    },
+    "detail": {
+      "responsibility": "Responsibility",
+      "handoff": "Handoff",
+      "guardrails": "Guardrails"
+    },
+    "steps": {
+      "request": "Request",
+      "chiefOfStaff": "Chief of Staff",
+      "softwareEngineer": "Software Engineer",
+      "pullRequest": "Pull request",
+      "codeReviewer": "Code Reviewer",
+      "humanApproval": "Human approval",
+      "deploy": "Deploy",
+      "specialist": "Specialist assistant",
+      "independentReview": "Independent review",
+      "report": "Report",
+      "proposedChange": "Proposed change",
+      "draft": "Draft",
+      "brief": "Brief",
+      "sharedMemory": "Shared memory",
+      "auditNotes": "Audit notes",
+      "efficiencyNotes": "Efficiency notes",
+      "owner": "Owner approval"
+    },
+    "guardrails": {
+      "leastPrivilege": "Each assistant gets only the access its job needs.",
+      "humanInTheLoop": "Merges, deploys, financial moves, and other irreversible actions wait for human approval.",
+      "independentReview": "Code review stays independent from the assistant that wrote the change.",
+      "noSecrets": "Credentials, tokens, and private records stay out of public architecture notes.",
+      "architectureOnly": "This page describes roles and handoffs. It does not expose live systems or private data.",
+      "humanRemainsInControl": "Vehicle guidance stays advisory. A person remains in control."
+    },
+    "agents": {
+      "owner": {
+        "name": "Erbil Nas",
+        "role": "Owner",
+        "responsibility": "Final approval on merges, deploys, and any financial or irreversible action."
+      },
+      "chief-of-staff": {
+        "name": "Chief of Staff",
+        "role": "Router and coordinator",
+        "responsibility": "Receives requests, routes them to the right specialist, and escalates irreversible work to the owner."
+      },
+      "software-engineer": {
+        "name": "Software Engineer",
+        "role": "Implementation",
+        "responsibility": "Writes code and opens pull requests through cloud agents. Does not merge or deploy."
+      },
+      "code-reviewer": {
+        "name": "Code Reviewer",
+        "role": "Independent review",
+        "responsibility": "Reviews every pull request on its own, separate from the assistant that wrote the change."
+      },
+      "site-reliability-engineer": {
+        "name": "Site Reliability Engineer",
+        "role": "Reliability",
+        "responsibility": "Watches uptime, security signals, and dependency health, then reports what needs a human decision."
+      },
+      "home-assistant": {
+        "name": "Home Assistant",
+        "role": "Home automation",
+        "responsibility": "Plans smart-home automations and proposes changes. Irreversible home actions wait for approval."
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "Vehicle companion",
+        "responsibility": "Offers driving and trip context as a companion. A person stays in control of the vehicle."
+      },
+      "travel-agency": {
+        "name": "Travel Agency",
+        "role": "Trip planning",
+        "responsibility": "Drafts itineraries and trip prep. Bookings and paid changes wait for human approval."
+      },
+      "community-manager": {
+        "name": "Community Manager",
+        "role": "Social and content",
+        "responsibility": "Drafts social posts and content notes. Publishing waits for human approval."
+      },
+      "family-care": {
+        "name": "Family Care",
+        "role": "Household schedules",
+        "responsibility": "Helps coordinate family and pet schedules. Private household details stay off this page."
+      },
+      "game-scout": {
+        "name": "Game Scout",
+        "role": "Games",
+        "responsibility": "Tracks game deals and upcoming releases, then hands back a short brief."
+      },
+      "finance-manager": {
+        "name": "Finance Manager",
+        "role": "Markets",
+        "responsibility": "Tracks portfolio and market context. Any financial action waits for human approval."
+      },
+      "persistent-bot-memory": {
+        "name": "Persistent Bot Memory",
+        "role": "Shared knowledge",
+        "responsibility": "Keeps a shared knowledge base the other assistants can read, without publishing private records."
+      },
+      "bot-advisor": {
+        "name": "Bot Advisor and HR",
+        "role": "Agent design",
+        "responsibility": "Audits assistant roles, handoffs, and guardrails, then recommends design changes for human review."
+      },
+      "usage-optimizer": {
+        "name": "Usage Optimizer",
+        "role": "Efficiency",
+        "responsibility": "Looks for wasted usage and cheaper routing, then proposes limits for human approval."
+      }
+    }
   }
 }

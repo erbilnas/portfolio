@@ -9,7 +9,7 @@ import {
   strokeDashOffset,
 } from "@/utils/rounded-rect-progress";
 import { useCommandPalette } from "@/composables/use-command-palette";
-import { Menu, Search, X } from "lucide-vue-next";
+import { Bot, Menu, Search, X } from "lucide-vue-next";
 import NavbarVibesDockMark from "./NavbarVibesDockMark.vue";
 import NavbarVibesPreviewBlock from "./NavbarVibesPreviewBlock.vue";
 import type { NavigationItem } from "./navbar.types";
@@ -32,6 +32,7 @@ const PATH_INSET = 1.25;
 const PILL_RADIUS = 20;
 
 const { t } = useI18n();
+const route = useRoute();
 const { openCommandPalette } = useCommandPalette();
 const { preview: vibesPreview } = useNavbarVibesPreview();
 const { reducedMotion } = useSettings();
@@ -42,6 +43,7 @@ const pillSize = reactive({ width: 0, height: 0 });
 const scrollProgress = ref(0);
 
 const sectionLabel = computed(() => {
+  if (route.path === "/bots") return t("nav.bots");
   const match = props.navigationItems.find(
     (item) => item.id && item.id === activeNavSection.value,
   );
@@ -278,6 +280,21 @@ watch(sectionLabel, async () => {
                   compact
                 />
               </span>
+            </button>
+            <button
+              type="button"
+              class="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-left text-neutral-700 transition-colors hover:bg-neutral-950/[0.06] hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:ring-neutral-500"
+              :aria-label="t('nav.bots')"
+              @click.stop="emit('navItemClick', () => navigateTo('/bots'))"
+            >
+              <span class="relative inline-flex size-5 shrink-0 items-center justify-center">
+                <Bot
+                  class="size-[18px]"
+                  :stroke-width="1.75"
+                  aria-hidden="true"
+                />
+              </span>
+              <span class="text-sm font-medium">{{ t("nav.bots") }}</span>
             </button>
             <button
               type="button"
