@@ -21,6 +21,7 @@ interface Props {
   highContrast: boolean;
   languageSwitchToastEnabled: boolean;
   newYearThemeEnabled: boolean;
+  persona: "engineer" | "recruiter" | "player";
   uiSounds: boolean;
   retroCrtUnlocked: boolean;
   retroCrtEnabled: boolean;
@@ -35,6 +36,7 @@ interface Props {
   onToggleHighContrast: () => void;
   onToggleLanguageSwitchToast: () => void;
   onToggleNewYearTheme: () => void;
+  onSetPersona: (persona: "engineer" | "recruiter" | "player") => void;
   onToggleUiSounds: () => void;
   onToggleRetroCrt: () => void;
   onToggleLiveSky: () => void;
@@ -104,6 +106,7 @@ const handleReset = async () => {
           :high-contrast="highContrast"
           :language-switch-toast-enabled="languageSwitchToastEnabled"
           :new-year-theme-enabled="newYearThemeEnabled"
+          :persona="persona"
           :ui-sounds="uiSounds"
           :retro-crt-unlocked="retroCrtUnlocked"
           :retro-crt-enabled="retroCrtEnabled"
@@ -118,6 +121,7 @@ const handleReset = async () => {
           :on-toggle-high-contrast="onToggleHighContrast"
           :on-toggle-language-switch-toast="onToggleLanguageSwitchToast"
           :on-toggle-new-year-theme="onToggleNewYearTheme"
+          :on-set-persona="onSetPersona"
           :on-toggle-ui-sounds="onToggleUiSounds"
           :on-toggle-retro-crt="onToggleRetroCrt"
           :on-toggle-live-sky="onToggleLiveSky"

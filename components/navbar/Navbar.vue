@@ -31,6 +31,7 @@ const {
   highContrast,
   languageSwitchToastEnabled,
   newYearThemeEnabled,
+  persona,
   uiSounds,
   retroCrtUnlocked,
   retroCrtEnabled,
@@ -47,6 +48,7 @@ const {
   handleToggleHighContrast,
   handleToggleLanguageSwitchToast,
   handleToggleNewYearTheme,
+  handleSetPersona,
   handleToggleUiSounds,
   handleToggleRetroCrt,
   handleToggleLiveSky,
@@ -110,6 +112,7 @@ onUnmounted(() => {
     :high-contrast="highContrast"
     :language-switch-toast-enabled="languageSwitchToastEnabled"
     :new-year-theme-enabled="newYearThemeEnabled"
+    :persona="persona"
     :ui-sounds="uiSounds"
     :retro-crt-unlocked="retroCrtUnlocked"
     :retro-crt-enabled="retroCrtEnabled"
@@ -124,6 +127,7 @@ onUnmounted(() => {
     :on-toggle-high-contrast="handleToggleHighContrast"
     :on-toggle-language-switch-toast="handleToggleLanguageSwitchToast"
     :on-toggle-new-year-theme="handleToggleNewYearTheme"
+    :on-set-persona="handleSetPersona"
     :on-toggle-ui-sounds="handleToggleUiSounds"
     :on-toggle-retro-crt="handleToggleRetroCrt"
     :on-toggle-live-sky="handleToggleLiveSky"

@@ -46,6 +46,8 @@
     "highContrastDescription": "Stronger text contrast",
     "newYearTheme": "New Year theme",
     "newYearThemeDescription": "Warm lights and snow",
+    "persona": "View",
+    "personaDescription": "Engineer, Recruiter, or Player",
     "uiSounds": "UI sounds",
     "uiSoundsDescription": "Soft clicks and chimes",
     "retroCrtTheme": "Retro CRT theme",
@@ -92,6 +94,22 @@
       "still learning, still curious"
     ],
     "letsStart": "Here we go"
+  },
+  "persona": {
+    "label": "View",
+    "engineer": "Engineer",
+    "recruiter": "Recruiter",
+    "player": "Player",
+    "recruiterSummary": {
+      "title": "Career snapshot",
+      "contact": "Contact",
+      "impactDelivery": "High-performance delivery platform solutions",
+      "impactPlatforms": "Cross-platform mobile and web development",
+      "impactArchitecture": "Micro frontend architecture across service boundaries"
+    },
+    "playerSummary": {
+      "title": "Play and side projects"
+    }
   },
   "aboutMe": {
     "description": "I'm a software engineer, constantly learning and passionate about building my future with zeros and ones. I'm {age} years old, born and raised in Turkey.",
@@ -1071,6 +1089,11 @@
     },
     "toggleTheme": "Toggle theme",
     "toggleNewYearTheme": "Toggle New Year theme",
+    "viewAs": {
+      "engineer": "View as Engineer",
+      "recruiter": "View as Recruiter",
+      "player": "View as Player"
+    },
     "toggleUiSounds": "Toggle UI sounds",
     "toggleRetroCrt": "Toggle Retro CRT theme",
     "terminalHint": "Tip: press ` or search terminal",

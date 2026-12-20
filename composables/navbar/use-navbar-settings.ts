@@ -12,6 +12,7 @@ export const useNavbarSettings = () => {
   const highContrast = ref(false);
   const languageSwitchToastEnabled = ref(true);
   const newYearThemeEnabled = ref(false);
+  const persona = ref<"engineer" | "recruiter" | "player">("engineer");
   const uiSounds = ref(false);
   const retroCrtUnlocked = ref(false);
   const retroCrtEnabled = ref(false);
@@ -55,6 +56,7 @@ export const useNavbarSettings = () => {
         highContrast.value = settings.highContrast.value;
         languageSwitchToastEnabled.value = settings.languageSwitchToastEnabled.value;
         newYearThemeEnabled.value = settings.newYearThemeEnabled.value;
+        persona.value = settings.persona.value;
         uiSounds.value = settings.uiSounds.value;
         retroCrtUnlocked.value = settings.retroCrtUnlocked.value;
         retroCrtEnabled.value = settings.retroCrtEnabled.value;
@@ -107,6 +109,11 @@ export const useNavbarSettings = () => {
         watch(
           settings.newYearThemeEnabled,
           (newValue) => { newYearThemeEnabled.value = newValue; },
+          { immediate: true }
+        );
+        watch(
+          settings.persona,
+          (newValue) => { persona.value = newValue; },
           { immediate: true }
         );
         watch(
@@ -186,6 +193,10 @@ export const useNavbarSettings = () => {
     settingsComposable?.toggleNewYearTheme();
     sounds.playClick();
   };
+  const handleSetPersona = (value: "engineer" | "recruiter" | "player") => {
+    settingsComposable?.setPersona(value);
+    sounds.playClick();
+  };
   const handleToggleUiSounds = () => {
     const enabling = !settingsComposable?.uiSounds.value;
     settingsComposable?.toggleUiSounds();
@@ -211,6 +222,7 @@ export const useNavbarSettings = () => {
     highContrast,
     languageSwitchToastEnabled,
     newYearThemeEnabled,
+    persona,
     uiSounds,
     retroCrtUnlocked,
     retroCrtEnabled,
@@ -228,6 +240,7 @@ export const useNavbarSettings = () => {
     handleToggleHighContrast,
     handleToggleLanguageSwitchToast,
     handleToggleNewYearTheme,
+    handleSetPersona,
     handleToggleUiSounds,
     handleToggleRetroCrt,
     handleToggleLiveSky,
