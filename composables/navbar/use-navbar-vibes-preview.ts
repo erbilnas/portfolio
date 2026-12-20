@@ -47,7 +47,17 @@ export const useNavbarVibesPreview = () => {
     },
   );
 
+  // Shared keys with Current Vibes mean Nuxt 4 can hydrate this preview from
+  // the page payload even though these fetches are `server: false`. Keep the
+  // first client render empty so it matches SSR, then reveal the mark.
+  const previewReady = ref(false);
+  onMounted(() => {
+    previewReady.value = true;
+  });
+
   const preview = computed<NavbarVibesPreview | null>(() => {
+    if (!previewReady.value) return null;
+
     const player = musicData.value?.player;
     if (player?.name && player?.artist && player.is_playing) {
       return {

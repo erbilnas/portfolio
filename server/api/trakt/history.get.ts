@@ -268,7 +268,7 @@ export default defineCachedEventHandler(async (event) => {
   const { trakt } = config;
 
   if (!trakt?.clientId || !trakt?.username) {
-    return null;
+    return sendJsonNull(event);
   }
 
   try {
@@ -282,21 +282,23 @@ export default defineCachedEventHandler(async (event) => {
     ]);
 
     if (!historyResponse.ok) {
-      if (historyResponse.status === 404) return null;
+      if (historyResponse.status === 404) {
+        return sendJsonNull(event);
+      }
       throw new Error(`Trakt API error: ${historyResponse.status}`);
     }
 
     const data = (await historyResponse.json()) as TraktHistoryItem[];
 
     if (!Array.isArray(data) || data.length === 0) {
-      return null;
+      return sendJsonNull(event);
     }
 
     const item = await normalizeHistoryItem(data[0], trakt?.tmdbApiKey);
     return { ...item, stats } satisfies TraktHistoryResponse;
   } catch (error) {
     console.error("Trakt history fetch error:", error);
-    return null;
+    return sendJsonNull(event);
   }
 }, {
   maxAge: 120,

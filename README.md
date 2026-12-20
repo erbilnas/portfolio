@@ -14,7 +14,7 @@ The digital showcase about me, a passionate software engineer with a love for vi
 
 #### Core Framework
 
-- [Nuxt 3](https://nuxt.com/) - Vue.js meta-framework
+- [Nuxt 4](https://nuxt.com/) - Vue.js meta-framework
 - [Vue 3](https://vuejs.org/) - Progressive JavaScript framework
 - [TypeScript](https://www.typescriptlang.org/) - Typed JavaScript
 - [Vite](https://vitejs.dev/) - Build tool and dev server
