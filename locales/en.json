@@ -99,6 +99,26 @@
     "viewSource": "View Source",
     "visitTitle": "Visit {name} - Live Demo",
     "githubTitle": "View {name} source code on GitHub",
+    "caseStudy": {
+      "title": "Case study",
+      "description": "Project details from the catalog and GitHub.",
+      "open": "Details",
+      "openLabel": "Open case study for {name}",
+      "highlights": "Notes",
+      "language": "Language",
+      "topics": "Topics",
+      "stack": "Stack",
+      "homepage": "Homepage",
+      "problem": "Problem",
+      "outcome": "Outcome",
+      "year": "Year",
+      "stars": "Stars",
+      "forks": "Forks",
+      "updated": "Updated",
+      "viewGithub": "View on GitHub",
+      "liveDemo": "Live Demo",
+      "noDescription": "No description provided."
+    },
     "apps": {
       "scripts": {
         "name": "Scripts",

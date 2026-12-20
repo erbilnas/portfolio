@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { Marquee } from "~/components/ui/marquee";
+import { useProjectCaseStudy } from "~/composables/use-project-case-study";
 import { useSettings } from "~/composables/settings";
 import type { Project } from "~/types/projects";
 
@@ -9,6 +10,7 @@ defineProps<{
 
 const { t } = useI18n();
 const { reducedMotion } = useSettings();
+const { openRepoCaseStudy } = useProjectCaseStudy();
 </script>
 
 <template>
@@ -28,25 +30,16 @@ const { reducedMotion } = useSettings();
       :repeat="2"
       class="p-0 [--duration:50s] [--gap:1.5rem]"
     >
-      <a
+      <button
         v-for="project in projects"
         :key="project.key"
-        :href="project.github || project.visit"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex shrink-0 items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-        :title="
-          project.github
-            ? t('projects.githubTitle', { name: project.name })
-            : t('projects.visitTitle', { name: project.name })
-        "
+        type="button"
+        class="inline-flex shrink-0 items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-400 dark:hover:text-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
+        :aria-label="t('projects.caseStudy.openLabel', { name: project.name })"
+        @click="openRepoCaseStudy(project)"
       >
         <span class="whitespace-nowrap">{{ project.name }}</span>
-        <span
-          class="text-neutral-400 dark:text-neutral-500"
-          aria-hidden="true"
-        >↗</span>
-      </a>
+      </button>
     </Marquee>
 
     <ul
@@ -57,23 +50,14 @@ const { reducedMotion } = useSettings();
         v-for="project in projects"
         :key="project.key"
       >
-        <a
-          :href="project.github || project.visit"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-          :title="
-            project.github
-              ? t('projects.githubTitle', { name: project.name })
-              : t('projects.visitTitle', { name: project.name })
-          "
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-400 dark:hover:text-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
+          :aria-label="t('projects.caseStudy.openLabel', { name: project.name })"
+          @click="openRepoCaseStudy(project)"
         >
           <span class="whitespace-nowrap">{{ project.name }}</span>
-          <span
-            class="text-neutral-400 dark:text-neutral-500"
-            aria-hidden="true"
-          >↗</span>
-        </a>
+        </button>
       </li>
     </ul>
   </div>

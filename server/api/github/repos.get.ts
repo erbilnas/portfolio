@@ -1,5 +1,6 @@
 import type { Project } from "~/types/projects";
 import type { GitHubRepo } from "~/types/github";
+import { mapRepoToProject } from "~/utils/map-github-repo";
 
 const parseUsernameFromUrl = (url: string | undefined): string | null => {
   if (!url) return null;
@@ -9,24 +10,6 @@ const parseUsernameFromUrl = (url: string | undefined): string | null => {
   } catch {
     return null;
   }
-};
-
-const mapRepoToProject = (repo: GitHubRepo): Project => {
-  const tech = repo.topics?.length
-    ? repo.topics
-    : repo.language
-      ? [repo.language]
-      : [];
-
-  return {
-    key: repo.name.toLowerCase().replace(/\s+/g, "-"),
-    name: repo.name,
-    description: repo.description || "No description",
-    tech,
-    features: [],
-    github: repo.html_url,
-    visit: repo.homepage || undefined,
-  };
 };
 
 export default defineEventHandler(async (event) => {
