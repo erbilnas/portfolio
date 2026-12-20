@@ -1,3 +1,15 @@
+# [6.14.0-preview.4](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.3...v6.14.0-preview.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* **projects:** drop unsafe case study link URLs ([6290645](https://github.com/erbilnas/portfolio/commit/6290645c0825c4e15b03ec04b964c28116b846d7))
+
+
+### Features
+
+* **projects:** add case study detail drawer ([5ae6202](https://github.com/erbilnas/portfolio/commit/5ae6202fe58e9427a44de707dc33c2933f54aee9))
+
 # [6.14.0-preview.3](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.2...v6.14.0-preview.3) (2026-12-20)
 
 
