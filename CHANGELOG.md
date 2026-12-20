@@ -1,3 +1,10 @@
+# [6.14.0-preview.12](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.11...v6.14.0-preview.12) (2026-12-20)
+
+
+### Features
+
+* **ambient:** add live sky atmosphere and anonymous visitor wave ([2f6b1ff](https://github.com/erbilnas/portfolio/commit/2f6b1ffe7a1a84dc827f84c2082ca7f3e7b0d315))
+
 # [6.14.0-preview.11](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.10...v6.14.0-preview.11) (2026-12-20)
 
 
