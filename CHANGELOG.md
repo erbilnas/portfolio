@@ -1,3 +1,10 @@
+# [6.14.0-preview.10](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.9...v6.14.0-preview.10) (2026-12-20)
+
+
+### Performance Improvements
+
+* **projects:** eliminate mobile switch layout shift and transition lag ([f539020](https://github.com/erbilnas/portfolio/commit/f539020a143c9f68d667e4c4cd6a091f454a430f))
+
 # [6.14.0-preview.9](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.8...v6.14.0-preview.9) (2026-12-20)
 
 
