@@ -178,6 +178,49 @@ useHead({
   },
 });
 
+const requestEvent = import.meta.server ? useRequestEvent() : null;
+const runtimeConfig = useRuntimeConfig();
+
+const readRawHeader = (name: string): string => {
+  const rawHeaders = (
+    requestEvent?.node?.req as { rawHeaders?: string[] } | undefined
+  )?.rawHeaders;
+  if (!rawHeaders) return "";
+  const target = name.toLowerCase();
+  for (let i = 0; i < rawHeaders.length; i += 2) {
+    if (rawHeaders[i]?.toLowerCase() === target) {
+      return rawHeaders[i + 1] || "";
+    }
+  }
+  return "";
+};
+
+const ogImageUrl = computed(() => {
+  const localeCode = VALID_LOCALES.includes(locale.value as (typeof VALID_LOCALES)[number])
+    ? locale.value
+    : "en";
+  const siteUrl = String(
+    runtimeConfig.public.siteUrl || "https://erbilnas.com",
+  ).replace(/\/$/, "");
+  const forwardedHost = readRawHeader("x-forwarded-host").split(",")[0]?.trim();
+  const host = forwardedHost || readRawHeader("host").split(",")[0]?.trim() || "";
+  const proto = readRawHeader("x-forwarded-proto").split(",")[0]?.trim() || "https";
+  const isLocalHost = !host || /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+  const origin = isLocalHost ? siteUrl : `${proto}://${host}`;
+  return `${origin}/api/og?locale=${localeCode}`;
+});
+const ogImageAlt = computed(() => t("og.alt"));
+
+useSeoMeta({
+  ogImage: ogImageUrl,
+  twitterImage: ogImageUrl,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: "image/png",
+  ogImageAlt,
+  twitterImageAlt: ogImageAlt,
+});
+
 // JSON-LD Person schema for search engines
 const personJsonLd = usePersonJsonLd();
 useHead({
