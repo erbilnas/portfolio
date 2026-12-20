@@ -253,6 +253,13 @@ const actionCommands = computed<ActionCommand[]>(() => {
       hint: "`",
       run: () => openTerminalDrawer(),
     },
+    {
+      id: "action-bots",
+      group: "actions",
+      label: t("commandPalette.openBots"),
+      keywords: ["bots", "agents", "architecture", "ai", "assistants"],
+      run: () => navigateTo("/bots"),
+    },
   ];
 });
 
