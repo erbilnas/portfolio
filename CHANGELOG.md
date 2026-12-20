@@ -1,3 +1,10 @@
+# [6.14.0-preview.7](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.6...v6.14.0-preview.7) (2026-12-20)
+
+
+### Bug Fixes
+
+* **projects:** improve Details button contrast in dark mode ([5356901](https://github.com/erbilnas/portfolio/commit/5356901724e71a213ec22c239708e7f8052036d2))
+
 # [6.14.0-preview.6](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.5...v6.14.0-preview.6) (2026-12-20)
 
 
