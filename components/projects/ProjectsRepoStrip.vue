@@ -19,7 +19,7 @@ const { openRepoCaseStudy } = useProjectCaseStudy();
     class="w-full max-w-6xl pt-2 md:pt-4"
   >
     <p
-      class="mb-3 text-[13px] text-neutral-500 dark:text-neutral-400"
+      class="mb-3 text-[13px] text-neutral-600 dark:text-neutral-300"
     >
       {{ t("projects.openSource") }}
     </p>
@@ -34,7 +34,7 @@ const { openRepoCaseStudy } = useProjectCaseStudy();
         v-for="project in projects"
         :key="project.key"
         type="button"
-        class="inline-flex shrink-0 items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-400 dark:hover:text-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
+        class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-neutral-800 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-100 dark:hover:text-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-black"
         :aria-label="t('projects.caseStudy.openLabel', { name: project.name })"
         @click="openRepoCaseStudy(project)"
       >
@@ -52,7 +52,7 @@ const { openRepoCaseStudy } = useProjectCaseStudy();
       >
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-400 dark:hover:text-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-800 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-100 dark:hover:text-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-black"
           :aria-label="t('projects.caseStudy.openLabel', { name: project.name })"
           @click="openRepoCaseStudy(project)"
         >

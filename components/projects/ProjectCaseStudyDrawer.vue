@@ -224,7 +224,7 @@ const liveIsExternal = computed(() =>
           :href="view.githubUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="gap-2"
+          class="gap-2 border border-neutral-950/40 bg-white text-neutral-950 shadow-none hover:border-neutral-950/60 hover:bg-neutral-100 hover:text-neutral-950 active:bg-neutral-200 focus-visible:ring-neutral-950 focus-visible:ring-offset-white dark:border-white/55 dark:bg-white/20 dark:text-white dark:hover:border-white/80 dark:hover:bg-white/30 dark:hover:text-white dark:active:bg-white/35 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
         >
           {{ t("projects.caseStudy.viewGithub") }}
         </Button>
@@ -234,7 +234,7 @@ const liveIsExternal = computed(() =>
           :href="view.liveUrl"
           :target="liveIsExternal ? '_blank' : undefined"
           :rel="liveIsExternal ? 'noopener noreferrer' : undefined"
-          class="gap-2"
+          class="gap-2 border border-neutral-950/40 bg-white text-neutral-950 shadow-none hover:border-neutral-950/60 hover:bg-neutral-100 hover:text-neutral-950 active:bg-neutral-200 focus-visible:ring-neutral-950 focus-visible:ring-offset-white dark:border-white/55 dark:bg-white/20 dark:text-white dark:hover:border-white/80 dark:hover:bg-white/30 dark:hover:text-white dark:active:bg-white/35 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
         >
           {{ t("projects.caseStudy.liveDemo") }}
         </Button>
