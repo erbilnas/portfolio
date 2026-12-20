@@ -11,7 +11,7 @@ import {
 } from "@/composables/navbar";
 
 const { navigationItems } = useNavbarNavigation();
-const { navbarVisible, isMobile, setupScrollListeners } = useNavbarScroll();
+const { setupScrollListeners } = useNavbarScroll();
 const {
   mobileMenuOpen,
   toggleMobileMenu,
@@ -68,15 +68,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <NavbarDesktop
-    v-if="!isMobile"
-    :navigation-items="navigationItemsWithSettings"
-  />
+  <!-- CSS breakpoints so SSR paints the matching chrome before hydration. -->
+  <div class="hidden md:block">
+    <NavbarDesktop :navigation-items="navigationItemsWithSettings" />
+  </div>
 
   <NavbarMobile
-    v-if="isMobile"
+    class="md:hidden"
     :navigation-items="navigationItemsWithSettings"
-    :navbar-visible="navbarVisible"
     :mobile-menu-open="mobileMenuOpen"
     @toggle-menu="toggleMobileMenu"
     @nav-item-click="handleNavItemClick"

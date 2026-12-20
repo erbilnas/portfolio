@@ -10,7 +10,10 @@
     "vibesLive": "ライブ",
     "resume": "履歴書",
     "settings": "設定",
-    "multipleLanguagesSupported": "複数言語に対応しています"
+    "multipleLanguagesSupported": "複数言語に対応しています",
+    "menu": "メニュー",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
   },
   "settings": {
     "title": "設定",
@@ -837,6 +840,7 @@
     "scroll": "スクロール",
     "toSeeMore": "続きを見る",
     "scrollToSeeMore": "スクロールして続きを見る",
+    "scrollProgress": "スクロール進捗",
     "downloadCv": "ダウンロード",
     "showResume": "履歴書を表示",
     "resumePreview": "履歴書のプレビュー。ダウンロードできます。",
