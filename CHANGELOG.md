@@ -1,3 +1,15 @@
+# [6.14.0-preview.3](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.2...v6.14.0-preview.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **seo:** allowlist og:image origins against host spoofing ([23502c2](https://github.com/erbilnas/portfolio/commit/23502c2293f33479ccd54212cbe467e97d042c02))
+
+
+### Features
+
+* **seo:** add dynamic /api/og social preview image ([e470f0a](https://github.com/erbilnas/portfolio/commit/e470f0ad8a70d1180a7e001511f71af74cdfa557))
+
 # [6.14.0-preview.2](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.1...v6.14.0-preview.2) (2026-12-20)
 
 
