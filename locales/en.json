@@ -43,6 +43,8 @@
     "fontMono": "Mono",
     "highContrast": "High Contrast",
     "highContrastDescription": "Stronger text contrast",
+    "newYearTheme": "New Year theme",
+    "newYearThemeDescription": "Warm lights and snow",
     "resetToDefaults": "Reset to Defaults",
     "resetToDefaultsDescription": "Restore default settings",
     "resetSuccess": "Settings reset successfully",
@@ -1040,6 +1042,7 @@
       "actions": "Actions"
     },
     "toggleTheme": "Toggle theme",
+    "toggleNewYearTheme": "Toggle New Year theme",
     "switchLocale": "Switch to {language}",
     "openResume": "Open resume",
     "copyEmail": "Copy email",

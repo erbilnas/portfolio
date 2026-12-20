@@ -1,6 +1,12 @@
 import { useColorMode } from "#imports";
 import { ref, watch, computed } from "vue";
 import type { Locale } from "~/types/i18n";
+import {
+  NEW_YEAR_THEME_STORAGE_KEY,
+  parseNewYearThemeOverride,
+  resolveNewYearTheme,
+  type NewYearThemeOverride,
+} from "~/utils/new-year-theme";
 
 export type FontSize = "default" | "large" | "xlarge";
 export type FontFamily = "sans" | "serif" | "mono";
@@ -13,6 +19,7 @@ const DEFAULT_FONT_FAMILY: FontFamily = "sans";
 const DEFAULT_REDUCED_MOTION = false;
 const DEFAULT_HIGH_CONTRAST = false;
 const DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED = true;
+const DEFAULT_NEW_YEAR_THEME: NewYearThemeOverride = "auto";
 
 function getPrefersReducedMotion(): boolean {
   if (process.client && typeof window !== "undefined" && window.matchMedia) {
@@ -123,6 +130,9 @@ function createSettings() {
     "settings-language-switch-toast-enabled",
     DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED
   );
+  // Stay on the default until client mount so SSR and hydration match.
+  const newYearThemeOverride = ref<NewYearThemeOverride>(DEFAULT_NEW_YEAR_THEME);
+  const newYearThemeReady = ref(false);
 
   const toggleCursor = () => {
     cursorDisabled.value = !cursorDisabled.value;
@@ -156,9 +166,53 @@ function createSettings() {
     languageSwitchToastEnabled.value = !languageSwitchToastEnabled.value;
   };
 
+  const persistNewYearThemeOverride = (value: NewYearThemeOverride) => {
+    if (!process.client || typeof window === "undefined" || !window.localStorage) {
+      return;
+    }
+    try {
+      window.localStorage.setItem(
+        NEW_YEAR_THEME_STORAGE_KEY,
+        JSON.stringify(value),
+      );
+    } catch (error) {
+      console.warn(
+        `Error writing localStorage key "${NEW_YEAR_THEME_STORAGE_KEY}":`,
+        error,
+      );
+    }
+  };
+
+  const hydrateNewYearTheme = () => {
+    if (!process.client || typeof window === "undefined") return;
+    if (window.localStorage) {
+      try {
+        const item = window.localStorage.getItem(NEW_YEAR_THEME_STORAGE_KEY);
+        if (item !== null) {
+          newYearThemeOverride.value = parseNewYearThemeOverride(JSON.parse(item));
+        }
+      } catch (error) {
+        console.warn(
+          `Error reading localStorage key "${NEW_YEAR_THEME_STORAGE_KEY}":`,
+          error,
+        );
+      }
+    }
+    newYearThemeReady.value = true;
+  };
+
+  const toggleNewYearTheme = () => {
+    if (!newYearThemeReady.value) hydrateNewYearTheme();
+    const enabled = resolveNewYearTheme(newYearThemeOverride.value);
+    newYearThemeOverride.value = enabled ? "off" : "on";
+    persistNewYearThemeOverride(newYearThemeOverride.value);
+  };
+
   const resetToDefaults = () => {
     cursorDisabled.value = DEFAULT_CURSOR_DISABLED;
     languageSwitchToastEnabled.value = DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED;
+    newYearThemeOverride.value = DEFAULT_NEW_YEAR_THEME;
+    persistNewYearThemeOverride(DEFAULT_NEW_YEAR_THEME);
     if (process.client && typeof window !== "undefined" && window.localStorage) {
       try {
         const prefersReduced = getPrefersReducedMotion();
@@ -193,6 +247,14 @@ function createSettings() {
     toggleHighContrast,
     languageSwitchToastEnabled: computed(() => languageSwitchToastEnabled.value),
     toggleLanguageSwitchToast,
+    newYearThemeOverride: computed(() => newYearThemeOverride.value),
+    newYearThemeEnabled: computed(
+      () =>
+        newYearThemeReady.value &&
+        resolveNewYearTheme(newYearThemeOverride.value),
+    ),
+    hydrateNewYearTheme,
+    toggleNewYearTheme,
     resetToDefaults,
   };
 }

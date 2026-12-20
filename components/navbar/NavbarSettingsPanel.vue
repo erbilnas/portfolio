@@ -14,6 +14,7 @@ interface Props {
   fontFamily: "sans" | "serif" | "mono";
   highContrast: boolean;
   languageSwitchToastEnabled: boolean;
+  newYearThemeEnabled: boolean;
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -23,6 +24,7 @@ interface Props {
   onSetFontFamily: (family: "sans" | "serif" | "mono") => void;
   onToggleHighContrast: () => void;
   onToggleLanguageSwitchToast: () => void;
+  onToggleNewYearTheme: () => void;
 }
 
 const props = defineProps<Props>();
@@ -220,6 +222,27 @@ const getSegmentButtonClass = (isActive: boolean, isDisabled?: boolean) =>
                   v,
                   languageSwitchToastEnabled,
                   onToggleLanguageSwitchToast,
+                )
+            "
+          />
+        </NavbarSettingsRow>
+
+        <NavbarSettingsRow
+          :label="t('settings.newYearTheme')"
+          :description="t('settings.newYearThemeDescription')"
+          label-id="new-year-theme-label"
+          description-id="new-year-theme-description"
+        >
+          <Switch
+            :model-value="newYearThemeEnabled"
+            aria-labelledby="new-year-theme-label"
+            aria-describedby="new-year-theme-description"
+            @update:model-value="
+              (v) =>
+                handleSwitchChange(
+                  v,
+                  newYearThemeEnabled,
+                  onToggleNewYearTheme,
                 )
             "
           />

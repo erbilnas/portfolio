@@ -20,6 +20,7 @@ interface Props {
   fontFamily: "sans" | "serif" | "mono";
   highContrast: boolean;
   languageSwitchToastEnabled: boolean;
+  newYearThemeEnabled: boolean;
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -29,6 +30,7 @@ interface Props {
   onSetFontFamily: (family: "sans" | "serif" | "mono") => void;
   onToggleHighContrast: () => void;
   onToggleLanguageSwitchToast: () => void;
+  onToggleNewYearTheme: () => void;
   onResetToDefaults: () => void;
 }
 
@@ -94,6 +96,7 @@ const handleReset = async () => {
           :font-family="fontFamily"
           :high-contrast="highContrast"
           :language-switch-toast-enabled="languageSwitchToastEnabled"
+          :new-year-theme-enabled="newYearThemeEnabled"
           :on-toggle-cursor="onToggleCursor"
           :on-set-light-theme="onSetLightTheme"
           :on-set-dark-theme="onSetDarkTheme"
@@ -103,6 +106,7 @@ const handleReset = async () => {
           :on-set-font-family="onSetFontFamily"
           :on-toggle-high-contrast="onToggleHighContrast"
           :on-toggle-language-switch-toast="onToggleLanguageSwitchToast"
+          :on-toggle-new-year-theme="onToggleNewYearTheme"
         />
       </div>
 

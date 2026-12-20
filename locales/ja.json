@@ -43,6 +43,8 @@
     "fontMono": "等幅",
     "highContrast": "ハイコントラスト",
     "highContrastDescription": "文字のコントラストを上げる",
+    "newYearTheme": "新年テーマ",
+    "newYearThemeDescription": "あたたかい灯りと雪",
     "resetToDefaults": "デフォルトに戻す",
     "resetToDefaultsDescription": "設定を初期値に戻す",
     "resetSuccess": "設定をリセットしました",
@@ -1040,6 +1042,7 @@
       "actions": "操作"
     },
     "toggleTheme": "テーマを切り替え",
+    "toggleNewYearTheme": "新年テーマを切り替え",
     "switchLocale": "{language}に切り替え",
     "openResume": "履歴書を開く",
     "copyEmail": "メールをコピー",

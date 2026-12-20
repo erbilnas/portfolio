@@ -137,6 +137,61 @@
     letter-spacing: -0.01em;
   }
 
+  /* Warm New Year: pine and champagne tokens, kept quiet so type stays AA. */
+  html[data-seasonal-theme="new-year"] {
+    --seasonal-pine: 152 28% 26%;
+    --seasonal-gold: 40 46% 42%;
+    --seasonal-champagne: 40 38% 78%;
+    --seasonal-glow-gold: 42 52% 56%;
+    --seasonal-glow-pine: 152 26% 32%;
+  }
+
+  html.dark[data-seasonal-theme="new-year"] {
+    --seasonal-pine: 150 24% 58%;
+    --seasonal-gold: 42 48% 68%;
+    --seasonal-champagne: 40 32% 82%;
+    --seasonal-glow-gold: 42 46% 48%;
+    --seasonal-glow-pine: 152 22% 28%;
+  }
+
+  html[data-seasonal-theme="new-year"] body {
+    background-image:
+      radial-gradient(
+        70rem 26rem at 50% -12%,
+        hsl(var(--seasonal-glow-gold) / 0.1),
+        transparent 62%
+      ),
+      radial-gradient(
+        42rem 22rem at 0% -4%,
+        hsl(var(--seasonal-glow-pine) / 0.07),
+        transparent 58%
+      );
+    background-repeat: no-repeat;
+  }
+
+  html.dark[data-seasonal-theme="new-year"] body {
+    background-image:
+      radial-gradient(
+        70rem 26rem at 50% -12%,
+        hsl(var(--seasonal-glow-gold) / 0.12),
+        transparent 62%
+      ),
+      radial-gradient(
+        42rem 22rem at 100% -6%,
+        hsl(var(--seasonal-glow-pine) / 0.1),
+        transparent 58%
+      );
+  }
+
+  html[data-seasonal-theme="new-year"] ::selection {
+    background: hsl(var(--seasonal-gold) / 0.28);
+    color: inherit;
+  }
+
+  html.reduce-motion .new-year-snow {
+    display: none;
+  }
+
   /* Apple-like typography */
   h1,
   h2,
