@@ -1,3 +1,15 @@
+# [6.14.0-preview.13](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.12...v6.14.0-preview.13) (2026-12-20)
+
+
+### Bug Fixes
+
+* **terminal:** read quest copy as plain locale strings ([d7845dc](https://github.com/erbilnas/portfolio/commit/d7845dc088726139f0cc1d7e32c694fc100c74d4))
+
+
+### Features
+
+* **ui:** add subtle UI sounds, terminal quest theme, and search hint ([b0fca1a](https://github.com/erbilnas/portfolio/commit/b0fca1ac84bbbcf526d4ea649aa652139333e5a6))
+
 # [6.14.0-preview.12](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.11...v6.14.0-preview.12) (2026-12-20)
 
 
