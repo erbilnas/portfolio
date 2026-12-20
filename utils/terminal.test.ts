@@ -16,6 +16,8 @@ const messages: TerminalContext["messages"] = {
     stack: "Show skills",
     vibes: "Show live vibes",
     contact: "Show contact links",
+    ls: "List files",
+    cat: "Read a file",
     clear: "Clear output",
     exit: "Close terminal",
   },
@@ -29,6 +31,28 @@ const messages: TerminalContext["messages"] = {
     reading: "Reading",
     watching: "Watching",
     email: "Email",
+  },
+  quest: {
+    helpHint: "A faint carrier sits under the noise. Try ls.",
+    helpUnlocked: "Retro CRT is unlocked. Toggle it in Settings.",
+    ls: ["readme.txt", "signal.log"],
+    catUsage: "Usage: cat filename",
+    catMissing: "No such file: {file}",
+    readme: ["Field notes", "Type signal."],
+    signalLogIdle: ["[no lock]"],
+    signalLogLocked: ["LOCK 7.13"],
+    signalOk: ["Carrier acquired. Run scan."],
+    signalAgain: ["Carrier still held. Run scan."],
+    scanNeed: ["No carrier. Run signal first."],
+    scanOk: ["Packet captured. Run decode."],
+    scanAgain: ["Packet already captured. Run decode."],
+    decodeNeed: ["Nothing to decode. Run scan first."],
+    decodeOk: ["Decoded payload: PHOSPHOR. Run unlock."],
+    decodeAgain: ["Payload already decoded: PHOSPHOR."],
+    unlockNeed: ["Channel sealed. Decode the payload first."],
+    unlockBadPass: ["Passphrase rejected."],
+    unlockOk: ["Phosphor channel open. Retro CRT theme unlocked."],
+    unlockAgain: ["Already unlocked."],
   },
 };
 
@@ -48,6 +72,7 @@ const ctx: TerminalContext = {
     { label: "Empty", href: "" },
   ],
   messages,
+  quest: { stage: "idle" },
 };
 
 describe("parseTerminalInput", () => {
@@ -68,7 +93,44 @@ describe("runTerminalCommand", () => {
     const result = runTerminalCommand("help", ctx);
     expect(result.lines[0]).toBe("Available commands");
     expect(result.lines.some((line) => line.includes("whoami"))).toBe(true);
+    expect(result.lines.some((line) => line.includes("ls"))).toBe(true);
     expect(result.lines.some((line) => line.includes("exit"))).toBe(true);
+    expect(result.lines.some((line) => line.includes("Try ls"))).toBe(true);
+  });
+
+  test("lists quest files and reads the field notes", () => {
+    expect(runTerminalCommand("ls", ctx).lines).toEqual([
+      "readme.txt",
+      "signal.log",
+    ]);
+    expect(runTerminalCommand("cat readme.txt", ctx).lines).toEqual([
+      "Field notes",
+      "Type signal.",
+    ]);
+  });
+
+  test("advances the hidden quest through unlock", () => {
+    const signaled = runTerminalCommand("signal", ctx);
+    expect(signaled.quest?.stage).toBe("signaled");
+
+    const scanned = runTerminalCommand("scan", {
+      ...ctx,
+      quest: signaled.quest!,
+    });
+    expect(scanned.quest?.stage).toBe("scanned");
+
+    const decoded = runTerminalCommand("decode", {
+      ...ctx,
+      quest: scanned.quest!,
+    });
+    expect(decoded.quest?.stage).toBe("decoded");
+
+    const unlocked = runTerminalCommand("unlock", {
+      ...ctx,
+      quest: decoded.quest!,
+    });
+    expect(unlocked.unlockedNow).toBe(true);
+    expect(unlocked.quest?.stage).toBe("unlocked");
   });
 
   test("prints bio data for whoami", () => {

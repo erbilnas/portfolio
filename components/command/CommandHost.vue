@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useCommandPalette } from "~/composables/use-command-palette";
 import { useTerminalDrawer } from "~/composables/use-terminal-drawer";
+import { useUiSounds } from "~/composables/use-ui-sounds";
 import {
   isPaletteHotkey,
   isTerminalHotkey,
@@ -18,6 +19,7 @@ const {
 } = useCommandPalette();
 const { toggleTerminalDrawer, closeTerminalDrawer, open: terminalOpen } =
   useTerminalDrawer();
+const sounds = useUiSounds();
 
 const onKeydown = (event: KeyboardEvent) => {
   if (isAdmin.value) return;
@@ -45,8 +47,14 @@ const onKeydown = (event: KeyboardEvent) => {
   if (paletteOpen.value) return;
 
   event.preventDefault();
+  const opening = !terminalOpen.value;
   toggleTerminalDrawer();
+  if (opening) sounds.playClick();
 };
+
+watch(paletteOpen, (isOpen, wasOpen) => {
+  if (isOpen && !wasOpen) sounds.playPalette();
+});
 
 onMounted(() => {
   window.addEventListener("keydown", onKeydown);

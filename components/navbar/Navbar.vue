@@ -32,6 +32,9 @@ const {
   languageSwitchToastEnabled,
   newYearThemeEnabled,
   persona,
+  uiSounds,
+  retroCrtUnlocked,
+  retroCrtEnabled,
   liveSkyEnabled,
   initializeSettings,
   openSettingsDrawer,
@@ -46,6 +49,8 @@ const {
   handleToggleLanguageSwitchToast,
   handleToggleNewYearTheme,
   handleSetPersona,
+  handleToggleUiSounds,
+  handleToggleRetroCrt,
   handleToggleLiveSky,
   handleResetToDefaults,
 } = useNavbarSettings();
@@ -108,6 +113,9 @@ onUnmounted(() => {
     :language-switch-toast-enabled="languageSwitchToastEnabled"
     :new-year-theme-enabled="newYearThemeEnabled"
     :persona="persona"
+    :ui-sounds="uiSounds"
+    :retro-crt-unlocked="retroCrtUnlocked"
+    :retro-crt-enabled="retroCrtEnabled"
     :live-sky-enabled="liveSkyEnabled"
     :on-toggle-cursor="handleToggleCursor"
     :on-set-light-theme="setLightTheme"
@@ -120,6 +128,8 @@ onUnmounted(() => {
     :on-toggle-language-switch-toast="handleToggleLanguageSwitchToast"
     :on-toggle-new-year-theme="handleToggleNewYearTheme"
     :on-set-persona="handleSetPersona"
+    :on-toggle-ui-sounds="handleToggleUiSounds"
+    :on-toggle-retro-crt="handleToggleRetroCrt"
     :on-toggle-live-sky="handleToggleLiveSky"
     :on-reset-to-defaults="handleResetToDefaults"
   />

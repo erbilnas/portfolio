@@ -17,6 +17,23 @@ import {
   writeStoredPersona,
   type Persona,
 } from "~/utils/persona";
+import {
+  DEFAULT_RETRO_CRT_ENABLED,
+  DEFAULT_RETRO_CRT_UNLOCKED,
+  DEFAULT_UI_SOUNDS,
+  RETRO_CRT_ENABLED_STORAGE_KEY,
+  RETRO_CRT_UNLOCKED_STORAGE_KEY,
+  UI_SOUNDS_STORAGE_KEY,
+  getClientStorage,
+  readBooleanPref,
+  resetPreferenceDefaults,
+  writeBooleanPref,
+} from "~/utils/settings-prefs";
+import {
+  loadQuestState,
+  saveQuestState,
+  type TerminalQuestState,
+} from "~/utils/terminal-quest";
 
 export type FontSize = "default" | "large" | "xlarge";
 export type FontFamily = "sans" | "serif" | "mono";
@@ -144,6 +161,11 @@ function createSettings() {
   // Stay on the default until client mount so SSR and hydration match.
   const newYearThemeOverride = ref<NewYearThemeOverride>(DEFAULT_NEW_YEAR_THEME);
   const newYearThemeReady = ref(false);
+  const uiSounds = ref(DEFAULT_UI_SOUNDS);
+  const uiSoundsReady = ref(false);
+  const retroCrtUnlocked = ref(DEFAULT_RETRO_CRT_UNLOCKED);
+  const retroCrtEnabled = ref(DEFAULT_RETRO_CRT_ENABLED);
+  const retroCrtReady = ref(false);
   const liveSkyPreference = ref(DEFAULT_LIVE_SKY);
   const liveSkyReady = ref(false);
 
@@ -200,6 +222,69 @@ function createSettings() {
         error,
       );
     }
+  };
+
+  const persistBooleanPref = (key: string, value: boolean) => {
+    writeBooleanPref(getClientStorage(), key, value);
+  };
+
+  const hydrateUiSounds = () => {
+    uiSounds.value = readBooleanPref(
+      getClientStorage(),
+      UI_SOUNDS_STORAGE_KEY,
+      DEFAULT_UI_SOUNDS,
+    );
+    uiSoundsReady.value = true;
+  };
+
+  const toggleUiSounds = () => {
+    if (!uiSoundsReady.value) hydrateUiSounds();
+    uiSounds.value = !uiSounds.value;
+    persistBooleanPref(UI_SOUNDS_STORAGE_KEY, uiSounds.value);
+  };
+
+  const hydrateRetroCrt = () => {
+    const storage = getClientStorage();
+    retroCrtUnlocked.value = readBooleanPref(
+      storage,
+      RETRO_CRT_UNLOCKED_STORAGE_KEY,
+      DEFAULT_RETRO_CRT_UNLOCKED,
+    );
+    retroCrtEnabled.value =
+      retroCrtUnlocked.value &&
+      readBooleanPref(
+        storage,
+        RETRO_CRT_ENABLED_STORAGE_KEY,
+        DEFAULT_RETRO_CRT_ENABLED,
+      );
+    retroCrtReady.value = true;
+  };
+
+  const persistRetroCrt = () => {
+    persistBooleanPref(
+      RETRO_CRT_UNLOCKED_STORAGE_KEY,
+      retroCrtUnlocked.value,
+    );
+    persistBooleanPref(RETRO_CRT_ENABLED_STORAGE_KEY, retroCrtEnabled.value);
+  };
+
+  const unlockRetroCrt = () => {
+    if (!retroCrtReady.value) hydrateRetroCrt();
+    retroCrtUnlocked.value = true;
+    retroCrtEnabled.value = true;
+    persistRetroCrt();
+    const storage = getClientStorage();
+    const quest = loadQuestState(storage);
+    if (quest.stage !== "unlocked") {
+      saveQuestState(storage, { stage: "unlocked" } satisfies TerminalQuestState);
+    }
+  };
+
+  const toggleRetroCrt = () => {
+    if (!retroCrtReady.value) hydrateRetroCrt();
+    if (!retroCrtUnlocked.value) return;
+    retroCrtEnabled.value = !retroCrtEnabled.value;
+    persistBooleanPref(RETRO_CRT_ENABLED_STORAGE_KEY, retroCrtEnabled.value);
   };
 
   const persistLiveSkyPreference = (value: boolean) => {
@@ -322,6 +407,14 @@ function createSettings() {
     languageSwitchToastEnabled.value = DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED;
     newYearThemeOverride.value = DEFAULT_NEW_YEAR_THEME;
     persistNewYearThemeOverride(DEFAULT_NEW_YEAR_THEME);
+    const defaults = resetPreferenceDefaults();
+    uiSounds.value = defaults.uiSounds;
+    persistBooleanPref(UI_SOUNDS_STORAGE_KEY, defaults.uiSounds);
+    retroCrtEnabled.value = defaults.retroCrtEnabled;
+    persistBooleanPref(
+      RETRO_CRT_ENABLED_STORAGE_KEY,
+      defaults.retroCrtEnabled,
+    );
     liveSkyPreference.value = DEFAULT_LIVE_SKY;
     persistLiveSkyPreference(DEFAULT_LIVE_SKY);
     if (process.client && typeof window !== "undefined" && window.localStorage) {
@@ -376,6 +469,21 @@ function createSettings() {
     persona: computed(() => persona.value),
     hydratePersona,
     setPersona,
+    uiSounds: computed(() => uiSoundsReady.value && uiSounds.value),
+    hydrateUiSounds,
+    toggleUiSounds,
+    retroCrtUnlocked: computed(
+      () => retroCrtReady.value && retroCrtUnlocked.value,
+    ),
+    retroCrtEnabled: computed(
+      () =>
+        retroCrtReady.value &&
+        retroCrtUnlocked.value &&
+        retroCrtEnabled.value,
+    ),
+    hydrateRetroCrt,
+    unlockRetroCrt,
+    toggleRetroCrt,
     liveSkyEnabled: computed(
       () => liveSkyReady.value && liveSkyPreference.value,
     ),
