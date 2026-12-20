@@ -17,6 +17,7 @@ import { toast } from "vue-sonner";
 import "vue-sonner/style.css";
 import { useI18nLocale } from "~/composables/use-i18n-locale";
 import { useSettings } from "~/composables/settings";
+import { buildTrustedOgImageUrl } from "~/utils/og-origin";
 
 // Use a ref to ensure reactivity and avoid initialization order issues
 const isClient = ref(false);
@@ -199,15 +200,12 @@ const ogImageUrl = computed(() => {
   const localeCode = VALID_LOCALES.includes(locale.value as (typeof VALID_LOCALES)[number])
     ? locale.value
     : "en";
-  const siteUrl = String(
-    runtimeConfig.public.siteUrl || "https://erbilnas.com",
-  ).replace(/\/$/, "");
-  const forwardedHost = readRawHeader("x-forwarded-host").split(",")[0]?.trim();
-  const host = forwardedHost || readRawHeader("host").split(",")[0]?.trim() || "";
-  const proto = readRawHeader("x-forwarded-proto").split(",")[0]?.trim() || "https";
-  const isLocalHost = !host || /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
-  const origin = isLocalHost ? siteUrl : `${proto}://${host}`;
-  return `${origin}/api/og?locale=${localeCode}`;
+  return buildTrustedOgImageUrl({
+    host: readRawHeader("host"),
+    forwardedHost: readRawHeader("x-forwarded-host"),
+    siteUrl: runtimeConfig.public.siteUrl,
+    locale: localeCode,
+  });
 });
 const ogImageAlt = computed(() => t("og.alt"));
 

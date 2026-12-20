@@ -23,7 +23,7 @@ test("sanitizeOgText strips tags, collapses space, and caps length", () => {
   assert.equal(sanitizeOgText("a".repeat(20), 8).length, 8);
 });
 
-test("parseOgQuery sanitizes locale, section, title, and vibe flags", () => {
+test("parseOgQuery sanitizes locale, section, and vibe flags", () => {
   const parsed = parseOgQuery({
     locale: "TR",
     section: "About Me",
@@ -34,8 +34,8 @@ test("parseOgQuery sanitizes locale, section, title, and vibe flags", () => {
 
   assert.equal(parsed.locale, "tr");
   assert.equal(parsed.section, "about-me");
-  assert.equal(parsed.title, "alert(1) Custom Title");
-  assert.equal(parsed.subtitle, "Line one");
+  assert.equal("title" in parsed, false);
+  assert.equal("subtitle" in parsed, false);
   assert.equal(parsed.includeVibe, false);
 });
 
@@ -51,7 +51,6 @@ test("invalid locale and unknown section fall back safely", () => {
   });
   assert.equal(parsed.locale, "en");
   assert.equal(parsed.section, null);
-  assert.equal(parsed.title, null);
 });
 
 test("resolveOgCopy uses locale defaults and optional section labels", () => {
@@ -65,12 +64,14 @@ test("resolveOgCopy uses locale defaults and optional section labels", () => {
   assert.equal(japanese.subtitle, "プロジェクト");
 });
 
-test("SVG builder escapes untrusted title text", () => {
-  const copy = resolveOgCopy(parseOgQuery({ title: `Ada & <Bob> "Quote"` }));
+test("SVG builder escapes untrusted text", () => {
+  const copy = {
+    ...resolveOgCopy(parseOgQuery({})),
+    name: `Ada & <B>`,
+  };
   const svg = buildOgSvg(copy);
-  assert.equal(copy.name, `Ada & "Quote"`);
-  assert.match(svg, /Ada &amp; &quot;Quote&quot;/);
-  assert.equal(svg.includes("<Bob>"), false);
+  assert.match(svg, /Ada &amp; &lt;B&gt;/);
+  assert.equal(svg.includes("<B>"), false);
   assert.equal(escapeXml(`<x>&"`), "&lt;x&gt;&amp;&quot;");
 });
 
@@ -93,7 +94,7 @@ test("OG response headers and PNG content stay crawler-safe", async () => {
   assert.equal(headers["X-Content-Type-Options"], "nosniff");
 
   const image = await buildOgImage(
-    { locale: "en", vibe: "0", title: "Erbil Nas" },
+    { locale: "en", vibe: "0" },
     { timeoutMs: 20 },
   );
 
@@ -117,4 +118,21 @@ test("buildOgImageUrl uses request origin and locale fallback", () => {
     buildOgImageUrl("https://erbilnas.com", "nope"),
     "https://erbilnas.com/api/og?locale=en",
   );
+});
+
+test("public OG cards ignore free-text title and subtitle", () => {
+  const copy = resolveOgCopy(
+    parseOgQuery({
+      title: "Buy cheap followers",
+      subtitle: "Not the real site",
+    }),
+  );
+  assert.equal(copy.name, "Erbil Nas");
+  assert.equal(copy.subtitle, "Shipped work, writing, and current vibes.");
+});
+
+test("buildOgImage reuses a cached PNG for the same locale and section", async () => {
+  const first = await buildOgImage({ locale: "en", vibe: "0", section: "projects" });
+  const second = await buildOgImage({ locale: "en", vibe: "0", section: "projects" });
+  assert.equal(first.body, second.body);
 });

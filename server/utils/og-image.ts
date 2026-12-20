@@ -22,9 +22,9 @@ export const OG_SECTIONS = [
 ] as const;
 export type OgSection = (typeof OG_SECTIONS)[number];
 
-const TITLE_MAX = 72;
 const SUBTITLE_MAX = 110;
 const VIBE_TIMEOUT_MS = 800;
+const OG_CACHE_MAX = 32;
 
 const FONT_FILES = [
   "NotoSans-Regular.ttf",
@@ -110,8 +110,6 @@ const OG_COPY: Record<
 export interface OgQuery {
   locale: OgLocale;
   section: OgSection | null;
-  title: string | null;
-  subtitle: string | null;
   includeVibe: boolean;
 }
 
@@ -172,8 +170,6 @@ export function parseOgQuery(query: Record<string, unknown> | URLSearchParams): 
   return {
     locale: resolveOgLocale(read("locale")),
     section: resolveOgSection(read("section")),
-    title: sanitizeOgText(read("title"), TITLE_MAX) || null,
-    subtitle: sanitizeOgText(read("subtitle"), SUBTITLE_MAX) || null,
     includeVibe,
   };
 }
@@ -184,9 +180,9 @@ export function resolveOgCopy(query: OgQuery, vibe: string | null = null): OgCar
 
   return {
     locale: query.locale,
-    name: query.title || "Erbil Nas",
+    name: "Erbil Nas",
     role: copy.role,
-    subtitle: query.subtitle || sectionLabel || copy.subtitle,
+    subtitle: sectionLabel || copy.subtitle,
     vibe: vibe ? sanitizeOgText(vibe, SUBTITLE_MAX) : null,
     domain: "erbilnas.com",
     alt: copy.alt,
@@ -463,6 +459,33 @@ export async function loadOgVibeSummary(
   return formatOgVibe(locale, track);
 }
 
+const ogImageCache = new Map<string, { expires: number; result: OgImageResult }>();
+
+function ogCacheKey(query: OgQuery): string {
+  return `${query.locale}|${query.section ?? ""}|${query.includeVibe ? "1" : "0"}`;
+}
+
+function readOgCache(key: string): OgImageResult | null {
+  const hit = ogImageCache.get(key);
+  if (!hit) return null;
+  if (hit.expires <= Date.now()) {
+    ogImageCache.delete(key);
+    return null;
+  }
+  return hit.result;
+}
+
+function writeOgCache(key: string, result: OgImageResult, includeVibe: boolean): void {
+  if (ogImageCache.size >= OG_CACHE_MAX) {
+    const oldest = ogImageCache.keys().next().value;
+    if (oldest) ogImageCache.delete(oldest);
+  }
+  ogImageCache.set(key, {
+    expires: Date.now() + (includeVibe ? 60_000 : 3_600_000),
+    result,
+  });
+}
+
 export async function buildOgImage(
   queryInput: Record<string, unknown> | URLSearchParams,
   options?: {
@@ -471,6 +494,13 @@ export async function buildOgImage(
   },
 ): Promise<OgImageResult> {
   const query = parseOgQuery(queryInput);
+  const cacheable = !options?.vibeLoader;
+  const cacheKey = ogCacheKey(query);
+  if (cacheable) {
+    const cached = readOgCache(cacheKey);
+    if (cached) return cached;
+  }
+
   let vibe: string | null = null;
 
   if (query.includeVibe) {
@@ -483,11 +513,13 @@ export async function buildOgImage(
 
   const copy = resolveOgCopy(query, vibe);
   const body = await renderOgPng(copy);
-
-  return {
+  const result: OgImageResult = {
     body,
     headers: ogResponseHeaders(query.includeVibe),
     contentType: "image/png",
     copy,
   };
+
+  if (cacheable) writeOgCache(cacheKey, result, query.includeVibe);
+  return result;
 }
