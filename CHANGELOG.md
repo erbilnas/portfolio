@@ -1,3 +1,10 @@
+# [6.14.0-preview.1](https://github.com/erbilnas/portfolio/compare/v6.13.2...v6.14.0-preview.1) (2026-12-20)
+
+
+### Features
+
+* **navbar:** unify mobile island navbar with perimeter scroll progress ([3bbe974](https://github.com/erbilnas/portfolio/commit/3bbe974a7205f68a0dc42e5263b0cffd9f48a86a))
+
 ## [6.13.2](https://github.com/erbilnas/portfolio/compare/v6.13.1...v6.13.2) (2026-12-15)
 
 
