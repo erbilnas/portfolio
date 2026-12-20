@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import SponsoredShowcase from "~/components/sponsored-by-me/SponsoredShowcase.vue";
+import ProjectCaseStudyDrawer from "~/components/projects/ProjectCaseStudyDrawer.vue";
 import ProjectsRepoStrip from "~/components/projects/ProjectsRepoStrip.vue";
 import { sponsoredApps } from "~/constants/sponsored-apps";
 import { useProjectsData } from "~/composables/use-projects-data";
@@ -50,5 +51,7 @@ const showRepoStrip = computed(
         :projects="projects"
       />
     </div>
+
+    <ProjectCaseStudyDrawer />
   </section>
 </template>

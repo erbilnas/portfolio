@@ -99,6 +99,26 @@
     "viewSource": "ソースを表示",
     "visitTitle": "{name} - ライブデモを訪問",
     "githubTitle": "GitHubで{name}のソースコードを表示",
+    "caseStudy": {
+      "title": "ケーススタディ",
+      "description": "カタログと GitHub にあるプロジェクト詳細です。",
+      "open": "詳細",
+      "openLabel": "{name}のケーススタディを開く",
+      "highlights": "メモ",
+      "language": "言語",
+      "topics": "トピック",
+      "stack": "スタック",
+      "homepage": "サイト",
+      "problem": "課題",
+      "outcome": "結果",
+      "year": "年",
+      "stars": "スター",
+      "forks": "フォーク",
+      "updated": "更新",
+      "viewGithub": "GitHubで見る",
+      "liveDemo": "ライブデモ",
+      "noDescription": "説明はありません。"
+    },
     "apps": {
       "scripts": {
         "name": "Scripts",
