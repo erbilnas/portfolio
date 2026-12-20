@@ -1,3 +1,15 @@
+# [6.14.0-preview.8](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.7...v6.14.0-preview.8) (2026-12-20)
+
+
+### Bug Fixes
+
+* **theme:** run New Year season for all of December and January ([bf6b6ae](https://github.com/erbilnas/portfolio/commit/bf6b6aeb15228a9cf3b2d9f7ec2dfe978f80847b))
+
+
+### Features
+
+* **theme:** add warm New Year seasonal theme with settings toggle ([cad05d6](https://github.com/erbilnas/portfolio/commit/cad05d6439e973c9301d373f9949aa62d9f9ca99))
+
 # [6.14.0-preview.7](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.6...v6.14.0-preview.7) (2026-12-20)
 
 
