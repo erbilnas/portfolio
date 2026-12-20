@@ -135,7 +135,7 @@ watch(sectionLabel, async () => {
     </Transition>
 
     <div
-      class="fixed left-1/2 top-[max(0.75rem,env(safe-area-inset-top))] z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center"
+      class="fixed left-1/2 top-[max(0.75rem,env(safe-area-inset-top))] z-[60] flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center"
     >
       <div
         ref="pillRef"
@@ -200,15 +200,6 @@ watch(sectionLabel, async () => {
             >
               {{ sectionLabel }}
             </span>
-            <span
-              v-if="vibesPreview"
-              class="relative inline-flex size-4 shrink-0"
-            >
-              <NavbarVibesDockMark
-                :preview="vibesPreview"
-                size="md"
-              />
-            </span>
             <component
               :is="mobileMenuOpen ? X : Menu"
               class="size-4 shrink-0"
@@ -218,34 +209,38 @@ watch(sectionLabel, async () => {
           </button>
         </LiquidGlass>
       </div>
+    </div>
 
-      <Transition
-        :enter-active-class="
-          reducedMotion ? '' : 'transition duration-200 ease-out'
-        "
-        :leave-active-class="
-          reducedMotion ? '' : 'transition duration-150 ease-in'
-        "
-        :enter-from-class="
-          reducedMotion ? '' : 'translate-y-1 opacity-0'
-        "
-        :enter-to-class="reducedMotion ? '' : 'translate-y-0 opacity-100'"
-        :leave-from-class="reducedMotion ? '' : 'translate-y-0 opacity-100'"
-        :leave-to-class="reducedMotion ? '' : 'translate-y-1 opacity-0'"
+    <Transition
+      :enter-active-class="
+        reducedMotion ? '' : 'transition-transform duration-300 ease-out'
+      "
+      :leave-active-class="
+        reducedMotion ? '' : 'transition-transform duration-200 ease-in'
+      "
+      :enter-from-class="reducedMotion ? '' : 'translate-y-full'"
+      :enter-to-class="reducedMotion ? '' : 'translate-y-0'"
+      :leave-from-class="reducedMotion ? '' : 'translate-y-0'"
+      :leave-to-class="reducedMotion ? '' : 'translate-y-full'"
+    >
+      <div
+        v-if="mobileMenuOpen"
+        id="mobile-nav-menu"
+        class="fixed bottom-0 left-0 right-0 z-50 overflow-hidden rounded-t-3xl rounded-b-none bg-white/95 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-md dark:bg-neutral-950/95"
+        @click.stop
       >
-        <div
-          v-if="mobileMenuOpen"
-          id="mobile-nav-menu"
-          class="island-menu mt-2 w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-[18px] bg-white/95 backdrop-blur-md dark:bg-neutral-950/95"
-          @click.stop
-        >
+        <div class="flex justify-center pt-2.5" aria-hidden="true">
+          <span
+            class="h-1 w-9 rounded-full bg-neutral-300 dark:bg-neutral-600"
+          />
+        </div>
         <LiquidGlass
           layout="inline"
-          :radius="18"
+          :radius="24"
           :frost="0.92"
         >
           <nav
-            class="flex max-h-[min(28rem,calc(100dvh-6.5rem))] flex-col gap-0.5 overflow-y-auto p-1.5"
+            class="flex max-h-[min(32rem,calc(100dvh-8rem))] flex-col gap-0.5 overflow-y-auto px-2 pb-2 pt-1"
             :aria-label="t('nav.menu')"
           >
             <button
@@ -284,8 +279,7 @@ watch(sectionLabel, async () => {
             </button>
           </nav>
         </LiquidGlass>
-        </div>
-      </Transition>
-    </div>
+      </div>
+    </Transition>
   </div>
 </template>
