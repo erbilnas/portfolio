@@ -1083,31 +1083,24 @@
     "quest": {
       "helpHint": "Gürültünün altında zayıf bir taşıyıcı var. ls yazın.",
       "helpUnlocked": "Retro CRT açıldı. Ayarlar'dan değiştirebilirsiniz.",
-      "ls": ["readme.txt", "signal.log"],
+      "ls": "readme.txt\nsignal.log",
       "catUsage": "Kullanım: cat dosya",
       "catMissing": "Dosya yok: {file}",
-      "readme": [
-        "Saha notları",
-        "İşitme eşiğinin hemen altında bir yayın var.",
-        "signal yazın."
-      ],
-      "signalLogIdle": ["[kilit yok]", "Önce signal, sonra scan."],
-      "signalLogLocked": ["LOCK 7.13", "PAYLOAD 50 48 4F 53 50 48 4F 52"],
-      "signalOk": ["Taşıyıcı yakalandı. Bant gürültülü.", "scan yazın."],
-      "signalAgain": ["Taşıyıcı hâlâ tutuluyor.", "scan yazın."],
-      "scanNeed": ["Taşıyıcı yok. Önce signal yazın."],
-      "scanOk": ["Paket alındı. Hex yük signal.log dosyasına yazıldı.", "decode yazın."],
-      "scanAgain": ["Paket zaten alındı.", "decode yazın."],
-      "decodeNeed": ["Çözülecek bir şey yok. Önce scan yazın."],
-      "decodeOk": ["Çözülen yük: PHOSPHOR.", "unlock yazın."],
-      "decodeAgain": ["Yük zaten çözüldü: PHOSPHOR."],
-      "unlockNeed": ["Kanal kilitli. Önce yükü çözün."],
-      "unlockBadPass": ["Parola reddedildi."],
-      "unlockOk": [
-        "Fosfor kanalı açıldı.",
-        "Retro CRT teması açıldı. Ayarlar'dan değiştirebilirsiniz."
-      ],
-      "unlockAgain": ["Zaten açık. Retro CRT Ayarlar'da."]
+      "readme": "Saha notları\nİşitme eşiğinin hemen altında bir yayın var.\nsignal yazın.",
+      "signalLogIdle": "[kilit yok]\nÖnce signal, sonra scan.",
+      "signalLogLocked": "LOCK 7.13\nPAYLOAD 50 48 4F 53 50 48 4F 52",
+      "signalOk": "Taşıyıcı yakalandı. Bant gürültülü.\nscan yazın.",
+      "signalAgain": "Taşıyıcı hâlâ tutuluyor.\nscan yazın.",
+      "scanNeed": "Taşıyıcı yok. Önce signal yazın.",
+      "scanOk": "Paket alındı. Hex yük signal.log dosyasına yazıldı.\ndecode yazın.",
+      "scanAgain": "Paket zaten alındı.\ndecode yazın.",
+      "decodeNeed": "Çözülecek bir şey yok. Önce scan yazın.",
+      "decodeOk": "Çözülen yük: PHOSPHOR.\nunlock yazın.",
+      "decodeAgain": "Yük zaten çözüldü: PHOSPHOR.",
+      "unlockNeed": "Kanal kilitli. Önce yükü çözün.",
+      "unlockBadPass": "Parola reddedildi.",
+      "unlockOk": "Fosfor kanalı açıldı.\nRetro CRT teması açıldı. Ayarlar'dan değiştirebilirsiniz.",
+      "unlockAgain": "Zaten açık. Retro CRT Ayarlar'da."
     }
   },
   "og": {

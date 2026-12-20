@@ -28,7 +28,7 @@ import {
   type TerminalQuestState,
 } from "~/utils/terminal-quest";
 
-const { t, tm } = useI18n();
+const { t } = useI18n();
 const appConfig = useAppConfig();
 const { open, closeTerminalDrawer } = useTerminalDrawer();
 const { pending: vibesPending, snapshot: vibes } = useTerminalVibes();
@@ -43,11 +43,11 @@ const inputRef = ref<HTMLInputElement | null>(null);
 const scrollerRef = ref<HTMLElement | null>(null);
 const quest = ref<TerminalQuestState>({ stage: "idle" });
 
-const localeLines = (key: string): string[] => {
-  const value = tm(key);
-  if (Array.isArray(value)) return value.map((line) => String(line));
-  return [t(key)];
-};
+const localeLines = (key: string): string[] =>
+  t(key)
+    .split("\n")
+    .map((line) => line.trimEnd())
+    .filter((line) => line.length > 0);
 
 const questMessages = computed<QuestMessages>(() => ({
   helpHint: t("terminal.quest.helpHint"),

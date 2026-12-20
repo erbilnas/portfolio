@@ -1083,31 +1083,24 @@
     "quest": {
       "helpHint": "ノイズの下に弱い搬送波があります。ls と入力してください。",
       "helpUnlocked": "レトロCRTのロックが解除されました。設定から切り替えできます。",
-      "ls": ["readme.txt", "signal.log"],
+      "ls": "readme.txt\nsignal.log",
       "catUsage": "使い方: cat filename",
       "catMissing": "ファイルがありません: {file}",
-      "readme": [
-        "フィールドノート",
-        "聞こえるぎりぎりの下で何かが送信されています。",
-        "signal と入力してください。"
-      ],
-      "signalLogIdle": ["[ロックなし]", "先に signal、それから scan。"],
-      "signalLogLocked": ["LOCK 7.13", "PAYLOAD 50 48 4F 53 50 48 4F 52"],
-      "signalOk": ["搬送波を捕捉しました。帯域は雑音だらけです。", "scan と入力してください。"],
-      "signalAgain": ["搬送波は保持されています。", "scan と入力してください。"],
-      "scanNeed": ["搬送波がありません。先に signal を実行してください。"],
-      "scanOk": ["パケットを取得しました。16進ペイロードを signal.log に保存しました。", "decode と入力してください。"],
-      "scanAgain": ["パケットは取得済みです。", "decode と入力してください。"],
-      "decodeNeed": ["復号するものがありません。先に scan を実行してください。"],
-      "decodeOk": ["復号したペイロード: PHOSPHOR。", "unlock と入力してください。"],
-      "decodeAgain": ["ペイロードは復号済みです: PHOSPHOR。"],
-      "unlockNeed": ["チャネルは封鎖されています。先にペイロードを復号してください。"],
-      "unlockBadPass": ["パスフレーズが拒否されました。"],
-      "unlockOk": [
-        "蛍光チャネルが開きました。",
-        "レトロCRTテーマのロックが解除されました。設定から切り替えできます。"
-      ],
-      "unlockAgain": ["すでに解除済みです。レトロCRTは設定から使えます。"]
+      "readme": "フィールドノート\n聞こえるぎりぎりの下で何かが送信されています。\nsignal と入力してください。",
+      "signalLogIdle": "[ロックなし]\n先に signal、それから scan。",
+      "signalLogLocked": "LOCK 7.13\nPAYLOAD 50 48 4F 53 50 48 4F 52",
+      "signalOk": "搬送波を捕捉しました。帯域は雑音だらけです。\nscan と入力してください。",
+      "signalAgain": "搬送波は保持されています。\nscan と入力してください。",
+      "scanNeed": "搬送波がありません。先に signal を実行してください。",
+      "scanOk": "パケットを取得しました。16進ペイロードを signal.log に保存しました。\ndecode と入力してください。",
+      "scanAgain": "パケットは取得済みです。\ndecode と入力してください。",
+      "decodeNeed": "復号するものがありません。先に scan を実行してください。",
+      "decodeOk": "復号したペイロード: PHOSPHOR。\nunlock と入力してください。",
+      "decodeAgain": "ペイロードは復号済みです: PHOSPHOR。",
+      "unlockNeed": "チャネルは封鎖されています。先にペイロードを復号してください。",
+      "unlockBadPass": "パスフレーズが拒否されました。",
+      "unlockOk": "蛍光チャネルが開きました。\nレトロCRTテーマのロックが解除されました。設定から切り替えできます。",
+      "unlockAgain": "すでに解除済みです。レトロCRTは設定から使えます。"
     }
   },
   "og": {
