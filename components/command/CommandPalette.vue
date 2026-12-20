@@ -176,6 +176,13 @@ const actionCommands = computed<ActionCommand[]>(() => {
       hint: nextTheme === "dark" ? t("settings.dark") : t("settings.light"),
       run: () => settings.setTheme(nextTheme),
     },
+    {
+      id: "action-new-year-theme",
+      group: "actions",
+      label: t("commandPalette.toggleNewYearTheme"),
+      keywords: ["new year", "seasonal", "snow", "lights", "holiday"],
+      run: () => settings.toggleNewYearTheme(),
+    },
     ...locales.map((code) => ({
       id: `action-locale-${code}`,
       group: "actions" as const,

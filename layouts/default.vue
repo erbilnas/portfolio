@@ -9,6 +9,10 @@
   </main>
 
   <Navbar />
+
+  <ClientOnly>
+    <SeasonalNewYearAtmosphere />
+  </ClientOnly>
 </template>
 
 <script setup lang="ts">

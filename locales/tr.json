@@ -43,6 +43,8 @@
     "fontMono": "Mono",
     "highContrast": "Yüksek Kontrast",
     "highContrastDescription": "Daha güçlü metin kontrastı",
+    "newYearTheme": "Yılbaşı teması",
+    "newYearThemeDescription": "Sıcak ışıklar ve kar",
     "resetToDefaults": "Varsayılana Sıfırla",
     "resetToDefaultsDescription": "Varsayılan ayarlara dön",
     "resetSuccess": "Ayarlar başarıyla sıfırlandı",
@@ -1040,6 +1042,7 @@
       "actions": "İşlemler"
     },
     "toggleTheme": "Temayı değiştir",
+    "toggleNewYearTheme": "Yılbaşı temasını değiştir",
     "switchLocale": "{language} diline geç",
     "openResume": "Özgeçmişi aç",
     "copyEmail": "E-postayı kopyala",

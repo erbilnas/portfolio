@@ -30,6 +30,7 @@ const {
   fontFamily,
   highContrast,
   languageSwitchToastEnabled,
+  newYearThemeEnabled,
   initializeSettings,
   openSettingsDrawer,
   setLightTheme,
@@ -41,6 +42,7 @@ const {
   handleSetFontFamily,
   handleToggleHighContrast,
   handleToggleLanguageSwitchToast,
+  handleToggleNewYearTheme,
   handleResetToDefaults,
 } = useNavbarSettings();
 const { open: commandPaletteOpen } = useCommandPalette();
@@ -100,6 +102,7 @@ onUnmounted(() => {
     :font-family="fontFamily"
     :high-contrast="highContrast"
     :language-switch-toast-enabled="languageSwitchToastEnabled"
+    :new-year-theme-enabled="newYearThemeEnabled"
     :on-toggle-cursor="handleToggleCursor"
     :on-set-light-theme="setLightTheme"
     :on-set-dark-theme="setDarkTheme"
@@ -109,6 +112,7 @@ onUnmounted(() => {
     :on-set-font-family="handleSetFontFamily"
     :on-toggle-high-contrast="handleToggleHighContrast"
     :on-toggle-language-switch-toast="handleToggleLanguageSwitchToast"
+    :on-toggle-new-year-theme="handleToggleNewYearTheme"
     :on-reset-to-defaults="handleResetToDefaults"
   />
 

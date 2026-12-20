@@ -9,6 +9,7 @@ export const useNavbarSettings = () => {
   const fontFamily = ref<"sans" | "serif" | "mono">("sans");
   const highContrast = ref(false);
   const languageSwitchToastEnabled = ref(true);
+  const newYearThemeEnabled = ref(false);
 
   // Lazy load settings to avoid initialization order issues
   let settingsComposable: ReturnType<typeof useSettings> | null = null;
@@ -44,6 +45,7 @@ export const useNavbarSettings = () => {
         fontFamily.value = settings.fontFamily.value;
         highContrast.value = settings.highContrast.value;
         languageSwitchToastEnabled.value = settings.languageSwitchToastEnabled.value;
+        newYearThemeEnabled.value = settings.newYearThemeEnabled.value;
 
         toggleCursor = settings.toggleCursor;
         setTheme = settings.setTheme;
@@ -89,6 +91,11 @@ export const useNavbarSettings = () => {
           (newValue) => { languageSwitchToastEnabled.value = newValue; },
           { immediate: true }
         );
+        watch(
+          settings.newYearThemeEnabled,
+          (newValue) => { newYearThemeEnabled.value = newValue; },
+          { immediate: true }
+        );
       } catch (error) {
         console.warn("Settings not ready yet:", error);
       }
@@ -116,6 +123,8 @@ export const useNavbarSettings = () => {
   const handleToggleHighContrast = () => settingsComposable?.toggleHighContrast();
   const handleToggleLanguageSwitchToast = () =>
     settingsComposable?.toggleLanguageSwitchToast();
+  const handleToggleNewYearTheme = () =>
+    settingsComposable?.toggleNewYearTheme();
   const handleResetToDefaults = () => settingsComposable?.resetToDefaults();
 
   return {
@@ -127,6 +136,7 @@ export const useNavbarSettings = () => {
     fontFamily,
     highContrast,
     languageSwitchToastEnabled,
+    newYearThemeEnabled,
     initializeSettings,
     openSettingsDrawer,
     closeSettingsDrawer,
@@ -139,6 +149,7 @@ export const useNavbarSettings = () => {
     handleSetFontFamily,
     handleToggleHighContrast,
     handleToggleLanguageSwitchToast,
+    handleToggleNewYearTheme,
     handleResetToDefaults,
   };
 };

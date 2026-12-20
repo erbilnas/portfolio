@@ -1,4 +1,4 @@
-export default defineNuxtPlugin(() => {
+export default defineNuxtPlugin((nuxtApp) => {
   const settings = useSettings();
 
   const applyHtmlClasses = () => {
@@ -27,6 +27,12 @@ export default defineNuxtPlugin(() => {
     } else {
       html.classList.remove("reduce-motion");
     }
+
+    if (settings.newYearThemeEnabled.value) {
+      html.setAttribute("data-seasonal-theme", "new-year");
+    } else {
+      html.removeAttribute("data-seasonal-theme");
+    }
   };
 
   // Initial apply
@@ -34,8 +40,20 @@ export default defineNuxtPlugin(() => {
 
   // Watch for changes
   watch(
-    [settings.fontSize, settings.fontFamily, settings.highContrast, settings.reducedMotion],
+    [
+      settings.fontSize,
+      settings.fontFamily,
+      settings.highContrast,
+      settings.reducedMotion,
+      settings.newYearThemeEnabled,
+    ],
     applyHtmlClasses,
     { deep: true }
   );
+
+  // Hydrate after mount so SSR markup and the first client render stay aligned.
+  nuxtApp.hook("app:mounted", () => {
+    settings.hydrateNewYearTheme();
+    applyHtmlClasses();
+  });
 });
