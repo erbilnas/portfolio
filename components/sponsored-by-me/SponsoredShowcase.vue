@@ -4,6 +4,7 @@ import { Button } from "~/components/ui/button";
 import { useSettings } from "~/composables/settings";
 import { useProjectCaseStudy } from "~/composables/use-project-case-study";
 import type { SponsoredApp } from "~/types/sponsored-app";
+import { isInteractiveEventTarget } from "~/utils/project-case-study";
 
 const props = defineProps<{
   items: SponsoredApp[];
@@ -128,6 +129,20 @@ function selectApp(id: string) {
   nextTick(() => scrollRailItemIntoView(id));
 }
 
+const primaryActionClass =
+  "gap-2 border-0 bg-neutral-950 text-white shadow-none hover:bg-neutral-800 hover:text-white focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:hover:text-neutral-950 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950";
+
+const secondaryActionClass =
+  "gap-2 border border-neutral-950/55 bg-neutral-900/[0.08] text-neutral-950 shadow-none hover:border-neutral-950/75 hover:bg-neutral-900/[0.14] hover:text-neutral-950 focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-white/40 dark:bg-white/15 dark:text-white dark:hover:border-white/60 dark:hover:bg-white/25 dark:hover:text-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950";
+
+function onFeaturedStageClick(event: MouseEvent) {
+  const app = featured.value;
+  if (!app) return;
+  if (isInteractiveEventTarget(event.target)) return;
+  if (window.getSelection()?.toString()) return;
+  openAppCaseStudy(app);
+}
+
 function onRailKeydown(event: KeyboardEvent) {
   const ids = props.items.map((item) => item.id);
   const index = ids.indexOf(activeId.value);
@@ -209,11 +224,12 @@ onUnmounted(() => {
     <article
       :style="brandVars(featured)"
       :class="[
-        'sponsored-stage relative overflow-hidden rounded-3xl',
+        'sponsored-stage relative cursor-pointer overflow-hidden rounded-3xl',
         'border border-neutral-200/60 bg-white dark:border-white/10 dark:bg-neutral-950',
         stageTransitionClass,
       ]"
       :aria-labelledby="`sponsored-featured-title-${featured.id}`"
+      @click="onFeaturedStageClick"
     >
       <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div class="brand-fill absolute inset-0" />
@@ -359,16 +375,29 @@ onUnmounted(() => {
                 </p>
               </div>
 
-              <div class="mt-7">
+              <div class="mt-7 flex flex-wrap items-center gap-2">
+                <Button
+                  v-if="featured.url"
+                  as="a"
+                  :glass="false"
+                  :href="featured.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  :class="primaryActionClass"
+                  @click.stop
+                >
+                  {{ t("projects.caseStudy.liveDemo") }}
+                </Button>
                 <Button
                   type="button"
-                  class="gap-2 border border-neutral-950/40 bg-white text-neutral-950 shadow-none hover:border-neutral-950/60 hover:bg-neutral-100 hover:text-neutral-950 active:bg-neutral-200 focus-visible:ring-neutral-950 focus-visible:ring-offset-white dark:border-white/55 dark:bg-white/20 dark:text-white dark:hover:border-white/80 dark:hover:bg-white/30 dark:hover:text-white dark:active:bg-white/35 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
+                  :glass="false"
+                  :class="secondaryActionClass"
                   :aria-label="
                     t('projects.caseStudy.openLabel', {
                       name: t(`projects.apps.${featured.id}.name`),
                     })
                   "
-                  @click="openAppCaseStudy(featured)"
+                  @click.stop="openAppCaseStudy(featured)"
                 >
                   {{ t("projects.caseStudy.open") }}
                 </Button>

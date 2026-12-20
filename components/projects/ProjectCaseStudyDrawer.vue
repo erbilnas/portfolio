@@ -17,6 +17,12 @@ import {
   type CaseStudyStat,
 } from "~/utils/project-case-study";
 
+const primaryActionClass =
+  "gap-2 border-0 bg-neutral-950 text-white shadow-none hover:bg-neutral-800 hover:text-white focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:hover:text-neutral-950 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950";
+
+const secondaryActionClass =
+  "gap-2 border border-neutral-950/55 bg-neutral-900/[0.08] text-neutral-950 shadow-none hover:border-neutral-950/75 hover:bg-neutral-900/[0.14] hover:text-neutral-950 focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-white/40 dark:bg-white/15 dark:text-white dark:hover:border-white/60 dark:hover:bg-white/25 dark:hover:text-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950";
+
 const { t, te, locale } = useI18n();
 const { open, source } = useProjectCaseStudy();
 
@@ -207,7 +213,16 @@ const liveIsExternal = computed(() =>
                 {{ highlightLabel(highlight.key) }}
               </dt>
               <dd class="mt-0.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-200">
-                {{ highlight.value }}
+                <a
+                  v-if="highlight.key === 'homepage'"
+                  :href="highlight.value"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="break-all text-neutral-950 underline underline-offset-2 hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 dark:text-white dark:hover:text-neutral-200 dark:focus-visible:ring-white"
+                >
+                  {{ highlight.value }}
+                </a>
+                <template v-else>{{ highlight.value }}</template>
               </dd>
             </div>
           </dl>
@@ -221,20 +236,22 @@ const liveIsExternal = computed(() =>
         <Button
           v-if="view.githubUrl"
           as="a"
+          :glass="false"
           :href="view.githubUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="gap-2 border border-neutral-950/40 bg-white text-neutral-950 shadow-none hover:border-neutral-950/60 hover:bg-neutral-100 hover:text-neutral-950 active:bg-neutral-200 focus-visible:ring-neutral-950 focus-visible:ring-offset-white dark:border-white/55 dark:bg-white/20 dark:text-white dark:hover:border-white/80 dark:hover:bg-white/30 dark:hover:text-white dark:active:bg-white/35 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
+          :class="secondaryActionClass"
         >
           {{ t("projects.caseStudy.viewGithub") }}
         </Button>
         <Button
           v-if="view.liveUrl"
           as="a"
+          :glass="false"
           :href="view.liveUrl"
           :target="liveIsExternal ? '_blank' : undefined"
           :rel="liveIsExternal ? 'noopener noreferrer' : undefined"
-          class="gap-2 border border-neutral-950/40 bg-white text-neutral-950 shadow-none hover:border-neutral-950/60 hover:bg-neutral-100 hover:text-neutral-950 active:bg-neutral-200 focus-visible:ring-neutral-950 focus-visible:ring-offset-white dark:border-white/55 dark:bg-white/20 dark:text-white dark:hover:border-white/80 dark:hover:bg-white/30 dark:hover:text-white dark:active:bg-white/35 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
+          :class="primaryActionClass"
         >
           {{ t("projects.caseStudy.liveDemo") }}
         </Button>

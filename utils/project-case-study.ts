@@ -72,6 +72,17 @@ export const formatRepoDate = (iso: string, locale: string) => {
 
 export const isExternalUrl = (url: string) => /^https?:\/\//i.test(url);
 
+const INTERACTIVE_EVENT_SELECTOR =
+  "a, button, input, textarea, select, label, summary, [role='button'], [role='link']";
+
+/** True when a click started on a nested control, so a card handler should ignore it. */
+export const isInteractiveEventTarget = (target: EventTarget | null) => {
+  if (!target || typeof (target as Element).closest !== "function") {
+    return false;
+  }
+  return Boolean((target as Element).closest(INTERACTIVE_EVENT_SELECTOR));
+};
+
 /** Keep http(s) and same-site paths. Drop javascript:, data:, and protocol-relative URLs. */
 export const safeLinkUrl = (value?: string | null) => {
   const url = value?.trim();

@@ -4,6 +4,7 @@ import { mapRepoToProject } from "./map-github-repo.ts";
 import {
   formatCount,
   formatRepoDate,
+  isInteractiveEventTarget,
   repoHighlights,
   repoStats,
   safeLinkUrl,
@@ -111,6 +112,19 @@ test("repo highlights and stats only include fields that exist", () => {
 test("format helpers reject invalid dates and keep locale grouping", () => {
   assert.equal(formatRepoDate("not-a-date", "en"), "");
   assert.equal(formatCount(1200, "en"), "1,200");
+});
+
+test("card clicks ignore nested links and buttons", () => {
+  const link = {
+    closest: (selector) => (selector.includes("a") ? link : null),
+  };
+  const body = {
+    closest: () => null,
+  };
+
+  assert.equal(isInteractiveEventTarget(null), false);
+  assert.equal(isInteractiveEventTarget(body), false);
+  assert.equal(isInteractiveEventTarget(link), true);
 });
 
 test("app case study uses catalog copy and the existing preview image", () => {
