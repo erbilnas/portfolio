@@ -1,3 +1,10 @@
+# [6.14.0-preview.9](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.8...v6.14.0-preview.9) (2026-12-20)
+
+
+### Bug Fixes
+
+* **projects:** improve card clicks and Details/Live Demo button contrast ([c39f1a6](https://github.com/erbilnas/portfolio/commit/c39f1a6882ada2a34d5df7bfacdae879bb50dfc6))
+
 # [6.14.0-preview.8](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.7...v6.14.0-preview.8) (2026-12-20)
 
 
