@@ -45,6 +45,10 @@
     "highContrastDescription": "Stronger text contrast",
     "newYearTheme": "New Year theme",
     "newYearThemeDescription": "Warm lights and snow",
+    "uiSounds": "UI sounds",
+    "uiSoundsDescription": "Soft clicks and chimes",
+    "retroCrtTheme": "Retro CRT theme",
+    "retroCrtThemeDescription": "Phosphor tint and scanlines",
     "resetToDefaults": "Reset to Defaults",
     "resetToDefaultsDescription": "Restore default settings",
     "resetSuccess": "Settings reset successfully",
@@ -1043,6 +1047,9 @@
     },
     "toggleTheme": "Toggle theme",
     "toggleNewYearTheme": "Toggle New Year theme",
+    "toggleUiSounds": "Toggle UI sounds",
+    "toggleRetroCrt": "Toggle Retro CRT theme",
+    "terminalHint": "Tip: press ` or search terminal",
     "switchLocale": "Switch to {language}",
     "openResume": "Open resume",
     "copyEmail": "Copy email",
@@ -1068,8 +1075,39 @@
       "stack": "Show skills",
       "vibes": "Show live vibes",
       "contact": "Show contact links",
+      "ls": "List files",
+      "cat": "Read a file",
       "clear": "Clear output",
       "exit": "Close terminal"
+    },
+    "quest": {
+      "helpHint": "A faint carrier sits under the noise. Try ls.",
+      "helpUnlocked": "Retro CRT is unlocked. Toggle it in Settings.",
+      "ls": ["readme.txt", "signal.log"],
+      "catUsage": "Usage: cat filename",
+      "catMissing": "No such file: {file}",
+      "readme": [
+        "Field notes",
+        "Something is transmitting just below hearing.",
+        "Type signal."
+      ],
+      "signalLogIdle": ["[no lock]", "Run signal, then scan."],
+      "signalLogLocked": ["LOCK 7.13", "PAYLOAD 50 48 4F 53 50 48 4F 52"],
+      "signalOk": ["Carrier acquired. The band is noisy.", "Run scan."],
+      "signalAgain": ["Carrier still held.", "Run scan."],
+      "scanNeed": ["No carrier. Run signal first."],
+      "scanOk": ["Packet captured. Hex payload saved to signal.log.", "Run decode."],
+      "scanAgain": ["Packet already captured.", "Run decode."],
+      "decodeNeed": ["Nothing to decode. Run scan first."],
+      "decodeOk": ["Decoded payload: PHOSPHOR.", "Run unlock."],
+      "decodeAgain": ["Payload already decoded: PHOSPHOR."],
+      "unlockNeed": ["Channel sealed. Decode the payload first."],
+      "unlockBadPass": ["Passphrase rejected."],
+      "unlockOk": [
+        "Phosphor channel open.",
+        "Retro CRT theme unlocked. Toggle it in Settings."
+      ],
+      "unlockAgain": ["Already unlocked. Retro CRT is available in Settings."]
     }
   },
   "og": {

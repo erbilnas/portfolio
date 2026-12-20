@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
+  TERMINAL_COMMAND_KEYWORDS,
   filterCommands,
   moveActiveIndex,
   type PaletteCommand,
@@ -24,6 +25,12 @@ const commands: PaletteCommand[] = [
     group: "actions",
     label: "Toggle theme",
     keywords: ["dark", "light"],
+  },
+  {
+    id: "action-terminal",
+    group: "actions",
+    label: "Open terminal",
+    keywords: [...TERMINAL_COMMAND_KEYWORDS],
   },
 ];
 
@@ -57,6 +64,27 @@ describe("filterCommands", () => {
 
   test("returns an empty list when nothing matches", () => {
     expect(filterCommands(commands, "zzzz")).toEqual([]);
+  });
+
+  test("finds the terminal from secret and keyboard aliases", () => {
+    for (const query of [
+      "terminal",
+      "cli",
+      "shell",
+      "console",
+      "secret",
+      "easter egg",
+      "quest",
+      "`",
+      "~",
+      "uçbirim",
+      "gizli",
+      "ipucu",
+    ]) {
+      expect(filterCommands(commands, query).map((item) => item.id)).toContain(
+        "action-terminal",
+      );
+    }
   });
 });
 

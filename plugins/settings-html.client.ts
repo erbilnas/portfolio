@@ -33,6 +33,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     } else {
       html.removeAttribute("data-seasonal-theme");
     }
+
+    if (settings.retroCrtEnabled.value) {
+      html.setAttribute("data-secret-theme", "retro-crt");
+    } else {
+      html.removeAttribute("data-secret-theme");
+    }
   };
 
   // Initial apply
@@ -46,6 +52,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       settings.highContrast,
       settings.reducedMotion,
       settings.newYearThemeEnabled,
+      settings.retroCrtEnabled,
     ],
     applyHtmlClasses,
     { deep: true }
@@ -54,6 +61,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   // Hydrate after mount so SSR markup and the first client render stay aligned.
   nuxtApp.hook("app:mounted", () => {
     settings.hydrateNewYearTheme();
+    settings.hydrateUiSounds();
+    settings.hydrateRetroCrt();
     applyHtmlClasses();
   });
 });

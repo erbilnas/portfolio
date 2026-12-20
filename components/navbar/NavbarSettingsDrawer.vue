@@ -21,6 +21,9 @@ interface Props {
   highContrast: boolean;
   languageSwitchToastEnabled: boolean;
   newYearThemeEnabled: boolean;
+  uiSounds: boolean;
+  retroCrtUnlocked: boolean;
+  retroCrtEnabled: boolean;
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -31,6 +34,8 @@ interface Props {
   onToggleHighContrast: () => void;
   onToggleLanguageSwitchToast: () => void;
   onToggleNewYearTheme: () => void;
+  onToggleUiSounds: () => void;
+  onToggleRetroCrt: () => void;
   onResetToDefaults: () => void;
 }
 
@@ -97,6 +102,9 @@ const handleReset = async () => {
           :high-contrast="highContrast"
           :language-switch-toast-enabled="languageSwitchToastEnabled"
           :new-year-theme-enabled="newYearThemeEnabled"
+          :ui-sounds="uiSounds"
+          :retro-crt-unlocked="retroCrtUnlocked"
+          :retro-crt-enabled="retroCrtEnabled"
           :on-toggle-cursor="onToggleCursor"
           :on-set-light-theme="onSetLightTheme"
           :on-set-dark-theme="onSetDarkTheme"
@@ -107,6 +115,8 @@ const handleReset = async () => {
           :on-toggle-high-contrast="onToggleHighContrast"
           :on-toggle-language-switch-toast="onToggleLanguageSwitchToast"
           :on-toggle-new-year-theme="onToggleNewYearTheme"
+          :on-toggle-ui-sounds="onToggleUiSounds"
+          :on-toggle-retro-crt="onToggleRetroCrt"
         />
       </div>
 

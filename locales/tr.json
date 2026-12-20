@@ -45,6 +45,10 @@
     "highContrastDescription": "Daha güçlü metin kontrastı",
     "newYearTheme": "Yılbaşı teması",
     "newYearThemeDescription": "Sıcak ışıklar ve kar",
+    "uiSounds": "Arayüz sesleri",
+    "uiSoundsDescription": "Yumuşak tıklar ve kısa ezgiler",
+    "retroCrtTheme": "Retro CRT teması",
+    "retroCrtThemeDescription": "Fosfor tonu ve tarama çizgileri",
     "resetToDefaults": "Varsayılana Sıfırla",
     "resetToDefaultsDescription": "Varsayılan ayarlara dön",
     "resetSuccess": "Ayarlar başarıyla sıfırlandı",
@@ -1043,6 +1047,9 @@
     },
     "toggleTheme": "Temayı değiştir",
     "toggleNewYearTheme": "Yılbaşı temasını değiştir",
+    "toggleUiSounds": "Arayüz seslerini değiştir",
+    "toggleRetroCrt": "Retro CRT temasını değiştir",
+    "terminalHint": "İpucu: ` tuşuna basın veya terminal yazın",
     "switchLocale": "{language} diline geç",
     "openResume": "Özgeçmişi aç",
     "copyEmail": "E-postayı kopyala",
@@ -1068,8 +1075,39 @@
       "stack": "Yetenekleri göster",
       "vibes": "Canlı vibe'ları göster",
       "contact": "İletişim bağlantılarını göster",
+      "ls": "Dosyaları listele",
+      "cat": "Bir dosyayı oku",
       "clear": "Çıktıyı temizle",
       "exit": "Terminali kapat"
+    },
+    "quest": {
+      "helpHint": "Gürültünün altında zayıf bir taşıyıcı var. ls yazın.",
+      "helpUnlocked": "Retro CRT açıldı. Ayarlar'dan değiştirebilirsiniz.",
+      "ls": ["readme.txt", "signal.log"],
+      "catUsage": "Kullanım: cat dosya",
+      "catMissing": "Dosya yok: {file}",
+      "readme": [
+        "Saha notları",
+        "İşitme eşiğinin hemen altında bir yayın var.",
+        "signal yazın."
+      ],
+      "signalLogIdle": ["[kilit yok]", "Önce signal, sonra scan."],
+      "signalLogLocked": ["LOCK 7.13", "PAYLOAD 50 48 4F 53 50 48 4F 52"],
+      "signalOk": ["Taşıyıcı yakalandı. Bant gürültülü.", "scan yazın."],
+      "signalAgain": ["Taşıyıcı hâlâ tutuluyor.", "scan yazın."],
+      "scanNeed": ["Taşıyıcı yok. Önce signal yazın."],
+      "scanOk": ["Paket alındı. Hex yük signal.log dosyasına yazıldı.", "decode yazın."],
+      "scanAgain": ["Paket zaten alındı.", "decode yazın."],
+      "decodeNeed": ["Çözülecek bir şey yok. Önce scan yazın."],
+      "decodeOk": ["Çözülen yük: PHOSPHOR.", "unlock yazın."],
+      "decodeAgain": ["Yük zaten çözüldü: PHOSPHOR."],
+      "unlockNeed": ["Kanal kilitli. Önce yükü çözün."],
+      "unlockBadPass": ["Parola reddedildi."],
+      "unlockOk": [
+        "Fosfor kanalı açıldı.",
+        "Retro CRT teması açıldı. Ayarlar'dan değiştirebilirsiniz."
+      ],
+      "unlockAgain": ["Zaten açık. Retro CRT Ayarlar'da."]
     }
   },
   "og": {

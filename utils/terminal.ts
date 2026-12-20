@@ -1,14 +1,31 @@
+import {
+  questHelpLines,
+  runQuestCommand,
+  type QuestMessages,
+  type TerminalQuestState,
+} from "./terminal-quest";
+
 export const TERMINAL_COMMANDS = [
   "help",
   "whoami",
   "stack",
   "vibes",
   "contact",
+  "ls",
+  "cat",
   "clear",
   "exit",
 ] as const;
 
+export const QUEST_TERMINAL_COMMANDS = [
+  "signal",
+  "scan",
+  "decode",
+  "unlock",
+] as const;
+
 export type TerminalCommandName = (typeof TERMINAL_COMMANDS)[number];
+export type QuestTerminalCommandName = (typeof QUEST_TERMINAL_COMMANDS)[number];
 
 export interface ParsedTerminalInput {
   command: string;
@@ -47,6 +64,7 @@ export interface TerminalMessages {
     watching: string;
     email: string;
   };
+  quest: QuestMessages;
 }
 
 export interface TerminalContext {
@@ -59,12 +77,15 @@ export interface TerminalContext {
   email: string;
   links: TerminalContactLink[];
   messages: TerminalMessages;
+  quest: TerminalQuestState;
 }
 
 export interface TerminalRunResult {
   lines: string[];
   clear?: boolean;
   exit?: boolean;
+  quest?: TerminalQuestState;
+  unlockedNow?: boolean;
 }
 
 export function parseTerminalInput(raw: string): ParsedTerminalInput {
@@ -80,16 +101,27 @@ export function isTerminalCommand(
   return (TERMINAL_COMMANDS as readonly string[]).includes(value);
 }
 
+export function isQuestTerminalCommand(
+  value: string,
+): value is QuestTerminalCommandName {
+  return (QUEST_TERMINAL_COMMANDS as readonly string[]).includes(value);
+}
+
 function formatUnknown(template: string, command: string) {
   return template.replace("{command}", command);
 }
 
-function helpLines(messages: TerminalMessages): string[] {
+function helpLines(
+  messages: TerminalMessages,
+  quest: TerminalQuestState,
+): string[] {
   return [
     messages.helpHeader,
     ...TERMINAL_COMMANDS.map(
       (command) => `  ${command.padEnd(8)} ${messages.helpLines[command]}`,
     ),
+    "",
+    ...questHelpLines(quest, messages.quest),
   ];
 }
 
@@ -136,8 +168,22 @@ export function runTerminalCommand(
   raw: string,
   ctx: TerminalContext,
 ): TerminalRunResult {
-  const { command } = parseTerminalInput(raw);
+  const { command, args } = parseTerminalInput(raw);
   if (!command) return { lines: [] };
+
+  const questResult = runQuestCommand(
+    command,
+    args,
+    ctx.quest,
+    ctx.messages.quest,
+  );
+  if (questResult) {
+    return {
+      lines: questResult.lines,
+      quest: questResult.state,
+      unlockedNow: questResult.unlockedNow,
+    };
+  }
 
   if (!isTerminalCommand(command)) {
     return { lines: [formatUnknown(ctx.messages.unknown, command)] };
@@ -145,7 +191,7 @@ export function runTerminalCommand(
 
   switch (command) {
     case "help":
-      return { lines: helpLines(ctx.messages) };
+      return { lines: helpLines(ctx.messages, ctx.quest) };
     case "whoami":
       return { lines: whoamiLines(ctx) };
     case "stack":
@@ -154,6 +200,9 @@ export function runTerminalCommand(
       return { lines: vibesLines(ctx) };
     case "contact":
       return { lines: contactLines(ctx) };
+    case "ls":
+    case "cat":
+      return { lines: [] };
     case "clear":
       return { lines: [], clear: true };
     case "exit":

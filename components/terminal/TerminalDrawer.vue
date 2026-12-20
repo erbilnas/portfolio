@@ -9,8 +9,11 @@ import {
 import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
 import { CONTACT_EMAIL } from "~/constants/contact";
 import { skillCategories } from "~/constants/skills";
+import { useSettings } from "~/composables/settings";
 import { useTerminalDrawer } from "~/composables/use-terminal-drawer";
 import { useTerminalVibes } from "~/composables/use-terminal-vibes";
+import { useUiSounds } from "~/composables/use-ui-sounds";
+import { getClientStorage } from "~/utils/settings-prefs";
 import {
   historyStep,
   pushHistory,
@@ -18,11 +21,19 @@ import {
   type TerminalContext,
   type TerminalMessages,
 } from "~/utils/terminal";
+import {
+  loadQuestState,
+  saveQuestState,
+  type QuestMessages,
+  type TerminalQuestState,
+} from "~/utils/terminal-quest";
 
-const { t } = useI18n();
+const { t, tm } = useI18n();
 const appConfig = useAppConfig();
 const { open, closeTerminalDrawer } = useTerminalDrawer();
 const { pending: vibesPending, snapshot: vibes } = useTerminalVibes();
+const settings = useSettings();
+const sounds = useUiSounds();
 
 const output = ref<string[]>([]);
 const draft = ref("");
@@ -30,6 +41,36 @@ const history = ref<string[]>([]);
 const historyCursor = ref(-1);
 const inputRef = ref<HTMLInputElement | null>(null);
 const scrollerRef = ref<HTMLElement | null>(null);
+const quest = ref<TerminalQuestState>({ stage: "idle" });
+
+const localeLines = (key: string): string[] => {
+  const value = tm(key);
+  if (Array.isArray(value)) return value.map((line) => String(line));
+  return [t(key)];
+};
+
+const questMessages = computed<QuestMessages>(() => ({
+  helpHint: t("terminal.quest.helpHint"),
+  helpUnlocked: t("terminal.quest.helpUnlocked"),
+  ls: localeLines("terminal.quest.ls"),
+  catUsage: t("terminal.quest.catUsage"),
+  catMissing: t("terminal.quest.catMissing", { file: "{file}" }),
+  readme: localeLines("terminal.quest.readme"),
+  signalLogIdle: localeLines("terminal.quest.signalLogIdle"),
+  signalLogLocked: localeLines("terminal.quest.signalLogLocked"),
+  signalOk: localeLines("terminal.quest.signalOk"),
+  signalAgain: localeLines("terminal.quest.signalAgain"),
+  scanNeed: localeLines("terminal.quest.scanNeed"),
+  scanOk: localeLines("terminal.quest.scanOk"),
+  scanAgain: localeLines("terminal.quest.scanAgain"),
+  decodeNeed: localeLines("terminal.quest.decodeNeed"),
+  decodeOk: localeLines("terminal.quest.decodeOk"),
+  decodeAgain: localeLines("terminal.quest.decodeAgain"),
+  unlockNeed: localeLines("terminal.quest.unlockNeed"),
+  unlockBadPass: localeLines("terminal.quest.unlockBadPass"),
+  unlockOk: localeLines("terminal.quest.unlockOk"),
+  unlockAgain: localeLines("terminal.quest.unlockAgain"),
+}));
 
 const messages = computed<TerminalMessages>(() => ({
   helpHeader: t("terminal.helpHeader"),
@@ -39,6 +80,8 @@ const messages = computed<TerminalMessages>(() => ({
     stack: t("terminal.commands.stack"),
     vibes: t("terminal.commands.vibes"),
     contact: t("terminal.commands.contact"),
+    ls: t("terminal.commands.ls"),
+    cat: t("terminal.commands.cat"),
     clear: t("terminal.commands.clear"),
     exit: t("terminal.commands.exit"),
   },
@@ -53,6 +96,7 @@ const messages = computed<TerminalMessages>(() => ({
     watching: t("currentVibes.tabs.trakt"),
     email: t("terminal.email"),
   },
+  quest: questMessages.value,
 }));
 
 const stack = computed(() =>
@@ -88,6 +132,7 @@ const context = computed<TerminalContext>(() => ({
   email: CONTACT_EMAIL,
   links: links.value,
   messages: messages.value,
+  quest: quest.value,
 }));
 
 const scrollToBottom = async () => {
@@ -102,8 +147,16 @@ const resetSession = () => {
   historyCursor.value = -1;
 };
 
+const hydrateQuest = () => {
+  settings.hydrateRetroCrt();
+  quest.value = settings.retroCrtUnlocked.value
+    ? { stage: "unlocked" }
+    : loadQuestState(getClientStorage());
+};
+
 watch(open, async (isOpen) => {
   if (!isOpen) return;
+  hydrateQuest();
   if (output.value.length === 0) resetSession();
   await nextTick();
   inputRef.value?.focus();
@@ -118,6 +171,14 @@ const submit = async () => {
   draft.value = "";
 
   const result = runTerminalCommand(line, context.value);
+  if (result.quest) {
+    quest.value = result.quest;
+    saveQuestState(getClientStorage(), result.quest);
+  }
+  if (result.unlockedNow) {
+    settings.unlockRetroCrt();
+    sounds.playUnlock();
+  }
   if (result.clear) {
     output.value = [];
   } else if (result.lines.length > 0) {
@@ -132,8 +193,13 @@ const submit = async () => {
 };
 
 const onInputKeydown = (event: KeyboardEvent) => {
+  if (event.key.length === 1 || event.key === "Backspace") {
+    sounds.playKey();
+  }
+
   if (event.key === "Enter") {
     event.preventDefault();
+    sounds.playKey();
     void submit();
     return;
   }

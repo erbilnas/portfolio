@@ -31,6 +31,9 @@ const {
   highContrast,
   languageSwitchToastEnabled,
   newYearThemeEnabled,
+  uiSounds,
+  retroCrtUnlocked,
+  retroCrtEnabled,
   initializeSettings,
   openSettingsDrawer,
   setLightTheme,
@@ -43,6 +46,8 @@ const {
   handleToggleHighContrast,
   handleToggleLanguageSwitchToast,
   handleToggleNewYearTheme,
+  handleToggleUiSounds,
+  handleToggleRetroCrt,
   handleResetToDefaults,
 } = useNavbarSettings();
 const { open: commandPaletteOpen } = useCommandPalette();
@@ -103,6 +108,9 @@ onUnmounted(() => {
     :high-contrast="highContrast"
     :language-switch-toast-enabled="languageSwitchToastEnabled"
     :new-year-theme-enabled="newYearThemeEnabled"
+    :ui-sounds="uiSounds"
+    :retro-crt-unlocked="retroCrtUnlocked"
+    :retro-crt-enabled="retroCrtEnabled"
     :on-toggle-cursor="handleToggleCursor"
     :on-set-light-theme="setLightTheme"
     :on-set-dark-theme="setDarkTheme"
@@ -113,6 +121,8 @@ onUnmounted(() => {
     :on-toggle-high-contrast="handleToggleHighContrast"
     :on-toggle-language-switch-toast="handleToggleLanguageSwitchToast"
     :on-toggle-new-year-theme="handleToggleNewYearTheme"
+    :on-toggle-ui-sounds="handleToggleUiSounds"
+    :on-toggle-retro-crt="handleToggleRetroCrt"
     :on-reset-to-defaults="handleResetToDefaults"
   />
 

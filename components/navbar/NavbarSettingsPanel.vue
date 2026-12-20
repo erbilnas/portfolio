@@ -15,6 +15,9 @@ interface Props {
   highContrast: boolean;
   languageSwitchToastEnabled: boolean;
   newYearThemeEnabled: boolean;
+  uiSounds: boolean;
+  retroCrtUnlocked: boolean;
+  retroCrtEnabled: boolean;
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -25,6 +28,8 @@ interface Props {
   onToggleHighContrast: () => void;
   onToggleLanguageSwitchToast: () => void;
   onToggleNewYearTheme: () => void;
+  onToggleUiSounds: () => void;
+  onToggleRetroCrt: () => void;
 }
 
 const props = defineProps<Props>();
@@ -244,6 +249,39 @@ const getSegmentButtonClass = (isActive: boolean, isDisabled?: boolean) =>
                   newYearThemeEnabled,
                   onToggleNewYearTheme,
                 )
+            "
+          />
+        </NavbarSettingsRow>
+
+        <NavbarSettingsRow
+          :label="t('settings.uiSounds')"
+          :description="t('settings.uiSoundsDescription')"
+          label-id="ui-sounds-label"
+          description-id="ui-sounds-description"
+        >
+          <Switch
+            :model-value="uiSounds"
+            aria-labelledby="ui-sounds-label"
+            aria-describedby="ui-sounds-description"
+            @update:model-value="
+              (v) => handleSwitchChange(v, uiSounds, onToggleUiSounds)
+            "
+          />
+        </NavbarSettingsRow>
+
+        <NavbarSettingsRow
+          v-if="retroCrtUnlocked"
+          :label="t('settings.retroCrtTheme')"
+          :description="t('settings.retroCrtThemeDescription')"
+          label-id="retro-crt-label"
+          description-id="retro-crt-description"
+        >
+          <Switch
+            :model-value="retroCrtEnabled"
+            aria-labelledby="retro-crt-label"
+            aria-describedby="retro-crt-description"
+            @update:model-value="
+              (v) => handleSwitchChange(v, retroCrtEnabled, onToggleRetroCrt)
             "
           />
         </NavbarSettingsRow>
