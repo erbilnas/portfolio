@@ -1,3 +1,10 @@
+# [6.14.0-preview.2](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.1...v6.14.0-preview.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **navbar:** hide vibes badge in mobile island and use iOS bottom-sheet menu ([eb0eb0a](https://github.com/erbilnas/portfolio/commit/eb0eb0acfaa29899692d99dbdaeea0eaf2f0b895))
+
 # [6.14.0-preview.1](https://github.com/erbilnas/portfolio/compare/v6.13.2...v6.14.0-preview.1) (2026-12-20)
 
 
