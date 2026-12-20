@@ -7,6 +7,7 @@ import jaLocale from "~/locales/ja.json";
 import { useWelcomeSpotlight } from "~/composables/welcome";
 import { useSettings } from "~/composables/settings";
 import NowStatusBadge from "~/components/now/NowStatusBadge.vue";
+import VisitorWave from "~/components/VisitorWave.vue";
 import IntroductionText from "./IntroductionText.vue";
 import SocialLinks from "./SocialLinks.vue";
 import WelcomeActions from "./WelcomeActions.vue";
@@ -158,6 +159,7 @@ watch(motionAllowed, () => {
             <WelcomeActions />
             <SocialLinks :magnet-enabled="magnetEnabled" />
             <NowStatusBadge />
+            <VisitorWave />
           </div>
         </div>
       </div>

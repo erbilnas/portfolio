@@ -183,6 +183,16 @@ const actionCommands = computed<ActionCommand[]>(() => {
       keywords: ["new year", "seasonal", "snow", "lights", "holiday"],
       run: () => settings.toggleNewYearTheme(),
     },
+    {
+      id: "action-live-sky",
+      group: "actions",
+      label: t("commandPalette.toggleLiveSky"),
+      keywords: ["sky", "weather", "atmosphere", "istanbul"],
+      hint: settings.liveSkyEnabled.value
+        ? t("settings.liveSkyOn")
+        : t("settings.liveSkyOff"),
+      run: () => settings.toggleLiveSky(),
+    },
     ...locales.map((code) => ({
       id: `action-locale-${code}`,
       group: "actions" as const,
