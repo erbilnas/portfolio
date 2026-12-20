@@ -50,6 +50,10 @@
     "uiSoundsDescription": "Soft clicks and chimes",
     "retroCrtTheme": "Retro CRT theme",
     "retroCrtThemeDescription": "Phosphor tint and scanlines",
+    "liveSky": "Live sky",
+    "liveSkyDescription": "Tint the page from Istanbul time and weather",
+    "liveSkyOn": "On",
+    "liveSkyOff": "Off",
     "resetToDefaults": "Reset to Defaults",
     "resetToDefaultsDescription": "Restore default settings",
     "resetSuccess": "Settings reset successfully",
@@ -955,6 +959,12 @@
     "error": "Could not sign. Try again later.",
     "rateLimited": "Wait a bit before signing again."
   },
+  "wave": {
+    "action": "Say hi",
+    "sent": "Hi sent",
+    "rateLimited": "You already waved. Try later.",
+    "error": "Could not wave. Try again later."
+  },
   "now": {
     "title": "Now",
     "seoTitle": "Now · Erbil Nas",
@@ -974,6 +984,19 @@
       "reading": "Reading",
       "watching": "Last watched",
       "lastPlayed": "Last played"
+    },
+    "skyLine": "{phase} · {weather}",
+    "sky": {
+      "dawn": "Dawn",
+      "day": "Day",
+      "dusk": "Dusk",
+      "night": "Night"
+    },
+    "weather": {
+      "clear": "Clear",
+      "cloudy": "Cloudy",
+      "rain": "Rain",
+      "snow": "Snow"
     }
   },
   "footer": {
@@ -1051,6 +1074,7 @@
     "toggleUiSounds": "Toggle UI sounds",
     "toggleRetroCrt": "Toggle Retro CRT theme",
     "terminalHint": "Tip: press ` or search terminal",
+    "toggleLiveSky": "Toggle live sky",
     "switchLocale": "Switch to {language}",
     "openResume": "Open resume",
     "copyEmail": "Copy email",

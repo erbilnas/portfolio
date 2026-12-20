@@ -63,6 +63,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     settings.hydrateNewYearTheme();
     settings.hydrateUiSounds();
     settings.hydrateRetroCrt();
+    settings.hydrateLiveSky();
     applyHtmlClasses();
   });
 });

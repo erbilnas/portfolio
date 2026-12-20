@@ -34,6 +34,7 @@ const {
   uiSounds,
   retroCrtUnlocked,
   retroCrtEnabled,
+  liveSkyEnabled,
   initializeSettings,
   openSettingsDrawer,
   setLightTheme,
@@ -48,6 +49,7 @@ const {
   handleToggleNewYearTheme,
   handleToggleUiSounds,
   handleToggleRetroCrt,
+  handleToggleLiveSky,
   handleResetToDefaults,
 } = useNavbarSettings();
 const { open: commandPaletteOpen } = useCommandPalette();
@@ -111,6 +113,7 @@ onUnmounted(() => {
     :ui-sounds="uiSounds"
     :retro-crt-unlocked="retroCrtUnlocked"
     :retro-crt-enabled="retroCrtEnabled"
+    :live-sky-enabled="liveSkyEnabled"
     :on-toggle-cursor="handleToggleCursor"
     :on-set-light-theme="setLightTheme"
     :on-set-dark-theme="setDarkTheme"
@@ -123,6 +126,7 @@ onUnmounted(() => {
     :on-toggle-new-year-theme="handleToggleNewYearTheme"
     :on-toggle-ui-sounds="handleToggleUiSounds"
     :on-toggle-retro-crt="handleToggleRetroCrt"
+    :on-toggle-live-sky="handleToggleLiveSky"
     :on-reset-to-defaults="handleResetToDefaults"
   />
 

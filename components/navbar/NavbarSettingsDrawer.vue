@@ -24,6 +24,7 @@ interface Props {
   uiSounds: boolean;
   retroCrtUnlocked: boolean;
   retroCrtEnabled: boolean;
+  liveSkyEnabled: boolean;
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -36,6 +37,7 @@ interface Props {
   onToggleNewYearTheme: () => void;
   onToggleUiSounds: () => void;
   onToggleRetroCrt: () => void;
+  onToggleLiveSky: () => void;
   onResetToDefaults: () => void;
 }
 
@@ -105,6 +107,7 @@ const handleReset = async () => {
           :ui-sounds="uiSounds"
           :retro-crt-unlocked="retroCrtUnlocked"
           :retro-crt-enabled="retroCrtEnabled"
+          :live-sky-enabled="liveSkyEnabled"
           :on-toggle-cursor="onToggleCursor"
           :on-set-light-theme="onSetLightTheme"
           :on-set-dark-theme="onSetDarkTheme"
@@ -117,6 +120,7 @@ const handleReset = async () => {
           :on-toggle-new-year-theme="onToggleNewYearTheme"
           :on-toggle-ui-sounds="onToggleUiSounds"
           :on-toggle-retro-crt="onToggleRetroCrt"
+          :on-toggle-live-sky="onToggleLiveSky"
         />
       </div>
 

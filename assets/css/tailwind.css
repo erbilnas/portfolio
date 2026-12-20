@@ -263,6 +263,107 @@
     color: inherit;
   }
 
+  /* Live sky: quiet wash only. New Year keeps its own seasonal field. */
+  html[data-live-sky] body {
+    background-repeat: no-repeat;
+  }
+
+  html[data-live-sky="dawn"] body {
+    background-image: radial-gradient(
+      64rem 24rem at 50% -14%,
+      hsl(28 28% 62% / 0.07),
+      transparent 64%
+    );
+  }
+
+  html[data-live-sky="day"] body {
+    background-image: radial-gradient(
+      64rem 24rem at 50% -14%,
+      hsl(40 18% 70% / 0.045),
+      transparent 64%
+    );
+  }
+
+  html[data-live-sky="dusk"] body {
+    background-image: radial-gradient(
+      64rem 24rem at 50% -14%,
+      hsl(22 26% 52% / 0.07),
+      transparent 64%
+    );
+  }
+
+  html[data-live-sky="night"] body {
+    background-image: radial-gradient(
+      64rem 24rem at 50% -14%,
+      hsl(220 10% 42% / 0.05),
+      transparent 64%
+    );
+  }
+
+  html.dark[data-live-sky="dawn"] body {
+    background-image: radial-gradient(
+      64rem 24rem at 50% -14%,
+      hsl(28 22% 48% / 0.1),
+      transparent 64%
+    );
+  }
+
+  html.dark[data-live-sky="day"] body {
+    background-image: radial-gradient(
+      64rem 24rem at 50% -14%,
+      hsl(40 12% 58% / 0.06),
+      transparent 64%
+    );
+  }
+
+  html.dark[data-live-sky="dusk"] body {
+    background-image: radial-gradient(
+      64rem 24rem at 50% -14%,
+      hsl(22 20% 42% / 0.1),
+      transparent 64%
+    );
+  }
+
+  html.dark[data-live-sky="night"] body {
+    background-image: radial-gradient(
+      64rem 24rem at 50% -14%,
+      hsl(220 8% 36% / 0.12),
+      transparent 64%
+    );
+  }
+
+  html[data-live-sky][data-live-weather="cloudy"] body,
+  html[data-live-sky][data-live-weather="rain"] body,
+  html[data-live-sky][data-live-weather="snow"] body {
+    background-image:
+      radial-gradient(
+        64rem 24rem at 50% -14%,
+        hsl(210 8% 48% / 0.04),
+        transparent 64%
+      ),
+      radial-gradient(
+        48rem 20rem at 80% -8%,
+        hsl(210 6% 42% / 0.03),
+        transparent 60%
+      );
+  }
+
+  html.dark[data-live-sky][data-live-weather="cloudy"] body,
+  html.dark[data-live-sky][data-live-weather="rain"] body,
+  html.dark[data-live-sky][data-live-weather="snow"] body {
+    background-image:
+      radial-gradient(
+        64rem 24rem at 50% -14%,
+        hsl(210 8% 40% / 0.08),
+        transparent 64%
+      ),
+      radial-gradient(
+        48rem 20rem at 80% -8%,
+        hsl(210 6% 32% / 0.06),
+        transparent 60%
+      );
+  }
+
   /* Apple-like typography */
   h1,
   h2,

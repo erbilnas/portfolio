@@ -207,6 +207,16 @@ const actionCommands = computed<ActionCommand[]>(() => {
           },
         ]
       : []),
+    {
+      id: "action-live-sky",
+      group: "actions",
+      label: t("commandPalette.toggleLiveSky"),
+      keywords: ["sky", "weather", "atmosphere", "istanbul"],
+      hint: settings.liveSkyEnabled.value
+        ? t("settings.liveSkyOn")
+        : t("settings.liveSkyOff"),
+      run: () => settings.toggleLiveSky(),
+    },
     ...locales.map((code) => ({
       id: `action-locale-${code}`,
       group: "actions" as const,
@@ -293,6 +303,7 @@ watch(open, async (isOpen) => {
   }
   settings.hydrateUiSounds();
   settings.hydrateRetroCrt();
+  settings.hydrateLiveSky();
   await nextTick();
   inputRef.value?.focus();
 });

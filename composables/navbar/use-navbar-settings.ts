@@ -15,6 +15,7 @@ export const useNavbarSettings = () => {
   const uiSounds = ref(false);
   const retroCrtUnlocked = ref(false);
   const retroCrtEnabled = ref(false);
+  const liveSkyEnabled = ref(true);
 
   // Lazy load settings to avoid initialization order issues
   let settingsComposable: ReturnType<typeof useSettings> | null = null;
@@ -40,6 +41,7 @@ export const useNavbarSettings = () => {
         const settings = settingsComposable;
         settings.hydrateUiSounds();
         settings.hydrateRetroCrt();
+        settings.hydrateLiveSky();
         // Sync initial values
         cursorDisabled.value = settings.cursorDisabled.value;
         syncSetting(
@@ -56,6 +58,7 @@ export const useNavbarSettings = () => {
         uiSounds.value = settings.uiSounds.value;
         retroCrtUnlocked.value = settings.retroCrtUnlocked.value;
         retroCrtEnabled.value = settings.retroCrtEnabled.value;
+        liveSkyEnabled.value = settings.liveSkyEnabled.value;
 
         toggleCursor = settings.toggleCursor;
         setTheme = settings.setTheme;
@@ -119,6 +122,11 @@ export const useNavbarSettings = () => {
         watch(
           settings.retroCrtEnabled,
           (newValue) => { retroCrtEnabled.value = newValue; },
+          { immediate: true }
+        );
+        watch(
+          settings.liveSkyEnabled,
+          (newValue) => { liveSkyEnabled.value = newValue; },
           { immediate: true }
         );
       } catch (error) {
@@ -187,6 +195,10 @@ export const useNavbarSettings = () => {
     settingsComposable?.toggleRetroCrt();
     sounds.playClick();
   };
+  const handleToggleLiveSky = () => {
+    settingsComposable?.toggleLiveSky();
+    sounds.playClick();
+  };
   const handleResetToDefaults = () => settingsComposable?.resetToDefaults();
 
   return {
@@ -202,6 +214,7 @@ export const useNavbarSettings = () => {
     uiSounds,
     retroCrtUnlocked,
     retroCrtEnabled,
+    liveSkyEnabled,
     initializeSettings,
     openSettingsDrawer,
     closeSettingsDrawer,
@@ -217,6 +230,7 @@ export const useNavbarSettings = () => {
     handleToggleNewYearTheme,
     handleToggleUiSounds,
     handleToggleRetroCrt,
+    handleToggleLiveSky,
     handleResetToDefaults,
   };
 };

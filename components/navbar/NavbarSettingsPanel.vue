@@ -18,6 +18,7 @@ interface Props {
   uiSounds: boolean;
   retroCrtUnlocked: boolean;
   retroCrtEnabled: boolean;
+  liveSkyEnabled: boolean;
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -30,6 +31,7 @@ interface Props {
   onToggleNewYearTheme: () => void;
   onToggleUiSounds: () => void;
   onToggleRetroCrt: () => void;
+  onToggleLiveSky: () => void;
 }
 
 const props = defineProps<Props>();
@@ -282,6 +284,22 @@ const getSegmentButtonClass = (isActive: boolean, isDisabled?: boolean) =>
             aria-describedby="retro-crt-description"
             @update:model-value="
               (v) => handleSwitchChange(v, retroCrtEnabled, onToggleRetroCrt)
+            "
+          />
+        </NavbarSettingsRow>
+
+        <NavbarSettingsRow
+          :label="t('settings.liveSky')"
+          :description="t('settings.liveSkyDescription')"
+          label-id="live-sky-label"
+          description-id="live-sky-description"
+        >
+          <Switch
+            :model-value="liveSkyEnabled"
+            aria-labelledby="live-sky-label"
+            aria-describedby="live-sky-description"
+            @update:model-value="
+              (v) => handleSwitchChange(v, liveSkyEnabled, onToggleLiveSky)
             "
           />
         </NavbarSettingsRow>
