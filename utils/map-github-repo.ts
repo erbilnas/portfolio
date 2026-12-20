@@ -1,5 +1,6 @@
 import type { GitHubRepo } from "~/types/github";
 import type { Project } from "~/types/projects";
+import { safeLinkUrl } from "~/utils/project-case-study";
 
 const uniqueLabels = (values: Array<string | null | undefined>) => {
   const seen = new Set<string>();
@@ -33,7 +34,7 @@ export const mapRepoToProject = (repo: GitHubRepo): Project => {
         : undefined,
     forks: typeof repo.forks_count === "number" ? repo.forks_count : undefined,
     updatedAt: repo.updated_at || undefined,
-    github: repo.html_url,
-    visit: repo.homepage?.trim() || undefined,
+    github: safeLinkUrl(repo.html_url),
+    visit: safeLinkUrl(repo.homepage),
   };
 };

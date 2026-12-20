@@ -72,10 +72,27 @@ export const formatRepoDate = (iso: string, locale: string) => {
 
 export const isExternalUrl = (url: string) => /^https?:\/\//i.test(url);
 
+/** Keep http(s) and same-site paths. Drop javascript:, data:, and protocol-relative URLs. */
+export const safeLinkUrl = (value?: string | null) => {
+  const url = value?.trim();
+  if (!url) return undefined;
+  if (url.startsWith("/") && !url.startsWith("//") && !url.startsWith("/\\")) {
+    return url;
+  }
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") return url;
+  } catch {
+    return undefined;
+  }
+  return undefined;
+};
+
 export const repoHighlights = (project: Project): CaseStudyHighlight[] => {
   const highlights: CaseStudyHighlight[] = [];
-  if (project.visit?.trim()) {
-    highlights.push({ key: "homepage", value: project.visit.trim() });
+  const homepage = safeLinkUrl(project.visit);
+  if (homepage) {
+    highlights.push({ key: "homepage", value: homepage });
   }
   return highlights;
 };
@@ -109,8 +126,8 @@ export const toRepoCaseStudy = (
   badges: stackBadges(project),
   stats: repoStats(project, locale),
   highlights: repoHighlights(project),
-  githubUrl: project.github,
-  liveUrl: project.visit,
+  githubUrl: safeLinkUrl(project.github),
+  liveUrl: safeLinkUrl(project.visit),
 });
 
 export const toAppCaseStudy = (input: {
@@ -144,6 +161,6 @@ export const toAppCaseStudy = (input: {
       ? [{ key: "year", value: input.app.year.trim() }]
       : [],
     highlights,
-    liveUrl: input.app.url,
+    liveUrl: safeLinkUrl(input.app.url),
   };
 };

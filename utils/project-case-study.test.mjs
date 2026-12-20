@@ -6,6 +6,7 @@ import {
   formatRepoDate,
   repoHighlights,
   repoStats,
+  safeLinkUrl,
   stackBadges,
   toAppCaseStudy,
   toRepoCaseStudy,
@@ -50,6 +51,23 @@ test("mapRepoToProject falls back to language when topics are missing", () => {
   assert.deepEqual(project.tech, ["Vue"]);
   assert.equal(project.visit, "https://erbilnas.com");
   assert.equal(project.stars, undefined);
+});
+
+test("mapRepoToProject drops non-http homepages", () => {
+  const project = mapRepoToProject({
+    name: "portfolio",
+    description: null,
+    html_url: "https://github.com/erbilnas/portfolio",
+    homepage: "javascript:alert(1)",
+    language: null,
+    fork: false,
+  });
+
+  assert.equal(project.visit, undefined);
+  assert.equal(project.github, "https://github.com/erbilnas/portfolio");
+  assert.equal(safeLinkUrl("data:text/html,hi"), undefined);
+  assert.equal(safeLinkUrl("//evil.example"), undefined);
+  assert.equal(safeLinkUrl("/resume"), "/resume");
 });
 
 test("stackBadges dedupes language and topics without inventing labels", () => {
