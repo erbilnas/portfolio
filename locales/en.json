@@ -1027,5 +1027,8 @@
       "clear": "Clear output",
       "exit": "Close terminal"
     }
+  },
+  "og": {
+    "alt": "Erbil Nas, Senior Software Engineer, erbilnas.com"
   }
 }
