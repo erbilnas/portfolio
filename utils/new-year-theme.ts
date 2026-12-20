@@ -22,23 +22,18 @@ export function parseNewYearThemeOverride(
   return isNewYearThemeOverride(value) ? value : "auto";
 }
 
-function istanbulMonthDay(date: Date): { month: number; day: number } {
+function istanbulMonth(date: Date): number {
   const parts = ISTANBUL_MONTH_DAY.formatToParts(date);
-  let month = 0;
-  let day = 0;
   for (const part of parts) {
-    if (part.type === "month") month = Number(part.value);
-    if (part.type === "day") day = Number(part.value);
+    if (part.type === "month") return Number(part.value);
   }
-  return { month, day };
+  return 0;
 }
 
-/** True from December 15 through January 31 in Europe/Istanbul. */
+/** True for all of December and January in Europe/Istanbul. */
 export function isNewYearSeason(date = new Date()): boolean {
-  const { month, day } = istanbulMonthDay(date);
-  if (month === 12) return day >= 15;
-  if (month === 1) return day <= 31;
-  return false;
+  const month = istanbulMonth(date);
+  return month === 12 || month === 1;
 }
 
 export function resolveNewYearTheme(

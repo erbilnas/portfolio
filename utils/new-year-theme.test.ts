@@ -6,12 +6,16 @@ import {
 } from "./new-year-theme";
 
 describe("isNewYearSeason", () => {
-  test("is inactive on December 14 in Istanbul", () => {
-    expect(isNewYearSeason(new Date("2026-12-14T12:00:00.000Z"))).toBe(false);
+  test("is inactive on November 30 in Istanbul", () => {
+    expect(isNewYearSeason(new Date("2026-11-30T12:00:00.000Z"))).toBe(false);
   });
 
-  test("is active on December 15 in Istanbul", () => {
-    expect(isNewYearSeason(new Date("2026-12-15T12:00:00.000Z"))).toBe(true);
+  test("is active on December 1 in Istanbul", () => {
+    expect(isNewYearSeason(new Date("2026-12-01T12:00:00.000Z"))).toBe(true);
+  });
+
+  test("is active on December 14 in Istanbul", () => {
+    expect(isNewYearSeason(new Date("2026-12-14T12:00:00.000Z"))).toBe(true);
   });
 
   test("is active on December 31 in Istanbul", () => {
@@ -30,9 +34,9 @@ describe("isNewYearSeason", () => {
     expect(isNewYearSeason(new Date("2027-02-01T12:00:00.000Z"))).toBe(false);
   });
 
-  test("turns on at Istanbul midnight on December 15 (UTC+3)", () => {
-    expect(isNewYearSeason(new Date("2026-12-14T20:59:59.000Z"))).toBe(false);
-    expect(isNewYearSeason(new Date("2026-12-14T21:00:00.000Z"))).toBe(true);
+  test("turns on at Istanbul midnight on December 1 (UTC+3)", () => {
+    expect(isNewYearSeason(new Date("2026-11-30T20:59:59.000Z"))).toBe(false);
+    expect(isNewYearSeason(new Date("2026-11-30T21:00:00.000Z"))).toBe(true);
   });
 
   test("turns off at Istanbul midnight on February 1 (UTC+3)", () => {
