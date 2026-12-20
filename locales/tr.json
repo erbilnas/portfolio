@@ -99,6 +99,26 @@
     "viewSource": "Kaynağı Görüntüle",
     "visitTitle": "{name} - Canlı Demo'yu Ziyaret Et",
     "githubTitle": "{name} kaynak kodunu GitHub'da görüntüle",
+    "caseStudy": {
+      "title": "Vaka çalışması",
+      "description": "Katalog ve GitHub kaynaklı proje ayrıntıları.",
+      "open": "Ayrıntılar",
+      "openLabel": "{name} vaka çalışmasını aç",
+      "highlights": "Notlar",
+      "language": "Dil",
+      "topics": "Konular",
+      "stack": "Yığın",
+      "homepage": "Site",
+      "problem": "Problem",
+      "outcome": "Sonuç",
+      "year": "Yıl",
+      "stars": "Yıldız",
+      "forks": "Fork",
+      "updated": "Güncelleme",
+      "viewGithub": "GitHub'da görüntüle",
+      "liveDemo": "Canlı Demo",
+      "noDescription": "Açıklama yok."
+    },
     "apps": {
       "scripts": {
         "name": "Scripts",

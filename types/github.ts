@@ -6,4 +6,7 @@ export interface GitHubRepo {
   topics?: string[];
   language: string | null;
   fork: boolean;
+  stargazers_count?: number;
+  forks_count?: number;
+  updated_at?: string;
 }

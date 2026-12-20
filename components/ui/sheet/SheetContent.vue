@@ -15,6 +15,7 @@ import SheetOverlay from "./SheetOverlay.vue";
 
 interface SheetContentProps extends DialogContentProps {
   class?: HTMLAttributes["class"];
+  overlayClass?: HTMLAttributes["class"];
   side?: SheetVariants["side"];
   showClose?: boolean;
 }
@@ -26,7 +27,8 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
 const emits = defineEmits<DialogContentEmits>();
 
 const delegatedProps = computed(() => {
-  const { class: _, side: __, showClose: ___, ...delegated } = props;
+  const { class: _, overlayClass: __, side: ___, showClose: ____, ...delegated } =
+    props;
   return delegated;
 });
 
@@ -35,7 +37,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 <template>
   <DialogPortal>
-    <SheetOverlay />
+    <SheetOverlay :class="props.overlayClass" />
     <DialogContent
       v-bind="forwarded"
       :class="cn(sheetVariants({ side }), props.class)"

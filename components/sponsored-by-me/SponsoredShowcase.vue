@@ -2,6 +2,7 @@
 import SkillsCarouselNavigation from "~/components/skills/SkillsCarouselNavigation.vue";
 import { Button } from "~/components/ui/button";
 import { useSettings } from "~/composables/settings";
+import { useProjectCaseStudy } from "~/composables/use-project-case-study";
 import type { SponsoredApp } from "~/types/sponsored-app";
 
 const props = defineProps<{
@@ -10,6 +11,7 @@ const props = defineProps<{
 
 const { t, te } = useI18n();
 const { reducedMotion } = useSettings();
+const { openAppCaseStudy } = useProjectCaseStudy();
 
 const activeId = ref(props.items[0]?.id ?? "");
 const railRef = ref<HTMLDivElement | null>(null);
@@ -66,10 +68,6 @@ function brandOrbStyle(brand: string, strength: number) {
   return {
     backgroundColor: `color-mix(in srgb, ${brand} ${strength}%, transparent)`,
   };
-}
-
-function isExternalUrl(url: string) {
-  return /^https?:\/\//i.test(url);
 }
 
 function isSvgPath(src: string) {
@@ -363,22 +361,16 @@ onUnmounted(() => {
 
               <div class="mt-7">
                 <Button
-                  as="a"
-                  :href="featured.url"
-                  :target="isExternalUrl(featured.url) ? '_blank' : undefined"
-                  :rel="
-                    isExternalUrl(featured.url)
-                      ? 'noopener noreferrer'
-                      : undefined
-                  "
+                  type="button"
                   class="gap-2"
+                  :aria-label="
+                    t('projects.caseStudy.openLabel', {
+                      name: t(`projects.apps.${featured.id}.name`),
+                    })
+                  "
+                  @click="openAppCaseStudy(featured)"
                 >
-                  {{
-                    isExternalUrl(featured.url)
-                      ? t("projects.visitExternal")
-                      : t("projects.visitInternal")
-                  }}
-                  <span aria-hidden="true">↗</span>
+                  {{ t("projects.caseStudy.open") }}
                 </Button>
               </div>
             </div>
