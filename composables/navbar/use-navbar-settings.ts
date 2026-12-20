@@ -10,6 +10,7 @@ export const useNavbarSettings = () => {
   const highContrast = ref(false);
   const languageSwitchToastEnabled = ref(true);
   const newYearThemeEnabled = ref(false);
+  const liveSkyEnabled = ref(true);
 
   // Lazy load settings to avoid initialization order issues
   let settingsComposable: ReturnType<typeof useSettings> | null = null;
@@ -33,6 +34,7 @@ export const useNavbarSettings = () => {
       try {
         settingsComposable = useSettings();
         const settings = settingsComposable;
+        settings.hydrateLiveSky();
         // Sync initial values
         cursorDisabled.value = settings.cursorDisabled.value;
         syncSetting(
@@ -46,6 +48,7 @@ export const useNavbarSettings = () => {
         highContrast.value = settings.highContrast.value;
         languageSwitchToastEnabled.value = settings.languageSwitchToastEnabled.value;
         newYearThemeEnabled.value = settings.newYearThemeEnabled.value;
+        liveSkyEnabled.value = settings.liveSkyEnabled.value;
 
         toggleCursor = settings.toggleCursor;
         setTheme = settings.setTheme;
@@ -96,6 +99,11 @@ export const useNavbarSettings = () => {
           (newValue) => { newYearThemeEnabled.value = newValue; },
           { immediate: true }
         );
+        watch(
+          settings.liveSkyEnabled,
+          (newValue) => { liveSkyEnabled.value = newValue; },
+          { immediate: true }
+        );
       } catch (error) {
         console.warn("Settings not ready yet:", error);
       }
@@ -125,6 +133,7 @@ export const useNavbarSettings = () => {
     settingsComposable?.toggleLanguageSwitchToast();
   const handleToggleNewYearTheme = () =>
     settingsComposable?.toggleNewYearTheme();
+  const handleToggleLiveSky = () => settingsComposable?.toggleLiveSky();
   const handleResetToDefaults = () => settingsComposable?.resetToDefaults();
 
   return {
@@ -137,6 +146,7 @@ export const useNavbarSettings = () => {
     highContrast,
     languageSwitchToastEnabled,
     newYearThemeEnabled,
+    liveSkyEnabled,
     initializeSettings,
     openSettingsDrawer,
     closeSettingsDrawer,
@@ -150,6 +160,7 @@ export const useNavbarSettings = () => {
     handleToggleHighContrast,
     handleToggleLanguageSwitchToast,
     handleToggleNewYearTheme,
+    handleToggleLiveSky,
     handleResetToDefaults,
   };
 };

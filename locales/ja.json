@@ -46,6 +46,10 @@
     "highContrastDescription": "文字のコントラストを上げる",
     "newYearTheme": "新年テーマ",
     "newYearThemeDescription": "あたたかい灯りと雪",
+    "liveSky": "ライブスカイ",
+    "liveSkyDescription": "イスタンブールの時刻と天気でページを染める",
+    "liveSkyOn": "オン",
+    "liveSkyOff": "オフ",
     "resetToDefaults": "デフォルトに戻す",
     "resetToDefaultsDescription": "設定を初期値に戻す",
     "resetSuccess": "設定をリセットしました",
@@ -951,6 +955,12 @@
     "error": "書けませんでした。しばらくしてから。",
     "rateLimited": "再記入の前に少し待ってください。"
   },
+  "wave": {
+    "action": "挨拶する",
+    "sent": "挨拶しました",
+    "rateLimited": "すでに挨拶済みです。しばらくしてから。",
+    "error": "送れませんでした。しばらくしてから。"
+  },
   "now": {
     "title": "いま",
     "seoTitle": "いま · Erbil Nas",
@@ -970,6 +980,19 @@
       "reading": "読書中",
       "watching": "最近観た作品",
       "lastPlayed": "前回の再生"
+    },
+    "skyLine": "{phase} · {weather}",
+    "sky": {
+      "dawn": "夜明け",
+      "day": "昼",
+      "dusk": "夕暮れ",
+      "night": "夜"
+    },
+    "weather": {
+      "clear": "晴れ",
+      "cloudy": "曇り",
+      "rain": "雨",
+      "snow": "雪"
     }
   },
   "footer": {
@@ -1044,6 +1067,7 @@
     },
     "toggleTheme": "テーマを切り替え",
     "toggleNewYearTheme": "新年テーマを切り替え",
+    "toggleLiveSky": "ライブスカイを切り替え",
     "switchLocale": "{language}に切り替え",
     "openResume": "履歴書を開く",
     "copyEmail": "メールをコピー",

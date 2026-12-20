@@ -46,6 +46,10 @@
     "highContrastDescription": "Daha güçlü metin kontrastı",
     "newYearTheme": "Yılbaşı teması",
     "newYearThemeDescription": "Sıcak ışıklar ve kar",
+    "liveSky": "Canlı gökyüzü",
+    "liveSkyDescription": "Sayfayı İstanbul saati ve havaya göre boya",
+    "liveSkyOn": "Açık",
+    "liveSkyOff": "Kapalı",
     "resetToDefaults": "Varsayılana Sıfırla",
     "resetToDefaultsDescription": "Varsayılan ayarlara dön",
     "resetSuccess": "Ayarlar başarıyla sıfırlandı",
@@ -951,6 +955,12 @@
     "error": "İmzalanamadı. Biraz sonra dene.",
     "rateLimited": "Yeniden imzalamadan önce biraz bekle."
   },
+  "wave": {
+    "action": "Selam ver",
+    "sent": "Selam gitti",
+    "rateLimited": "Zaten selam verdin. Biraz sonra dene.",
+    "error": "Selam gidemedi. Biraz sonra dene."
+  },
   "now": {
     "title": "Şimdi",
     "seoTitle": "Şimdi · Erbil Nas",
@@ -970,6 +980,19 @@
       "reading": "Okuyor",
       "watching": "Son izlenen",
       "lastPlayed": "Son çalınan"
+    },
+    "skyLine": "{phase} · {weather}",
+    "sky": {
+      "dawn": "Şafak",
+      "day": "Gündüz",
+      "dusk": "Akşam",
+      "night": "Gece"
+    },
+    "weather": {
+      "clear": "Açık",
+      "cloudy": "Bulutlu",
+      "rain": "Yağmur",
+      "snow": "Kar"
     }
   },
   "footer": {
@@ -1044,6 +1067,7 @@
     },
     "toggleTheme": "Temayı değiştir",
     "toggleNewYearTheme": "Yılbaşı temasını değiştir",
+    "toggleLiveSky": "Canlı gökyüzünü değiştir",
     "switchLocale": "{language} diline geç",
     "openResume": "Özgeçmişi aç",
     "copyEmail": "E-postayı kopyala",

@@ -54,6 +54,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   // Hydrate after mount so SSR markup and the first client render stay aligned.
   nuxtApp.hook("app:mounted", () => {
     settings.hydrateNewYearTheme();
+    settings.hydrateLiveSky();
     applyHtmlClasses();
   });
 });

@@ -1,6 +1,7 @@
 import { useColorMode } from "#imports";
 import { ref, watch, computed } from "vue";
 import type { Locale } from "~/types/i18n";
+import { LIVE_SKY_STORAGE_KEY } from "~/utils/atmosphere";
 import {
   NEW_YEAR_THEME_STORAGE_KEY,
   parseNewYearThemeOverride,
@@ -20,6 +21,7 @@ const DEFAULT_REDUCED_MOTION = false;
 const DEFAULT_HIGH_CONTRAST = false;
 const DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED = true;
 const DEFAULT_NEW_YEAR_THEME: NewYearThemeOverride = "auto";
+const DEFAULT_LIVE_SKY = true;
 
 function getPrefersReducedMotion(): boolean {
   if (process.client && typeof window !== "undefined" && window.matchMedia) {
@@ -133,6 +135,8 @@ function createSettings() {
   // Stay on the default until client mount so SSR and hydration match.
   const newYearThemeOverride = ref<NewYearThemeOverride>(DEFAULT_NEW_YEAR_THEME);
   const newYearThemeReady = ref(false);
+  const liveSkyPreference = ref(DEFAULT_LIVE_SKY);
+  const liveSkyReady = ref(false);
 
   const toggleCursor = () => {
     cursorDisabled.value = !cursorDisabled.value;
@@ -164,6 +168,44 @@ function createSettings() {
 
   const toggleLanguageSwitchToast = () => {
     languageSwitchToastEnabled.value = !languageSwitchToastEnabled.value;
+  };
+
+  const persistLiveSkyPreference = (value: boolean) => {
+    if (!process.client || typeof window === "undefined" || !window.localStorage) {
+      return;
+    }
+    try {
+      window.localStorage.setItem(LIVE_SKY_STORAGE_KEY, JSON.stringify(value));
+    } catch (error) {
+      console.warn(
+        `Error writing localStorage key "${LIVE_SKY_STORAGE_KEY}":`,
+        error,
+      );
+    }
+  };
+
+  const hydrateLiveSky = () => {
+    if (!process.client || typeof window === "undefined") return;
+    if (window.localStorage) {
+      try {
+        const item = window.localStorage.getItem(LIVE_SKY_STORAGE_KEY);
+        if (item !== null) {
+          liveSkyPreference.value = JSON.parse(item) !== false;
+        }
+      } catch (error) {
+        console.warn(
+          `Error reading localStorage key "${LIVE_SKY_STORAGE_KEY}":`,
+          error,
+        );
+      }
+    }
+    liveSkyReady.value = true;
+  };
+
+  const toggleLiveSky = () => {
+    if (!liveSkyReady.value) hydrateLiveSky();
+    liveSkyPreference.value = !liveSkyPreference.value;
+    persistLiveSkyPreference(liveSkyPreference.value);
   };
 
   const persistNewYearThemeOverride = (value: NewYearThemeOverride) => {
@@ -213,6 +255,8 @@ function createSettings() {
     languageSwitchToastEnabled.value = DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED;
     newYearThemeOverride.value = DEFAULT_NEW_YEAR_THEME;
     persistNewYearThemeOverride(DEFAULT_NEW_YEAR_THEME);
+    liveSkyPreference.value = DEFAULT_LIVE_SKY;
+    persistLiveSkyPreference(DEFAULT_LIVE_SKY);
     if (process.client && typeof window !== "undefined" && window.localStorage) {
       try {
         const prefersReduced = getPrefersReducedMotion();
@@ -255,6 +299,11 @@ function createSettings() {
     ),
     hydrateNewYearTheme,
     toggleNewYearTheme,
+    liveSkyEnabled: computed(
+      () => liveSkyReady.value && liveSkyPreference.value,
+    ),
+    hydrateLiveSky,
+    toggleLiveSky,
     resetToDefaults,
   };
 }
