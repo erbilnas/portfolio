@@ -984,5 +984,48 @@
       "switch": "日本語に切り替える",
       "dismiss": "閉じる"
     }
+  },
+  "commandPalette": {
+    "title": "Command palette",
+    "description": "Search sections, projects, writing, and actions.",
+    "placeholder": "Search",
+    "empty": "No matches",
+    "open": "Command palette",
+    "current": "Current",
+    "groups": {
+      "sections": "Jump",
+      "projects": "Projects",
+      "writing": "Writing",
+      "actions": "Actions"
+    },
+    "toggleTheme": "Toggle theme",
+    "switchLocale": "Switch to {language}",
+    "openResume": "Open resume",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied",
+    "emailCopyFailed": "Could not copy email",
+    "openTerminal": "Open terminal"
+  },
+  "terminal": {
+    "title": "Terminal",
+    "description": "A small command line for this site.",
+    "placeholder": "help",
+    "inputLabel": "Terminal command",
+    "welcome": "Type help to list commands.",
+    "helpHeader": "Available commands",
+    "unknown": "Unknown command: {command}",
+    "emptyVibes": "No live vibes yet.",
+    "vibesLoading": "Loading vibes...",
+    "email": "Email",
+    "role": "Software Engineer",
+    "commands": {
+      "help": "List commands",
+      "whoami": "Show bio and role",
+      "stack": "Show skills",
+      "vibes": "Show live vibes",
+      "contact": "Show contact links",
+      "clear": "Clear output",
+      "exit": "Close terminal"
+    }
   }
 }

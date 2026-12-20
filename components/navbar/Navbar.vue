@@ -3,12 +3,15 @@ import NavbarDesktop from "./NavbarDesktop.vue";
 import NavbarMobile from "./NavbarMobile.vue";
 import NavbarSettingsDrawer from "./NavbarSettingsDrawer.vue";
 import ResumeDrawer from "@/components/ResumeDrawer.vue";
+import CommandHost from "@/components/command/CommandHost.vue";
 import {
   useNavbarNavigation,
   useNavbarScroll,
   useNavbarMobile,
   useNavbarSettings,
 } from "@/composables/navbar";
+import { useCommandPalette } from "@/composables/use-command-palette";
+import { useTerminalDrawer } from "@/composables/use-terminal-drawer";
 
 const { navigationItems } = useNavbarNavigation();
 const { setupScrollListeners } = useNavbarScroll();
@@ -40,6 +43,8 @@ const {
   handleToggleLanguageSwitchToast,
   handleResetToDefaults,
 } = useNavbarSettings();
+const { open: commandPaletteOpen } = useCommandPalette();
+const { open: terminalDrawerOpen } = useTerminalDrawer();
 
 const navigationItemsWithSettings = computed(() => {
   return navigationItems.value.map((item) => {
@@ -51,6 +56,10 @@ const navigationItemsWithSettings = computed(() => {
     }
     return item;
   });
+});
+
+watch([commandPaletteOpen, terminalDrawerOpen], ([paletteOpen, terminalOpen]) => {
+  if (paletteOpen || terminalOpen) closeMobileMenu();
 });
 
 let cleanupScrollListeners: (() => void) | null = null;
@@ -104,4 +113,5 @@ onUnmounted(() => {
   />
 
   <ResumeDrawer />
+  <CommandHost />
 </template>
