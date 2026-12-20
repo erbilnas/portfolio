@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LiveSkyIndicator from "~/components/now/LiveSkyIndicator.vue";
 import { useCurrentVibesData } from "~/composables/current-vibes";
 import { useIstanbulClock } from "~/composables/use-istanbul-clock";
 import {
@@ -212,6 +213,7 @@ const clockLabel = computed(() => clock.value || t("now.clockPending"));
         <span>{{ t("now.timezone") }}</span>
         <span v-if="dateLabel"> · {{ dateLabel }}</span>
       </p>
+      <LiveSkyIndicator class="mt-2" />
 
       <p
         v-if="status.title"

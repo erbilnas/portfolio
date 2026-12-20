@@ -32,6 +32,7 @@ const {
   languageSwitchToastEnabled,
   newYearThemeEnabled,
   persona,
+  liveSkyEnabled,
   initializeSettings,
   openSettingsDrawer,
   setLightTheme,
@@ -45,6 +46,7 @@ const {
   handleToggleLanguageSwitchToast,
   handleToggleNewYearTheme,
   handleSetPersona,
+  handleToggleLiveSky,
   handleResetToDefaults,
 } = useNavbarSettings();
 const { open: commandPaletteOpen } = useCommandPalette();
@@ -106,6 +108,7 @@ onUnmounted(() => {
     :language-switch-toast-enabled="languageSwitchToastEnabled"
     :new-year-theme-enabled="newYearThemeEnabled"
     :persona="persona"
+    :live-sky-enabled="liveSkyEnabled"
     :on-toggle-cursor="handleToggleCursor"
     :on-set-light-theme="setLightTheme"
     :on-set-dark-theme="setDarkTheme"
@@ -117,6 +120,7 @@ onUnmounted(() => {
     :on-toggle-language-switch-toast="handleToggleLanguageSwitchToast"
     :on-toggle-new-year-theme="handleToggleNewYearTheme"
     :on-set-persona="handleSetPersona"
+    :on-toggle-live-sky="handleToggleLiveSky"
     :on-reset-to-defaults="handleResetToDefaults"
   />
 

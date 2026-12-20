@@ -16,6 +16,7 @@ interface Props {
   languageSwitchToastEnabled: boolean;
   newYearThemeEnabled: boolean;
   persona: "engineer" | "recruiter" | "player";
+  liveSkyEnabled: boolean;
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -27,6 +28,7 @@ interface Props {
   onToggleLanguageSwitchToast: () => void;
   onToggleNewYearTheme: () => void;
   onSetPersona: (persona: "engineer" | "recruiter" | "player") => void;
+  onToggleLiveSky: () => void;
 }
 
 const props = defineProps<Props>();
@@ -255,6 +257,22 @@ const getSegmentButtonClass = (isActive: boolean, isDisabled?: boolean) =>
                   newYearThemeEnabled,
                   onToggleNewYearTheme,
                 )
+            "
+          />
+        </NavbarSettingsRow>
+
+        <NavbarSettingsRow
+          :label="t('settings.liveSky')"
+          :description="t('settings.liveSkyDescription')"
+          label-id="live-sky-label"
+          description-id="live-sky-description"
+        >
+          <Switch
+            :model-value="liveSkyEnabled"
+            aria-labelledby="live-sky-label"
+            aria-describedby="live-sky-description"
+            @update:model-value="
+              (v) => handleSwitchChange(v, liveSkyEnabled, onToggleLiveSky)
             "
           />
         </NavbarSettingsRow>

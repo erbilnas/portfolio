@@ -10,6 +10,7 @@ import NowStatusBadge from "~/components/now/NowStatusBadge.vue";
 import PersonaSwitcher from "~/components/persona/PersonaSwitcher.vue";
 import RecruiterSummary from "~/components/persona/RecruiterSummary.vue";
 import PlayerSummary from "~/components/persona/PlayerSummary.vue";
+import VisitorWave from "~/components/VisitorWave.vue";
 import IntroductionText from "./IntroductionText.vue";
 import SocialLinks from "./SocialLinks.vue";
 import WelcomeActions from "./WelcomeActions.vue";
@@ -174,6 +175,7 @@ watch([motionAllowed, persona], () => {
             <SocialLinks :magnet-enabled="magnetEnabled" />
             <NowStatusBadge />
             <PersonaSwitcher />
+            <VisitorWave />
             <NuxtLink
               to="/bots"
               class="text-sm text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"

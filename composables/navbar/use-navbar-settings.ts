@@ -11,6 +11,7 @@ export const useNavbarSettings = () => {
   const languageSwitchToastEnabled = ref(true);
   const newYearThemeEnabled = ref(false);
   const persona = ref<"engineer" | "recruiter" | "player">("engineer");
+  const liveSkyEnabled = ref(true);
 
   // Lazy load settings to avoid initialization order issues
   let settingsComposable: ReturnType<typeof useSettings> | null = null;
@@ -34,6 +35,7 @@ export const useNavbarSettings = () => {
       try {
         settingsComposable = useSettings();
         const settings = settingsComposable;
+        settings.hydrateLiveSky();
         // Sync initial values
         cursorDisabled.value = settings.cursorDisabled.value;
         syncSetting(
@@ -48,6 +50,7 @@ export const useNavbarSettings = () => {
         languageSwitchToastEnabled.value = settings.languageSwitchToastEnabled.value;
         newYearThemeEnabled.value = settings.newYearThemeEnabled.value;
         persona.value = settings.persona.value;
+        liveSkyEnabled.value = settings.liveSkyEnabled.value;
 
         toggleCursor = settings.toggleCursor;
         setTheme = settings.setTheme;
@@ -103,6 +106,11 @@ export const useNavbarSettings = () => {
           (newValue) => { persona.value = newValue; },
           { immediate: true }
         );
+        watch(
+          settings.liveSkyEnabled,
+          (newValue) => { liveSkyEnabled.value = newValue; },
+          { immediate: true }
+        );
       } catch (error) {
         console.warn("Settings not ready yet:", error);
       }
@@ -134,6 +142,7 @@ export const useNavbarSettings = () => {
     settingsComposable?.toggleNewYearTheme();
   const handleSetPersona = (value: "engineer" | "recruiter" | "player") =>
     settingsComposable?.setPersona(value);
+  const handleToggleLiveSky = () => settingsComposable?.toggleLiveSky();
   const handleResetToDefaults = () => settingsComposable?.resetToDefaults();
 
   return {
@@ -147,6 +156,7 @@ export const useNavbarSettings = () => {
     languageSwitchToastEnabled,
     newYearThemeEnabled,
     persona,
+    liveSkyEnabled,
     initializeSettings,
     openSettingsDrawer,
     closeSettingsDrawer,
@@ -161,6 +171,7 @@ export const useNavbarSettings = () => {
     handleToggleLanguageSwitchToast,
     handleToggleNewYearTheme,
     handleSetPersona,
+    handleToggleLiveSky,
     handleResetToDefaults,
   };
 };

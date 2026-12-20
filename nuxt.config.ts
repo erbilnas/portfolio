@@ -258,6 +258,10 @@ export default defineNuxtConfig({
         driver: "fs",
         base: process.env.SITE_SETTINGS_DATA_DIR || "./.data/site-settings",
       },
+      wave: {
+        driver: "fs",
+        base: process.env.WAVE_DATA_DIR || "./.data/wave",
+      },
     },
   },
   // Enable Vue error handling
