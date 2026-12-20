@@ -109,6 +109,8 @@ const runtimeConfig = {
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  // Keep the Nuxt 3 root layout (`app.vue`, `pages/`, …) instead of moving into `app/`.
+  srcDir: ".",
   /** Only register `.vue` files; `components/ui` comes from shadcn `addComponent` only. */
   components: [
     {
