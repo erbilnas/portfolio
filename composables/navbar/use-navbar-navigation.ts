@@ -92,6 +92,7 @@ function settleOnElement(element: HTMLElement, onSettled: () => void) {
 export const useNavbarNavigation = () => {
   const { preview } = useNavbarVibesPreview();
   const { setVibe } = useVibeQuery();
+  const route = useRoute();
 
   const scrollToSection = (
     sectionId: NavbarSection,
@@ -137,6 +138,13 @@ export const useNavbarNavigation = () => {
       settleOnElement(element, finish);
       return true;
     };
+
+    if (route.path !== "/") {
+      void navigateTo("/").then(() => {
+        scrollToSection(sectionId, onDone);
+      });
+      return;
+    }
 
     if (performScroll()) {
       return;

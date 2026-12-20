@@ -138,5 +138,8 @@ export const useCurrentVibesData = () => {
     gameData: validGameData,
     blogData,
     musicData,
+    githubData,
+    traktData,
+    readingData,
   };
 };

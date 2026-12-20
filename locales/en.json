@@ -948,6 +948,27 @@
     "error": "Could not sign. Try again later.",
     "rateLimited": "Wait a bit before signing again."
   },
+  "now": {
+    "title": "Now",
+    "seoTitle": "Now · Erbil Nas",
+    "seoDescription": "What I am doing now, with Istanbul local time and live feeds.",
+    "location": "Sakarya / Istanbul, Turkey",
+    "locationShort": "Istanbul",
+    "timezone": "Istanbul time",
+    "clockPending": "--:--",
+    "openNow": "Open the Now page",
+    "backHome": "Home",
+    "empty": "No live feed is available right now.",
+    "githubMonth": "{count} contributions in {month}",
+    "githubCommits": "{count} commits in {year}",
+    "status": {
+      "listening": "Listening to",
+      "playing": "Playing",
+      "reading": "Reading",
+      "watching": "Last watched",
+      "lastPlayed": "Last played"
+    }
+  },
   "footer": {
     "label": "Site footer",
     "farewell": "Farewell",
