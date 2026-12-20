@@ -5,6 +5,7 @@ import { useSettings } from "~/composables/settings";
 import { useProjectCaseStudy } from "~/composables/use-project-case-study";
 import type { SponsoredApp } from "~/types/sponsored-app";
 import { isInteractiveEventTarget } from "~/utils/project-case-study";
+import { railItemScrollDelta } from "~/utils/sponsored-rail-scroll";
 
 const props = defineProps<{
   items: SponsoredApp[];
@@ -103,19 +104,19 @@ function scrollRailItemIntoView(id: string) {
   }
   const railRect = rail.getBoundingClientRect();
   const targetRect = target.getBoundingClientRect();
-  const overflowLeft = targetRect.left - railRect.left;
-  const overflowRight = targetRect.right - railRect.right;
-  if (overflowLeft < 0) {
-    rail.scrollBy({
-      left: overflowLeft - 8,
-      behavior: reducedMotion.value ? "auto" : "smooth",
-    });
-  } else if (overflowRight > 0) {
-    rail.scrollBy({
-      left: overflowRight + 8,
-      behavior: reducedMotion.value ? "auto" : "smooth",
-    });
+  const delta = railItemScrollDelta(
+    railRect.left,
+    railRect.right,
+    targetRect.left,
+    targetRect.right,
+  );
+  if (delta === 0) {
+    return;
   }
+  rail.scrollBy({
+    left: delta,
+    behavior: "auto",
+  });
 }
 
 function caseLine(id: string, key: "problem" | "stack" | "outcome") {
@@ -205,6 +206,10 @@ const stageTransitionClass = computed(() =>
     : "transition-[background-color,box-shadow] duration-500 ease-out",
 );
 
+const panelTransitionClass = computed(() =>
+  motionAllowed.value ? "transition-opacity duration-150 ease-out" : "",
+);
+
 onMounted(() => {
   nextTick(checkRailScrollability);
   window.addEventListener("resize", checkRailScrollability);
@@ -256,155 +261,144 @@ onUnmounted(() => {
         />
       </div>
 
-      <div class="relative z-[1] p-8 sm:p-10 md:p-12">
-        <Transition
-          mode="out-in"
-          :enter-active-class="
-            motionAllowed
-              ? 'transition duration-[250ms] ease-[cubic-bezier(0.32,0.72,0,1)]'
-              : ''
-          "
-          :enter-from-class="motionAllowed ? 'translate-y-1' : ''"
-          :enter-to-class="motionAllowed ? 'translate-y-0' : ''"
-          :leave-active-class="
-            motionAllowed
-              ? 'transition duration-150 ease-[cubic-bezier(0.32,0.72,0,1)]'
-              : ''
-          "
-          :leave-from-class="motionAllowed ? 'translate-y-0' : ''"
-          :leave-to-class="motionAllowed ? 'translate-y-1' : ''"
+      <div class="relative z-[1] grid p-8 sm:p-10 md:p-12">
+        <div
+          v-for="item in items"
+          :key="item.id"
+          class="col-start-1 row-start-1 flex w-full max-w-2xl flex-col gap-8"
+          :class="[
+            panelTransitionClass,
+            item.id === activeId
+              ? 'pointer-events-auto opacity-100'
+              : 'pointer-events-none opacity-0',
+          ]"
+          :aria-hidden="item.id === activeId ? undefined : true"
+          :inert="item.id !== activeId"
+          :aria-live="item.id === activeId ? 'polite' : undefined"
         >
           <div
-            :key="featured.id"
-            class="flex w-full max-w-2xl flex-col gap-8"
-            aria-live="polite"
+            :class="[
+              'flex items-center',
+              item.logoLayout === 'wide'
+                ? 'h-14 max-w-[14rem] md:h-16 md:max-w-[18rem]'
+                : 'h-14 max-w-[10rem] md:h-16 md:max-w-[12rem]',
+            ]"
           >
-            <div
-              :class="[
-                'flex items-center',
-                featured.logoLayout === 'wide'
-                  ? 'h-14 max-w-[14rem] md:h-16 md:max-w-[18rem]'
-                  : 'h-14 max-w-[10rem] md:h-16 md:max-w-[12rem]',
-              ]"
+            <template v-if="item.image">
+              <NuxtImg
+                v-if="!isSvgPath(item.image)"
+                :src="item.image"
+                :alt="t(`projects.apps.${item.id}.name`)"
+                format="webp"
+                :quality="80"
+                width="512"
+                height="512"
+                :sizes="
+                  item.logoLayout === 'wide'
+                    ? '(max-width: 768px) 55vw, 200px'
+                    : '(max-width: 768px) 40vw, 140px'
+                "
+                loading="eager"
+                decoding="async"
+                class="max-h-full max-w-full object-contain object-left"
+                :class="
+                  item.logoBlend === 'multiply' ? 'mix-blend-multiply' : ''
+                "
+              />
+              <img
+                v-else
+                :src="item.image"
+                :alt="t(`projects.apps.${item.id}.name`)"
+                width="512"
+                height="512"
+                class="max-h-full max-w-full object-contain object-left"
+                :class="
+                  item.logoBlend === 'multiply' ? 'mix-blend-multiply' : ''
+                "
+                loading="eager"
+                decoding="async"
+              />
+            </template>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3
+                :id="`sponsored-featured-title-${item.id}`"
+                class="text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white md:text-4xl"
+              >
+                {{ t(`projects.apps.${item.id}.name`) }}
+              </h3>
+              <span
+                class="text-sm tabular-nums text-neutral-600 dark:text-neutral-200"
+              >
+                {{ item.year }}
+              </span>
+            </div>
+            <p
+              class="mt-3 text-base leading-relaxed text-neutral-600 dark:text-neutral-200 md:text-lg"
             >
-              <template v-if="featured.image">
-                <NuxtImg
-                  v-if="!isSvgPath(featured.image)"
-                  :src="featured.image"
-                  :alt="t(`projects.apps.${featured.id}.name`)"
-                  format="webp"
-                  :quality="80"
-                  width="512"
-                  height="512"
-                  :sizes="
-                    featured.logoLayout === 'wide'
-                      ? '(max-width: 768px) 55vw, 200px'
-                      : '(max-width: 768px) 40vw, 140px'
-                  "
-                  loading="lazy"
-                  decoding="async"
-                  class="max-h-full max-w-full object-contain object-left"
-                  :class="
-                    featured.logoBlend === 'multiply'
-                      ? 'mix-blend-multiply'
-                      : ''
-                  "
-                />
-                <img
-                  v-else
-                  :src="featured.image"
-                  :alt="t(`projects.apps.${featured.id}.name`)"
-                  width="512"
-                  height="512"
-                  class="max-h-full max-w-full object-contain object-left"
-                  :class="
-                    featured.logoBlend === 'multiply'
-                      ? 'mix-blend-multiply'
-                      : ''
-                  "
-                  loading="lazy"
-                  decoding="async"
-                />
-              </template>
+              {{ t(`projects.apps.${item.id}.tagline`) }}
+            </p>
+            <div
+              v-if="
+                caseLine(item.id, 'problem') ||
+                caseLine(item.id, 'stack') ||
+                caseLine(item.id, 'outcome')
+              "
+              class="mt-5 flex flex-col gap-2.5"
+            >
+              <p
+                v-if="caseLine(item.id, 'problem')"
+                class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-200"
+              >
+                {{ caseLine(item.id, "problem") }}
+              </p>
+              <p
+                v-if="caseLine(item.id, 'stack')"
+                class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-200"
+              >
+                {{ caseLine(item.id, "stack") }}
+              </p>
+              <p
+                v-if="caseLine(item.id, 'outcome')"
+                class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-200"
+              >
+                {{ caseLine(item.id, "outcome") }}
+              </p>
             </div>
 
-            <div>
-              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3
-                  :id="`sponsored-featured-title-${featured.id}`"
-                  class="text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white md:text-4xl"
-                >
-                  {{ t(`projects.apps.${featured.id}.name`) }}
-                </h3>
-                <span
-                  class="text-sm tabular-nums text-neutral-600 dark:text-neutral-200"
-                >
-                  {{ featured.year }}
-                </span>
-              </div>
-              <p
-                class="mt-3 text-base leading-relaxed text-neutral-600 dark:text-neutral-200 md:text-lg"
+            <div class="mt-7 flex flex-wrap items-center gap-2">
+              <Button
+                v-if="item.url"
+                as="a"
+                :glass="false"
+                :href="item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :class="primaryActionClass"
+                :tabindex="item.id === activeId ? undefined : -1"
+                @click.stop
               >
-                {{ t(`projects.apps.${featured.id}.tagline`) }}
-              </p>
-              <div
-                v-if="
-                  caseLine(featured.id, 'problem') ||
-                  caseLine(featured.id, 'stack') ||
-                  caseLine(featured.id, 'outcome')
+                {{ t("projects.caseStudy.liveDemo") }}
+              </Button>
+              <Button
+                type="button"
+                :glass="false"
+                :class="secondaryActionClass"
+                :tabindex="item.id === activeId ? undefined : -1"
+                :aria-label="
+                  t('projects.caseStudy.openLabel', {
+                    name: t(`projects.apps.${item.id}.name`),
+                  })
                 "
-                class="mt-5 flex flex-col gap-2.5"
+                @click.stop="openAppCaseStudy(item)"
               >
-                <p
-                  v-if="caseLine(featured.id, 'problem')"
-                  class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-200"
-                >
-                  {{ caseLine(featured.id, "problem") }}
-                </p>
-                <p
-                  v-if="caseLine(featured.id, 'stack')"
-                  class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-200"
-                >
-                  {{ caseLine(featured.id, "stack") }}
-                </p>
-                <p
-                  v-if="caseLine(featured.id, 'outcome')"
-                  class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-200"
-                >
-                  {{ caseLine(featured.id, "outcome") }}
-                </p>
-              </div>
-
-              <div class="mt-7 flex flex-wrap items-center gap-2">
-                <Button
-                  v-if="featured.url"
-                  as="a"
-                  :glass="false"
-                  :href="featured.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  :class="primaryActionClass"
-                  @click.stop
-                >
-                  {{ t("projects.caseStudy.liveDemo") }}
-                </Button>
-                <Button
-                  type="button"
-                  :glass="false"
-                  :class="secondaryActionClass"
-                  :aria-label="
-                    t('projects.caseStudy.openLabel', {
-                      name: t(`projects.apps.${featured.id}.name`),
-                    })
-                  "
-                  @click.stop="openAppCaseStudy(featured)"
-                >
-                  {{ t("projects.caseStudy.open") }}
-                </Button>
-              </div>
+                {{ t("projects.caseStudy.open") }}
+              </Button>
             </div>
           </div>
-        </Transition>
+        </div>
       </div>
     </article>
 
@@ -416,7 +410,7 @@ onUnmounted(() => {
         ref="railRef"
         role="radiogroup"
         :aria-label="t('projects.title')"
-        class="w-full min-w-0 max-w-full flex-1 touch-pan-x overflow-x-auto overscroll-x-contain scroll-smooth pb-1 scrollbar-hide snap-x snap-mandatory md:snap-none [-webkit-overflow-scrolling:touch]"
+        class="w-full min-w-0 max-w-full flex-1 touch-pan-x overflow-x-auto overscroll-x-contain pb-1 scrollbar-hide snap-x snap-mandatory md:snap-none [-webkit-overflow-scrolling:touch]"
         @scroll="checkRailScrollability"
         @keydown="onRailKeydown"
       >
