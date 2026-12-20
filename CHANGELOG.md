@@ -1,3 +1,15 @@
+# [6.14.0-preview.5](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.4...v6.14.0-preview.5) (2026-12-20)
+
+
+### Bug Fixes
+
+* **now:** allow only http(s) feed links ([71cc42f](https://github.com/erbilnas/portfolio/commit/71cc42fd7741d9283bcd2ff8cf998764dd4e3143))
+
+
+### Features
+
+* **now:** add live /now page and Istanbul status badge ([2f8f710](https://github.com/erbilnas/portfolio/commit/2f8f710d97070729a8775d27c44a091e12704f33))
+
 # [6.14.0-preview.4](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.3...v6.14.0-preview.4) (2026-12-20)
 
 
