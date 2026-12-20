@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   githubNowActivity,
+  httpHref,
   isApiError,
   pickLiveStatus,
   validBlogPost,
@@ -9,6 +10,19 @@ import {
   validMusicPlayer,
   validReadingBook,
 } from "./now-status.ts";
+
+test("httpHref keeps http(s) URLs and drops unsafe schemes", () => {
+  assert.equal(
+    httpHref("https://github.com/erbilnas/portfolio"),
+    "https://github.com/erbilnas/portfolio",
+  );
+  assert.equal(httpHref("http://example.com/path"), "http://example.com/path");
+  assert.equal(httpHref("javascript:alert(1)"), undefined);
+  assert.equal(httpHref("data:text/html,hi"), undefined);
+  assert.equal(httpHref("/relative"), undefined);
+  assert.equal(httpHref("  "), undefined);
+  assert.equal(httpHref(undefined), undefined);
+});
 
 test("isApiError only accepts status plus message payloads", () => {
   assert.equal(isApiError({ status: 500, message: "down" }), true);

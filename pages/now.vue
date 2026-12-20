@@ -3,6 +3,7 @@ import { useCurrentVibesData } from "~/composables/current-vibes";
 import { useIstanbulClock } from "~/composables/use-istanbul-clock";
 import {
   githubNowActivity,
+  httpHref,
   pickLiveStatus,
   validBlogPost,
   validGameDetails,
@@ -105,7 +106,7 @@ const musicEntry = computed(() => {
       : t("currentVibes.cards.music.lastPlayed"),
     title: player.name,
     detail: player.artist || undefined,
-    href: player.url || undefined,
+    href: httpHref(player.url),
   };
 });
 
@@ -119,7 +120,7 @@ const readingEntry = computed(() => {
         : t("currentVibes.cards.reading.currentlyReading"),
     title: book.title,
     detail: book.author || undefined,
-    href: book.link || undefined,
+    href: httpHref(book.link),
   };
 });
 
@@ -141,7 +142,7 @@ const writingEntry = computed(() => {
     category: t("currentVibes.cards.blog.latestPost"),
     title: post.title,
     detail: undefined as string | undefined,
-    href: post.link || undefined,
+    href: httpHref(post.link),
   };
 });
 
@@ -165,7 +166,7 @@ const githubEntry = computed(() => {
     category: t("currentVibes.tabs.github"),
     title,
     detail,
-    href: activity.repoUrl,
+    href: httpHref(activity.repoUrl),
   };
 });
 

@@ -29,6 +29,20 @@ export interface GithubNowActivity {
   year?: number;
 }
 
+/** Allow only absolute http(s) URLs from third-party feeds. */
+export function httpHref(value: string | undefined | null): string | undefined {
+  if (!value?.trim()) return undefined;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return url.href;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
 export function isApiError(
   value: unknown,
 ): value is { status: number; message: string } {
