@@ -1,3 +1,10 @@
+# [6.14.0-preview.6](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.5...v6.14.0-preview.6) (2026-12-20)
+
+
+### Features
+
+* **ui:** add command palette and easter egg terminal ([93d11b9](https://github.com/erbilnas/portfolio/commit/93d11b91a3954c3371987282da58c657c22b94d7))
+
 # [6.14.0-preview.5](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.4...v6.14.0-preview.5) (2026-12-20)
 
 
