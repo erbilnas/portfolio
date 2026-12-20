@@ -1026,6 +1026,49 @@
       "dismiss": "閉じる"
     }
   },
+  "commandPalette": {
+    "title": "Komut paleti",
+    "description": "Bölüm, proje, yazı ve işlem ara.",
+    "placeholder": "Ara",
+    "empty": "Eşleşme yok",
+    "open": "Komut paleti",
+    "current": "Geçerli",
+    "groups": {
+      "sections": "Git",
+      "projects": "Projeler",
+      "writing": "Yazılar",
+      "actions": "İşlemler"
+    },
+    "toggleTheme": "Temayı değiştir",
+    "switchLocale": "{language} diline geç",
+    "openResume": "Özgeçmişi aç",
+    "copyEmail": "E-postayı kopyala",
+    "emailCopied": "E-posta kopyalandı",
+    "emailCopyFailed": "E-posta kopyalanamadı",
+    "openTerminal": "Terminali aç"
+  },
+  "terminal": {
+    "title": "Terminal",
+    "description": "Bu site için küçük bir komut satırı.",
+    "placeholder": "help",
+    "inputLabel": "Terminal komutu",
+    "welcome": "Komutları görmek için help yazın.",
+    "helpHeader": "Kullanılabilir komutlar",
+    "unknown": "Bilinmeyen komut: {command}",
+    "emptyVibes": "Henüz canlı vibe yok.",
+    "vibesLoading": "Vibe'lar yükleniyor...",
+    "email": "E-posta",
+    "role": "Yazılım Mühendisi",
+    "commands": {
+      "help": "Komutları listele",
+      "whoami": "Biyografi ve rolü göster",
+      "stack": "Yetenekleri göster",
+      "vibes": "Canlı vibe'ları göster",
+      "contact": "İletişim bağlantılarını göster",
+      "clear": "Çıktıyı temizle",
+      "exit": "Terminali kapat"
+    }
+  },
   "og": {
     "alt": "Erbil Nas, Kıdemli Yazılım Mühendisi, erbilnas.com"
   }
