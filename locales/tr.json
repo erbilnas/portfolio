@@ -13,7 +13,8 @@
     "multipleLanguagesSupported": "Çoklu dil desteği mevcuttur",
     "menu": "Menü",
     "openMenu": "Menüyü aç",
-    "closeMenu": "Menüyü kapat"
+    "closeMenu": "Menüyü kapat",
+    "bots": "Botlar"
   },
   "settings": {
     "title": "Ayarlar",
@@ -1071,7 +1072,8 @@
     "copyEmail": "E-postayı kopyala",
     "emailCopied": "E-posta kopyalandı",
     "emailCopyFailed": "E-posta kopyalanamadı",
-    "openTerminal": "Terminali aç"
+    "openTerminal": "Terminali aç",
+    "openBots": "Botlar"
   },
   "terminal": {
     "title": "Terminal",
@@ -1097,5 +1099,133 @@
   },
   "og": {
     "alt": "Erbil Nas, Kıdemli Yazılım Mühendisi, erbilnas.com"
+  },
+  "bots": {
+    "title": "Botlar",
+    "seoTitle": "Botlar · Erbil Nas",
+    "seoDescription": "Tek işe odaklı kişisel yapay zeka asistanlarının kamuya açık mimarisi: yönlendirme, bağımsız inceleme ve insan onayı.",
+    "lead": "Tek işe odaklı asistanlar, bir genelkurmay tarafından yönlendirilir. Geri alınamaz işler insan onayını bekler.",
+    "backHome": "Ana sayfa",
+    "openBots": "Botlar",
+    "filterLabel": "Kategoriye göre süz",
+    "orgLabel": "Organizasyon",
+    "agentsLabel": "Asistanlar",
+    "filters": {
+      "all": "Tümü",
+      "leadership": "Liderlik",
+      "technology": "Teknoloji",
+      "operation": "Operasyon",
+      "finance": "Finans",
+      "shared": "Ortak"
+    },
+    "detail": {
+      "responsibility": "Sorumluluk",
+      "handoff": "Devir",
+      "guardrails": "Koruma kuralları"
+    },
+    "steps": {
+      "request": "İstek",
+      "chiefOfStaff": "Genelkurmay",
+      "softwareEngineer": "Yazılım Mühendisi",
+      "pullRequest": "Pull request",
+      "codeReviewer": "Kod İnceleyici",
+      "humanApproval": "İnsan onayı",
+      "deploy": "Yayın",
+      "specialist": "Uzman asistan",
+      "independentReview": "Bağımsız inceleme",
+      "report": "Rapor",
+      "proposedChange": "Önerilen değişiklik",
+      "draft": "Taslak",
+      "brief": "Özet",
+      "sharedMemory": "Ortak bellek",
+      "auditNotes": "Denetim notları",
+      "efficiencyNotes": "Verim notları",
+      "owner": "Sahip onayı"
+    },
+    "guardrails": {
+      "leastPrivilege": "Her asistan yalnızca işinin gerektirdiği erişimi alır.",
+      "humanInTheLoop": "Birleştirme, yayın, finansal işlem ve diğer geri alınamaz adımlar insan onayını bekler.",
+      "independentReview": "Kod incelemesi, değişikliği yazan asistandan ayrı kalır.",
+      "noSecrets": "Kimlik bilgileri, jetonlar ve özel kayıtlar kamuya açık mimari notlarının dışında tutulur.",
+      "architectureOnly": "Bu sayfa rolleri ve devirleri anlatır. Canlı sistemleri veya özel veriyi açmaz.",
+      "humanRemainsInControl": "Araç yönlendirmesi tavsiye niteliğindedir. Kontrol bir insanda kalır."
+    },
+    "agents": {
+      "owner": {
+        "name": "Erbil Nas",
+        "role": "Sahip",
+        "responsibility": "Birleştirme, yayın ve her türlü finansal veya geri alınamaz işlem için son onay."
+      },
+      "chief-of-staff": {
+        "name": "Genelkurmay",
+        "role": "Yönlendirici ve koordinatör",
+        "responsibility": "İstekleri alır, doğru uzmana yönlendirir ve geri alınamaz işi sahibine yükseltir."
+      },
+      "software-engineer": {
+        "name": "Yazılım Mühendisi",
+        "role": "Uygulama",
+        "responsibility": "Bulut ajanlarıyla kod yazar ve pull request açar. Birleştirmez ve yayınlamaz."
+      },
+      "code-reviewer": {
+        "name": "Kod İnceleyici",
+        "role": "Bağımsız inceleme",
+        "responsibility": "Her pull request'i, değişikliği yazan asistandan ayrı olarak inceler."
+      },
+      "site-reliability-engineer": {
+        "name": "Site Güvenilirlik Mühendisi",
+        "role": "Güvenilirlik",
+        "responsibility": "Çalışma süresi, güvenlik sinyalleri ve bağımlılık sağlığını izler; insan kararı gerekenleri raporlar."
+      },
+      "home-assistant": {
+        "name": "Ev Asistanı",
+        "role": "Ev otomasyonu",
+        "responsibility": "Akıllı ev otomasyonlarını planlar ve değişiklik önerir. Geri alınamaz ev işlemleri onay bekler."
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "Araç yol arkadaşı",
+        "responsibility": "Sürüş ve yol bağlamını yol arkadaşı olarak sunar. Aracın kontrolü bir insanda kalır."
+      },
+      "travel-agency": {
+        "name": "Seyahat Acentesi",
+        "role": "Gezi planı",
+        "responsibility": "Güzergah ve gezi hazırlığı taslağı çıkarır. Rezervasyon ve ücretli değişiklikler insan onayını bekler."
+      },
+      "community-manager": {
+        "name": "Topluluk Yöneticisi",
+        "role": "Sosyal ve içerik",
+        "responsibility": "Sosyal paylaşımlar ve içerik notları taslaklar. Yayın insan onayını bekler."
+      },
+      "family-care": {
+        "name": "Aile Bakımı",
+        "role": "Ev programı",
+        "responsibility": "Aile ve evcil hayvan programlarını düzenlemeye yardım eder. Özel hane ayrıntıları bu sayfada yer almaz."
+      },
+      "game-scout": {
+        "name": "Oyun Gözcüsü",
+        "role": "Oyunlar",
+        "responsibility": "Oyun fırsatlarını ve yaklaşan çıkışları izler, kısa bir özet döner."
+      },
+      "finance-manager": {
+        "name": "Finans Yöneticisi",
+        "role": "Piyasalar",
+        "responsibility": "Portföy ve piyasa bağlamını izler. Her finansal işlem insan onayını bekler."
+      },
+      "persistent-bot-memory": {
+        "name": "Kalıcı Bot Belleği",
+        "role": "Ortak bilgi",
+        "responsibility": "Diğer asistanların okuyabileceği ortak bir bilgi tabanı tutar; özel kayıtları yayınlamaz."
+      },
+      "bot-advisor": {
+        "name": "Bot Danışmanı ve İK",
+        "role": "Ajan tasarımı",
+        "responsibility": "Asistan rollerini, devirleri ve koruma kurallarını denetler; tasarım değişikliklerini insan incelemesine sunar."
+      },
+      "usage-optimizer": {
+        "name": "Kullanım Optimize Edici",
+        "role": "Verim",
+        "responsibility": "Boşa giden kullanımı ve daha ucuz yönlendirmeyi arar; limitleri insan onayına sunar."
+      }
+    }
   }
 }

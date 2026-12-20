@@ -13,7 +13,8 @@
     "multipleLanguagesSupported": "複数言語に対応しています",
     "menu": "メニュー",
     "openMenu": "メニューを開く",
-    "closeMenu": "メニューを閉じる"
+    "closeMenu": "メニューを閉じる",
+    "bots": "ボット"
   },
   "settings": {
     "title": "設定",
@@ -1071,7 +1072,8 @@
     "copyEmail": "メールをコピー",
     "emailCopied": "メールをコピーしました",
     "emailCopyFailed": "メールをコピーできませんでした",
-    "openTerminal": "ターミナルを開く"
+    "openTerminal": "ターミナルを開く",
+    "openBots": "ボット"
   },
   "terminal": {
     "title": "ターミナル",
@@ -1097,5 +1099,133 @@
   },
   "og": {
     "alt": "Erbil Nas、シニアソフトウェアエンジニア、erbilnas.com"
+  },
+  "bots": {
+    "title": "ボット",
+    "seoTitle": "ボット · Erbil Nas",
+    "seoDescription": "単機能の個人向けAIアシスタント群の公開アーキテクチャ。振り分け、独立レビュー、人の承認までを示します。",
+    "lead": "単機能のアシスタントを参謀役が振り分けます。取り消せない作業は人の承認を待ちます。",
+    "backHome": "ホーム",
+    "openBots": "ボット",
+    "filterLabel": "カテゴリで絞り込む",
+    "orgLabel": "組織",
+    "agentsLabel": "アシスタント",
+    "filters": {
+      "all": "すべて",
+      "leadership": "統括",
+      "technology": "技術",
+      "operation": "運用",
+      "finance": "財務",
+      "shared": "共有"
+    },
+    "detail": {
+      "responsibility": "担当",
+      "handoff": "受け渡し",
+      "guardrails": "安全策"
+    },
+    "steps": {
+      "request": "依頼",
+      "chiefOfStaff": "参謀役",
+      "softwareEngineer": "ソフトウェアエンジニア",
+      "pullRequest": "プルリクエスト",
+      "codeReviewer": "コードレビュアー",
+      "humanApproval": "人の承認",
+      "deploy": "デプロイ",
+      "specialist": "担当アシスタント",
+      "independentReview": "独立レビュー",
+      "report": "報告",
+      "proposedChange": "変更案",
+      "draft": "下書き",
+      "brief": "要約",
+      "sharedMemory": "共有メモリ",
+      "auditNotes": "監査メモ",
+      "efficiencyNotes": "効率メモ",
+      "owner": "オーナー承認"
+    },
+    "guardrails": {
+      "leastPrivilege": "各アシスタントは、担当に必要な権限だけを持ちます。",
+      "humanInTheLoop": "マージ、デプロイ、金融操作など取り消せない作業は人の承認を待ちます。",
+      "independentReview": "コードレビューは、変更を書いたアシスタントから独立しています。",
+      "noSecrets": "認証情報、トークン、非公開の記録は公開アーキテクチャに含めません。",
+      "architectureOnly": "このページは役割と受け渡しを説明します。稼働中のシステムや個人データは出しません。",
+      "humanRemainsInControl": "車両の案内は助言にとどまります。操作は人が担います。"
+    },
+    "agents": {
+      "owner": {
+        "name": "Erbil Nas",
+        "role": "オーナー",
+        "responsibility": "マージ、デプロイ、金融および取り消せない操作の最終承認を行います。"
+      },
+      "chief-of-staff": {
+        "name": "参謀役",
+        "role": "振り分けと調整",
+        "responsibility": "依頼を受け取り、適切な担当へ渡し、取り消せない作業はオーナーへ上げます。"
+      },
+      "software-engineer": {
+        "name": "ソフトウェアエンジニア",
+        "role": "実装",
+        "responsibility": "クラウドエージェントでコードを書き、プルリクエストを開きます。マージやデプロイはしません。"
+      },
+      "code-reviewer": {
+        "name": "コードレビュアー",
+        "role": "独立レビュー",
+        "responsibility": "すべてのプルリクエストを、変更を書いたアシスタントとは別にレビューします。"
+      },
+      "site-reliability-engineer": {
+        "name": "サイト信頼性エンジニア",
+        "role": "信頼性",
+        "responsibility": "稼働、セキュリティ信号、依存関係の状態を見守り、人の判断が必要な点を報告します。"
+      },
+      "home-assistant": {
+        "name": "ホームアシスタント",
+        "role": "住宅オートメーション",
+        "responsibility": "スマートホームの自動化を計画し、変更案を出します。取り消せない住宅操作は承認を待ちます。"
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "車両コンパニオン",
+        "responsibility": "運転と移動の文脈を補助として伝えます。車両の操作は人が担います。"
+      },
+      "travel-agency": {
+        "name": "旅行代理",
+        "role": "旅程",
+        "responsibility": "旅程と出発準備の下書きを作ります。予約や有料の変更は人の承認を待ちます。"
+      },
+      "community-manager": {
+        "name": "コミュニティマネージャー",
+        "role": "発信とコンテンツ",
+        "responsibility": "投稿とコンテンツの下書きを作ります。公開は人の承認を待ちます。"
+      },
+      "family-care": {
+        "name": "ファミリーケア",
+        "role": "家庭の予定",
+        "responsibility": "家族とペットの予定づくりを手伝います。家庭の詳細はこのページに出しません。"
+      },
+      "game-scout": {
+        "name": "ゲームスカウト",
+        "role": "ゲーム",
+        "responsibility": "ゲームのセールと発売予定を追い、短い要約を返します。"
+      },
+      "finance-manager": {
+        "name": "ファイナンスマネージャー",
+        "role": "市場",
+        "responsibility": "ポートフォリオと市場の状況を追います。金融操作は人の承認を待ちます。"
+      },
+      "persistent-bot-memory": {
+        "name": "永続ボットメモリ",
+        "role": "共有知識",
+        "responsibility": "他のアシスタントが読める共有知識ベースを保ち、非公開の記録は公開しません。"
+      },
+      "bot-advisor": {
+        "name": "ボットアドバイザーと人事",
+        "role": "エージェント設計",
+        "responsibility": "役割、受け渡し、安全策を監査し、設計変更を人の確認に回します。"
+      },
+      "usage-optimizer": {
+        "name": "利用最適化",
+        "role": "効率",
+        "responsibility": "無駄な利用とより安い振り分けを探し、上限案を人の承認に回します。"
+      }
+    }
   }
 }

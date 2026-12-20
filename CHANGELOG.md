@@ -1,3 +1,10 @@
+# [6.14.0-preview.11](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.10...v6.14.0-preview.11) (2026-12-20)
+
+
+### Features
+
+* **bots:** add interactive /bots AI architecture showcase ([48d10e7](https://github.com/erbilnas/portfolio/commit/48d10e748c9b98137ffa07ab802c90a3fb92e775))
+
 # [6.14.0-preview.10](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.9...v6.14.0-preview.10) (2026-12-20)
 
 

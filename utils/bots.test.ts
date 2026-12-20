@@ -1,0 +1,172 @@
+import { describe, expect, test } from "bun:test";
+import { bots } from "../constants/bots";
+import en from "../locales/en.json";
+import ja from "../locales/ja.json";
+import tr from "../locales/tr.json";
+import {
+  BOT_CATEGORY_IDS,
+  BOT_IDS,
+  GUARDRAIL_IDS,
+  HANDOFF_STEP_IDS,
+} from "../types/bots";
+import {
+  botsInCategory,
+  filterBots,
+  getBotById,
+  isBotFilterId,
+  isBotId,
+  parseBotRouteQuery,
+  resolveSelectedBotId,
+} from "./bots";
+
+const locales = { en, tr, ja } as const;
+
+const PRIVATE_PATTERNS = [
+  /[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i,
+  /\bghp_[A-Za-z0-9]{20,}\b/,
+  /\bsk-[A-Za-z0-9]{16,}\b/,
+  /\bBearer\s+[A-Za-z0-9._-]{12,}\b/i,
+];
+
+describe("bots catalog", () => {
+  test("covers every public bot id exactly once", () => {
+    expect(bots.map((bot) => bot.id)).toEqual([...BOT_IDS]);
+    expect(new Set(bots.map((bot) => bot.id)).size).toBe(BOT_IDS.length);
+  });
+
+  test("assigns every bot to a known category", () => {
+    for (const bot of bots) {
+      expect(BOT_CATEGORY_IDS).toContain(bot.category);
+      expect(bot.handoff.length).toBeGreaterThan(1);
+      expect(bot.guardrails.length).toBeGreaterThan(0);
+      for (const step of bot.handoff) {
+        expect(HANDOFF_STEP_IDS).toContain(step);
+      }
+      for (const guardrail of bot.guardrails) {
+        expect(GUARDRAIL_IDS).toContain(guardrail);
+      }
+    }
+  });
+});
+
+describe("filterBots", () => {
+  test("returns the full catalog for all", () => {
+    expect(filterBots(bots, "all")).toHaveLength(bots.length);
+  });
+
+  test("keeps only the requested category", () => {
+    const technology = filterBots(bots, "technology");
+    expect(technology.map((bot) => bot.id)).toEqual([
+      "software-engineer",
+      "code-reviewer",
+      "site-reliability-engineer",
+      "home-assistant",
+      "tesla-autopilot",
+    ]);
+    expect(technology.every((bot) => bot.category === "technology")).toBe(true);
+  });
+});
+
+describe("getBotById", () => {
+  test("finds a known bot and ignores unknown ids", () => {
+    expect(getBotById(bots, "code-reviewer")?.category).toBe("technology");
+    expect(getBotById(bots, "missing")).toBeUndefined();
+    expect(getBotById(bots, null)).toBeUndefined();
+  });
+});
+
+describe("resolveSelectedBotId", () => {
+  test("keeps the current selection when it stays visible", () => {
+    expect(resolveSelectedBotId(bots, "technology", "code-reviewer")).toBe(
+      "code-reviewer",
+    );
+  });
+
+  test("falls back when the filter hides the current selection", () => {
+    expect(resolveSelectedBotId(bots, "finance", "software-engineer")).toBe(
+      "finance-manager",
+    );
+  });
+
+  test("prefers the chief of staff on the unfiltered catalog", () => {
+    expect(resolveSelectedBotId(bots, "all", null)).toBe("chief-of-staff");
+  });
+});
+
+describe("parseBotRouteQuery", () => {
+  test("reads category and agent query values", () => {
+    expect(parseBotRouteQuery({ category: "technology" })).toEqual({
+      filter: "technology",
+      agent: null,
+    });
+    expect(parseBotRouteQuery({ agent: "software-engineer" })).toEqual({
+      filter: "all",
+      agent: "software-engineer",
+    });
+    expect(parseBotRouteQuery({ category: ["finance"] })).toEqual({
+      filter: "finance",
+      agent: null,
+    });
+    expect(parseBotRouteQuery({ category: "nope", agent: "secret" })).toEqual({
+      filter: "all",
+      agent: null,
+    });
+  });
+});
+
+describe("id guards", () => {
+  test("accepts only known filter and bot ids", () => {
+    expect(isBotFilterId("shared")).toBe(true);
+    expect(isBotFilterId("all")).toBe(true);
+    expect(isBotFilterId("ops")).toBe(false);
+    expect(isBotId("owner")).toBe(true);
+    expect(isBotId("bc-secret")).toBe(false);
+  });
+});
+
+describe("botsInCategory", () => {
+  test("groups leadership as owner then chief of staff", () => {
+    expect(botsInCategory(bots, "leadership").map((bot) => bot.id)).toEqual([
+      "owner",
+      "chief-of-staff",
+    ]);
+  });
+});
+
+describe("public copy", () => {
+  test("localizes every bot, step, and guardrail in en, tr, and ja", () => {
+    for (const [locale, messages] of Object.entries(locales)) {
+      const copy = messages.bots;
+      expect(copy.seoTitle.length).toBeGreaterThan(0);
+      expect(copy.seoDescription.length).toBeGreaterThan(0);
+
+      for (const id of BOT_IDS) {
+        const agent = copy.agents[id];
+        expect(agent?.name, `${locale} ${id} name`).toBeTruthy();
+        expect(agent?.role, `${locale} ${id} role`).toBeTruthy();
+        expect(agent?.responsibility, `${locale} ${id} responsibility`).toBeTruthy();
+      }
+
+      for (const step of HANDOFF_STEP_IDS) {
+        expect(copy.steps[step], `${locale} step ${step}`).toBeTruthy();
+      }
+
+      for (const guardrail of GUARDRAIL_IDS) {
+        expect(copy.guardrails[guardrail], `${locale} guardrail ${guardrail}`).toBeTruthy();
+      }
+    }
+  });
+
+  test("keeps public bot copy free of secrets and private identifiers", () => {
+    const blobs = Object.values(locales).map((messages) =>
+      JSON.stringify(messages.bots),
+    );
+    blobs.push(JSON.stringify(bots));
+
+    for (const blob of blobs) {
+      for (const pattern of PRIVATE_PATTERNS) {
+        expect(blob).not.toMatch(pattern);
+      }
+    }
+  });
+});
