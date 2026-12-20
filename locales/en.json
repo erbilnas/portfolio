@@ -10,7 +10,10 @@
     "vibesLive": "Live",
     "resume": "Resume",
     "settings": "Settings",
-    "multipleLanguagesSupported": "Multiple languages are supported"
+    "multipleLanguagesSupported": "Multiple languages are supported",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "settings": {
     "title": "Settings",
@@ -837,6 +840,7 @@
     "scroll": "Scroll",
     "toSeeMore": "to see more",
     "scrollToSeeMore": "Scroll to see more",
+    "scrollProgress": "Scroll progress",
     "downloadCv": "Download",
     "showResume": "Show Resume",
     "resumePreview": "CV preview. Download available.",

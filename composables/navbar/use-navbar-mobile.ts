@@ -14,6 +14,17 @@ export const useNavbarMobile = () => {
     closeMobileMenu();
   };
 
+  const onKeydown = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && mobileMenuOpen.value) {
+      closeMobileMenu();
+    }
+  };
+
+  let desktopMq: MediaQueryList | null = null;
+  const onDesktopChange = () => {
+    if (desktopMq?.matches) closeMobileMenu();
+  };
+
   // Prevent body scroll when mobile menu is open
   watch(mobileMenuOpen, (isOpen) => {
     if (process.client) {
@@ -25,10 +36,18 @@ export const useNavbarMobile = () => {
     }
   });
 
+  onMounted(() => {
+    window.addEventListener("keydown", onKeydown);
+    desktopMq = window.matchMedia("(min-width: 768px)");
+    desktopMq.addEventListener("change", onDesktopChange);
+  });
+
   // Reset body overflow on unmount
   onUnmounted(() => {
     if (process.client) {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeydown);
+      desktopMq?.removeEventListener("change", onDesktopChange);
     }
   });
 
@@ -39,4 +58,3 @@ export const useNavbarMobile = () => {
     handleNavItemClick,
   };
 };
-

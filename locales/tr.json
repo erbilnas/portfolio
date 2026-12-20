@@ -10,7 +10,10 @@
     "vibesLive": "Canlı",
     "resume": "Özgeçmiş",
     "settings": "Ayarlar",
-    "multipleLanguagesSupported": "Çoklu dil desteği mevcuttur"
+    "multipleLanguagesSupported": "Çoklu dil desteği mevcuttur",
+    "menu": "Menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat"
   },
   "settings": {
     "title": "Ayarlar",
@@ -837,6 +840,7 @@
     "scroll": "Kaydırarak",
     "toSeeMore": "daha fazla görüntüleyebilirsin",
     "scrollToSeeMore": "Kaydırmaya başlayın",
+    "scrollProgress": "Kaydırma ilerlemesi",
     "downloadCv": "İndir",
     "showResume": "Özgeçmişi Görüntüle",
     "resumePreview": "Özgeçmiş önizlemesi. İndirme mevcut.",
