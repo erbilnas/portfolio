@@ -928,6 +928,27 @@
     "error": "書けませんでした。しばらくしてから。",
     "rateLimited": "再記入の前に少し待ってください。"
   },
+  "now": {
+    "title": "いま",
+    "seoTitle": "いま · Erbil Nas",
+    "seoDescription": "イスタンブールの現地時間と、いまの活動。",
+    "location": "サカリヤ / イスタンブール、トルコ",
+    "locationShort": "イスタンブール",
+    "timezone": "イスタンブール時間",
+    "clockPending": "--:--",
+    "openNow": "いまのページを開く",
+    "backHome": "ホーム",
+    "empty": "いま表示できるライブ情報はありません。",
+    "githubMonth": "{month}の貢献 {count}",
+    "githubCommits": "{year}年のコミット {count}",
+    "status": {
+      "listening": "再生中",
+      "playing": "プレイ中",
+      "reading": "読書中",
+      "watching": "最近観た作品",
+      "lastPlayed": "前回の再生"
+    }
+  },
   "footer": {
     "label": "フッター",
     "farewell": "さようなら",

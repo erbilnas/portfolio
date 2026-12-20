@@ -928,6 +928,27 @@
     "error": "İmzalanamadı. Biraz sonra dene.",
     "rateLimited": "Yeniden imzalamadan önce biraz bekle."
   },
+  "now": {
+    "title": "Şimdi",
+    "seoTitle": "Şimdi · Erbil Nas",
+    "seoDescription": "Şu anda ne yaptığım: İstanbul saati ve canlı akışlar.",
+    "location": "Sakarya / İstanbul, Türkiye",
+    "locationShort": "İstanbul",
+    "timezone": "İstanbul saati",
+    "clockPending": "--:--",
+    "openNow": "Şimdi sayfasını aç",
+    "backHome": "Ana sayfa",
+    "empty": "Şu an gösterilecek canlı bir kayıt yok.",
+    "githubMonth": "{month} ayında {count} katkı",
+    "githubCommits": "{year} yılında {count} commit",
+    "status": {
+      "listening": "Dinliyor",
+      "playing": "Oynuyor",
+      "reading": "Okuyor",
+      "watching": "Son izlenen",
+      "lastPlayed": "Son çalınan"
+    }
+  },
   "footer": {
     "label": "Site alt bilgisi",
     "farewell": "Elveda",
