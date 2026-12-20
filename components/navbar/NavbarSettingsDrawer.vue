@@ -21,6 +21,7 @@ interface Props {
   highContrast: boolean;
   languageSwitchToastEnabled: boolean;
   newYearThemeEnabled: boolean;
+  persona: "engineer" | "recruiter" | "player";
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -31,6 +32,7 @@ interface Props {
   onToggleHighContrast: () => void;
   onToggleLanguageSwitchToast: () => void;
   onToggleNewYearTheme: () => void;
+  onSetPersona: (persona: "engineer" | "recruiter" | "player") => void;
   onResetToDefaults: () => void;
 }
 
@@ -97,6 +99,7 @@ const handleReset = async () => {
           :high-contrast="highContrast"
           :language-switch-toast-enabled="languageSwitchToastEnabled"
           :new-year-theme-enabled="newYearThemeEnabled"
+          :persona="persona"
           :on-toggle-cursor="onToggleCursor"
           :on-set-light-theme="onSetLightTheme"
           :on-set-dark-theme="onSetDarkTheme"
@@ -107,6 +110,7 @@ const handleReset = async () => {
           :on-toggle-high-contrast="onToggleHighContrast"
           :on-toggle-language-switch-toast="onToggleLanguageSwitchToast"
           :on-toggle-new-year-theme="onToggleNewYearTheme"
+          :on-set-persona="onSetPersona"
         />
       </div>
 

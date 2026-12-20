@@ -7,13 +7,16 @@ import jaLocale from "~/locales/ja.json";
 import { useWelcomeSpotlight } from "~/composables/welcome";
 import { useSettings } from "~/composables/settings";
 import NowStatusBadge from "~/components/now/NowStatusBadge.vue";
+import PersonaSwitcher from "~/components/persona/PersonaSwitcher.vue";
+import RecruiterSummary from "~/components/persona/RecruiterSummary.vue";
+import PlayerSummary from "~/components/persona/PlayerSummary.vue";
 import IntroductionText from "./IntroductionText.vue";
 import SocialLinks from "./SocialLinks.vue";
 import WelcomeActions from "./WelcomeActions.vue";
 import WelcomeHello from "./WelcomeHello.vue";
 
 const { locale } = useI18n();
-const { reducedMotion } = useSettings();
+const { reducedMotion, persona } = useSettings();
 
 const sectionRef = ref<HTMLElement | null>(null);
 const scrollProgress = ref(0);
@@ -44,6 +47,20 @@ const words = computed(() => {
 
 const motionAllowed = computed(
   () => !reducedMotion.value && !prefersReduced.value,
+);
+
+const isEngineerPersona = computed(() => persona.value === "engineer");
+
+const welcomeSectionClass = computed(() =>
+  isEngineerPersona.value
+    ? "relative min-h-[155dvh] overflow-x-clip"
+    : "relative min-h-dvh overflow-x-clip",
+);
+
+const welcomeHeroClass = computed(() =>
+  isEngineerPersona.value
+    ? "sticky top-0 z-10 mx-auto flex min-h-dvh w-full max-w-4xl flex-col justify-center px-6 py-24 md:py-28"
+    : "relative z-10 mx-auto flex min-h-dvh w-full max-w-4xl flex-col justify-center px-6 py-24 md:py-28",
 );
 
 /** Ease-out progress so scale settles rather than racing linearly. */
@@ -81,7 +98,7 @@ let ticking = false;
 
 const updateScrollProgress = () => {
   const section = sectionRef.value;
-  if (!section || !motionAllowed.value) {
+  if (!section || !motionAllowed.value || !isEngineerPersona.value) {
     scrollProgress.value = 0;
     ticking = false;
     return;
@@ -117,7 +134,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", onScrollOrResize);
 });
 
-watch(motionAllowed, () => {
+watch([motionAllowed, persona], () => {
   updateScrollProgress();
 });
 </script>
@@ -126,11 +143,9 @@ watch(motionAllowed, () => {
   <section
     id="welcome"
     ref="sectionRef"
-    class="relative min-h-[155dvh] overflow-x-clip"
+    :class="welcomeSectionClass"
   >
-    <div
-      class="sticky top-0 z-10 mx-auto flex min-h-dvh w-full max-w-4xl flex-col justify-center px-6 py-24 md:py-28"
-    >
+    <div :class="welcomeHeroClass">
       <div class="flex flex-col items-center text-center">
         <h1
           fetchpriority="high"
@@ -158,9 +173,19 @@ watch(motionAllowed, () => {
             <WelcomeActions />
             <SocialLinks :magnet-enabled="magnetEnabled" />
             <NowStatusBadge />
+            <PersonaSwitcher />
           </div>
         </div>
       </div>
     </div>
+
+    <RecruiterSummary
+      v-if="persona === 'recruiter'"
+      class="relative z-20"
+    />
+    <PlayerSummary
+      v-if="persona === 'player'"
+      class="relative z-20"
+    />
   </section>
 </template>

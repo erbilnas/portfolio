@@ -45,6 +45,8 @@
     "highContrastDescription": "文字のコントラストを上げる",
     "newYearTheme": "新年テーマ",
     "newYearThemeDescription": "あたたかい灯りと雪",
+    "persona": "表示",
+    "personaDescription": "エンジニア、採用担当、プレイヤー",
     "resetToDefaults": "デフォルトに戻す",
     "resetToDefaultsDescription": "設定を初期値に戻す",
     "resetSuccess": "設定をリセットしました",
@@ -83,6 +85,22 @@
       "ゼロとイチをもっとうまく"
     ],
     "letsStart": "いこう"
+  },
+  "persona": {
+    "label": "表示",
+    "engineer": "エンジニア",
+    "recruiter": "採用担当",
+    "player": "プレイヤー",
+    "recruiterSummary": {
+      "title": "経歴の要約",
+      "contact": "連絡",
+      "impactDelivery": "高性能なデリバリープラットフォームのソリューション",
+      "impactPlatforms": "クロスプラットフォームのモバイルおよびWeb開発",
+      "impactArchitecture": "サービス境界をまたぐマイクロフロントエンドアーキテクチャ"
+    },
+    "playerSummary": {
+      "title": "プレイとサイドプロジェクト"
+    }
   },
   "aboutMe": {
     "description": "ゼロとイチで未来を築くことに情熱を注ぐ、常に学び続けるソフトウェアエンジニアです。トルコで生まれ育ち、現在{age}歳です。",
@@ -1043,6 +1061,11 @@
     },
     "toggleTheme": "テーマを切り替え",
     "toggleNewYearTheme": "新年テーマを切り替え",
+    "viewAs": {
+      "engineer": "エンジニアとして表示",
+      "recruiter": "採用担当として表示",
+      "player": "プレイヤーとして表示"
+    },
     "switchLocale": "{language}に切り替え",
     "openResume": "履歴書を開く",
     "copyEmail": "メールをコピー",

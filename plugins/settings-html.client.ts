@@ -33,6 +33,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     } else {
       html.removeAttribute("data-seasonal-theme");
     }
+
+    html.setAttribute("data-persona", settings.persona.value);
   };
 
   // Initial apply
@@ -46,6 +48,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       settings.highContrast,
       settings.reducedMotion,
       settings.newYearThemeEnabled,
+      settings.persona,
     ],
     applyHtmlClasses,
     { deep: true }
@@ -54,6 +57,12 @@ export default defineNuxtPlugin((nuxtApp) => {
   // Hydrate after mount so SSR markup and the first client render stay aligned.
   nuxtApp.hook("app:mounted", () => {
     settings.hydrateNewYearTheme();
+    applyHtmlClasses();
+  });
+
+  // Wait until Nuxt is ready so stored persona cannot change the tree mid-hydration.
+  onNuxtReady(() => {
+    settings.hydratePersona();
     applyHtmlClasses();
   });
 });

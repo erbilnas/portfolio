@@ -10,6 +10,7 @@ export const useNavbarSettings = () => {
   const highContrast = ref(false);
   const languageSwitchToastEnabled = ref(true);
   const newYearThemeEnabled = ref(false);
+  const persona = ref<"engineer" | "recruiter" | "player">("engineer");
 
   // Lazy load settings to avoid initialization order issues
   let settingsComposable: ReturnType<typeof useSettings> | null = null;
@@ -46,6 +47,7 @@ export const useNavbarSettings = () => {
         highContrast.value = settings.highContrast.value;
         languageSwitchToastEnabled.value = settings.languageSwitchToastEnabled.value;
         newYearThemeEnabled.value = settings.newYearThemeEnabled.value;
+        persona.value = settings.persona.value;
 
         toggleCursor = settings.toggleCursor;
         setTheme = settings.setTheme;
@@ -96,6 +98,11 @@ export const useNavbarSettings = () => {
           (newValue) => { newYearThemeEnabled.value = newValue; },
           { immediate: true }
         );
+        watch(
+          settings.persona,
+          (newValue) => { persona.value = newValue; },
+          { immediate: true }
+        );
       } catch (error) {
         console.warn("Settings not ready yet:", error);
       }
@@ -125,6 +132,8 @@ export const useNavbarSettings = () => {
     settingsComposable?.toggleLanguageSwitchToast();
   const handleToggleNewYearTheme = () =>
     settingsComposable?.toggleNewYearTheme();
+  const handleSetPersona = (value: "engineer" | "recruiter" | "player") =>
+    settingsComposable?.setPersona(value);
   const handleResetToDefaults = () => settingsComposable?.resetToDefaults();
 
   return {
@@ -137,6 +146,7 @@ export const useNavbarSettings = () => {
     highContrast,
     languageSwitchToastEnabled,
     newYearThemeEnabled,
+    persona,
     initializeSettings,
     openSettingsDrawer,
     closeSettingsDrawer,
@@ -150,6 +160,7 @@ export const useNavbarSettings = () => {
     handleToggleHighContrast,
     handleToggleLanguageSwitchToast,
     handleToggleNewYearTheme,
+    handleSetPersona,
     handleResetToDefaults,
   };
 };

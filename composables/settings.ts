@@ -1,4 +1,4 @@
-import { useColorMode } from "#imports";
+import { useColorMode, useRoute, useRouter } from "#imports";
 import { ref, watch, computed } from "vue";
 import type { Locale } from "~/types/i18n";
 import {
@@ -7,6 +7,15 @@ import {
   resolveNewYearTheme,
   type NewYearThemeOverride,
 } from "~/utils/new-year-theme";
+import {
+  DEFAULT_PERSONA,
+  PERSONA_QUERY_KEY,
+  PERSONA_STORAGE_KEY,
+  parsePersonaQuery,
+  readStoredPersona,
+  writeStoredPersona,
+  type Persona,
+} from "~/utils/persona";
 
 export type FontSize = "default" | "large" | "xlarge";
 export type FontFamily = "sans" | "serif" | "mono";
@@ -134,6 +143,15 @@ function createSettings() {
   const newYearThemeOverride = ref<NewYearThemeOverride>(DEFAULT_NEW_YEAR_THEME);
   const newYearThemeReady = ref(false);
 
+  const route = useRoute();
+  const router = useRouter();
+  const queryPersona = computed(() =>
+    parsePersonaQuery(route.query[PERSONA_QUERY_KEY]),
+  );
+  // Query is available on SSR; localStorage waits until mount.
+  const persona = ref<Persona>(queryPersona.value ?? DEFAULT_PERSONA);
+  const personaReady = ref(false);
+
   const toggleCursor = () => {
     cursorDisabled.value = !cursorDisabled.value;
   };
@@ -165,6 +183,54 @@ function createSettings() {
   const toggleLanguageSwitchToast = () => {
     languageSwitchToastEnabled.value = !languageSwitchToastEnabled.value;
   };
+
+  const persistPersona = (value: Persona) => {
+    if (!process.client || typeof window === "undefined" || !window.localStorage) {
+      return;
+    }
+    try {
+      writeStoredPersona(window.localStorage, value);
+    } catch (error) {
+      console.warn(
+        `Error writing localStorage key "${PERSONA_STORAGE_KEY}":`,
+        error,
+      );
+    }
+  };
+
+  const syncPersonaQuery = (value: Persona) => {
+    if (!process.client) return;
+    if (parsePersonaQuery(route.query[PERSONA_QUERY_KEY]) === null) return;
+    if (route.query[PERSONA_QUERY_KEY] === value) return;
+    void router.replace({
+      query: { ...route.query, [PERSONA_QUERY_KEY]: value },
+    });
+  };
+
+  const hydratePersona = () => {
+    if (!process.client || typeof window === "undefined") return;
+    if (queryPersona.value) {
+      persona.value = queryPersona.value;
+      persistPersona(queryPersona.value);
+    } else if (window.localStorage) {
+      persona.value = readStoredPersona(window.localStorage);
+    }
+    personaReady.value = true;
+  };
+
+  const setPersona = (value: Persona) => {
+    if (!personaReady.value) hydratePersona();
+    persona.value = value;
+    persistPersona(value);
+    syncPersonaQuery(value);
+  };
+
+  watch(queryPersona, (next) => {
+    if (!next || !personaReady.value) return;
+    if (persona.value === next) return;
+    persona.value = next;
+    persistPersona(next);
+  });
 
   const persistNewYearThemeOverride = (value: NewYearThemeOverride) => {
     if (!process.client || typeof window === "undefined" || !window.localStorage) {
@@ -228,6 +294,13 @@ function createSettings() {
     fontSize.value = DEFAULT_FONT_SIZE;
     fontFamily.value = DEFAULT_FONT_FAMILY;
     highContrast.value = DEFAULT_HIGH_CONTRAST;
+    persona.value = DEFAULT_PERSONA;
+    persistPersona(DEFAULT_PERSONA);
+    if (process.client && parsePersonaQuery(route.query[PERSONA_QUERY_KEY])) {
+      const nextQuery = { ...route.query };
+      delete nextQuery[PERSONA_QUERY_KEY];
+      void router.replace({ query: nextQuery });
+    }
   };
 
   return {
@@ -255,11 +328,25 @@ function createSettings() {
     ),
     hydrateNewYearTheme,
     toggleNewYearTheme,
+    persona: computed(() => persona.value),
+    hydratePersona,
+    setPersona,
     resetToDefaults,
   };
 }
 
 export const useSettings = () => {
+  // Server requests must not share persona/query state through a module singleton.
+  if (import.meta.server) {
+    const nuxtApp = useNuxtApp() as ReturnType<typeof useNuxtApp> & {
+      _portfolioSettings?: ReturnType<typeof createSettings>;
+    };
+    if (!nuxtApp._portfolioSettings) {
+      nuxtApp._portfolioSettings = createSettings();
+    }
+    return nuxtApp._portfolioSettings;
+  }
+
   if (!settingsInstance) {
     settingsInstance = createSettings();
   }

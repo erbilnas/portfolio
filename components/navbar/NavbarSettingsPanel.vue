@@ -15,6 +15,7 @@ interface Props {
   highContrast: boolean;
   languageSwitchToastEnabled: boolean;
   newYearThemeEnabled: boolean;
+  persona: "engineer" | "recruiter" | "player";
   onToggleCursor: () => void;
   onSetLightTheme: () => void;
   onSetDarkTheme: () => void;
@@ -25,6 +26,7 @@ interface Props {
   onToggleHighContrast: () => void;
   onToggleLanguageSwitchToast: () => void;
   onToggleNewYearTheme: () => void;
+  onSetPersona: (persona: "engineer" | "recruiter" | "player") => void;
 }
 
 const props = defineProps<Props>();
@@ -98,6 +100,15 @@ const fontSizeOptions: {
     labelKey: "settings.fontSizeXLarge",
     previewClass: "text-[15px]",
   },
+];
+
+const personaOptions: {
+  value: "engineer" | "recruiter" | "player";
+  labelKey: string;
+}[] = [
+  { value: "engineer", labelKey: "persona.engineer" },
+  { value: "recruiter", labelKey: "persona.recruiter" },
+  { value: "player", labelKey: "persona.player" },
 ];
 
 const fontFamilyOptions: {
@@ -251,6 +262,38 @@ const getSegmentButtonClass = (isActive: boolean, isDisabled?: boolean) =>
     </section>
 
     <section class="flex flex-col gap-5" aria-label="Appearance">
+      <div class="flex flex-col gap-2">
+        <p
+          id="persona-label"
+          class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400"
+        >
+          {{ t("settings.persona") }}
+        </p>
+        <p
+          id="persona-description"
+          class="text-[11px] leading-snug text-neutral-500 dark:text-neutral-400"
+        >
+          {{ t("settings.personaDescription") }}
+        </p>
+        <div
+          :class="segmentTrackClass"
+          role="group"
+          aria-labelledby="persona-label"
+          aria-describedby="persona-description"
+        >
+          <button
+            v-for="opt in personaOptions"
+            :key="opt.value"
+            type="button"
+            :class="getSegmentButtonClass(persona === opt.value)"
+            :aria-pressed="persona === opt.value"
+            @click="onSetPersona(opt.value)"
+          >
+            {{ t(opt.labelKey) }}
+          </button>
+        </div>
+      </div>
+
       <div class="flex flex-col gap-2">
         <p
           id="theme-label"
