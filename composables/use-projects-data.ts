@@ -8,7 +8,10 @@ export const useProjectsData = () => {
   const { t, te } = useI18n();
   const { data, pending, error } = useFetch<
     Project[] | { status: number; message: string }
-  >("/api/github/repos");
+  >("/api/github/repos", {
+    key: "home-github-repos",
+    lazy: true,
+  });
 
   const sponsoredIds = computed(() => {
     const ids = new Set<string>();

@@ -271,7 +271,12 @@ export default defineCachedEventHandler(async (event) => {
     });
 
     if (!graphqlResponse.ok) {
-      throw new Error(`GitHub GraphQL error: ${graphqlResponse.status}`);
+      // GraphQL needs a token. Keep the page quiet and omit contribution
+      // stats rather than failing the whole feed with a 500.
+      return {
+        status: graphqlResponse.status,
+        message: "GitHub service is not available at this time",
+      };
     }
 
     const graphqlData =

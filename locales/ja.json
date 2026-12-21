@@ -975,6 +975,8 @@
     "clockPending": "--:--",
     "openNow": "いまのページを開く",
     "backHome": "ホーム",
+    "backToHome": "ホームに戻る",
+    "live": "ライブ",
     "empty": "いま表示できるライブ情報はありません。",
     "githubMonth": "{month}の貢献 {count}",
     "githubCommits": "{year}年のコミット {count}",

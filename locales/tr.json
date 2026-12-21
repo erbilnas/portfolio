@@ -975,6 +975,8 @@
     "clockPending": "--:--",
     "openNow": "Şimdi sayfasını aç",
     "backHome": "Ana sayfa",
+    "backToHome": "Ana sayfaya dön",
+    "live": "Canlı",
     "empty": "Şu an gösterilecek canlı bir kayıt yok.",
     "githubMonth": "{month} ayında {count} katkı",
     "githubCommits": "{year} yılında {count} commit",
