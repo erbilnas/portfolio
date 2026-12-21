@@ -1,3 +1,15 @@
+# [6.14.0-preview.23](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.22...v6.14.0-preview.23) (2026-12-21)
+
+
+### Bug Fixes
+
+* **weather:** bound visitor place cache and query coords ([cdc42c7](https://github.com/erbilnas/portfolio/commit/cdc42c7c86d1c3e3717bac08e432a976b062404e))
+
+
+### Features
+
+* **ui:** add Say Hi icon, visitor weather, /now visuals, and mobile chart scroll ([a5e2aff](https://github.com/erbilnas/portfolio/commit/a5e2affd01822933ef66374709f65fd04edf24e0))
+
 # [6.14.0-preview.22](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.21...v6.14.0-preview.22) (2026-12-21)
 
 
