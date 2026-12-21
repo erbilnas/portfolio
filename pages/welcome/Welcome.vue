@@ -13,7 +13,7 @@ import SocialLinks from "./SocialLinks.vue";
 import WelcomeActions from "./WelcomeActions.vue";
 import WelcomeHello from "./WelcomeHello.vue";
 
-const { locale, t } = useI18n();
+const { locale } = useI18n();
 const { reducedMotion } = useSettings();
 
 const sectionRef = ref<HTMLElement | null>(null);
@@ -160,12 +160,6 @@ watch(motionAllowed, () => {
             <SocialLinks :magnet-enabled="magnetEnabled" />
             <NowStatusBadge />
             <VisitorWave />
-            <NuxtLink
-              to="/bots"
-              class="text-sm text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-            >
-              {{ t("bots.openBots") }}
-            </NuxtLink>
           </div>
         </div>
       </div>

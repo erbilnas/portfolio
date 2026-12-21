@@ -80,6 +80,7 @@ const sectionCommands = computed<ActionCommand[]>(() => {
     { id: "projects", label: t("nav.projects") },
     { id: "skills", label: t("nav.skills") },
     { id: "experience", label: t("nav.experience") },
+    { id: "ai-team", label: t("nav.aiTeam") },
     { id: "current-vibes", label: t("nav.currentVibes") },
     { id: "guestbook", label: t("nav.guestbook") },
   ];
