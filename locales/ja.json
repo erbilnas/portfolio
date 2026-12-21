@@ -7,6 +7,7 @@
     "projects": "プロジェクト",
     "currentVibes": "現在の活動",
     "guestbook": "芳名録",
+    "aiTeam": "AIチーム",
     "vibesLive": "ライブ",
     "resume": "履歴書",
     "settings": "設定",
@@ -1139,6 +1140,21 @@
     "lead": "単機能のアシスタントを参謀役が振り分けます。取り消せない作業は人の承認を待ちます。",
     "backHome": "ホーム",
     "openBots": "ボット",
+    "home": {
+      "title": "AIチーム",
+      "lead": "オーナー、参謀役、四つの担当クラスタ、ひとつの共有メモリ。",
+      "diagramLabel": "AIチームの構成",
+      "owner": "オーナー",
+      "memory": "共有メモリ",
+      "peers": "つながり",
+      "openAgent": "全体の構成を開く",
+      "clusters": {
+        "management": "マネジメント",
+        "technology": "技術",
+        "finance": "財務",
+        "operation": "運用"
+      }
+    },
     "filterLabel": "カテゴリで絞り込む",
     "orgLabel": "組織",
     "agentsLabel": "アシスタント",
