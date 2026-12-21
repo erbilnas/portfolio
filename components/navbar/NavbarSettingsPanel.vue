@@ -324,15 +324,18 @@ const onTabKeydown = (event: KeyboardEvent) => {
             <span
               class="relative block h-10 overflow-hidden rounded-md"
               :class="opt.previewClass"
+              data-theme-preview
               aria-hidden="true"
             >
               <span
                 class="absolute inset-x-2 top-2 h-1 rounded-full"
                 :class="opt.barClass"
+                data-theme-preview
               />
               <span
                 class="absolute inset-x-2 top-4 h-1 w-2/3 rounded-full opacity-70"
                 :class="opt.barClass"
+                data-theme-preview
               />
             </span>
             <span class="px-0.5 text-[12px] font-medium">{{ t(opt.labelKey) }}</span>

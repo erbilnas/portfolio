@@ -119,6 +119,7 @@ export default defineNuxtConfig({
       ignore: ["**/ui/**"],
     },
   ],
+  css: ["~/assets/css/retro-crt.css"],
   modules: [
     "@nuxt/image",
     "@nuxtjs/tailwindcss",

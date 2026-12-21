@@ -1,3 +1,28 @@
+# [6.14.0-preview.17](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.16...v6.14.0-preview.17) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ui:** keep CRT button fills on the primary pairing ([e0421e7](https://github.com/erbilnas/portfolio/commit/e0421e767341171a116cad20d7f689ac1a9eb606))
+
+
+### Features
+
+* **ui:** extend retro CRT theme across all sections ([254daa4](https://github.com/erbilnas/portfolio/commit/254daa410d0b0a568469a76cfd8209b8f6a230b9))
+
+# [6.14.0-preview.16](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.15...v6.14.0-preview.16) (2026-12-21)
+
+
+### Bug Fixes
+
+* **settings:** share reset defaults and hydrate reset state ([868894d](https://github.com/erbilnas/portfolio/commit/868894d49a5edeb226ac010470a7c11f38e632f3))
+
+
+### Features
+
+* **home:** add AI Team architecture section ([855b44c](https://github.com/erbilnas/portfolio/commit/855b44c6e6bcda6f6733abc1c7330d38c7b9f089))
+* **settings:** regroup drawer controls into three tabs ([7f24fc0](https://github.com/erbilnas/portfolio/commit/7f24fc01c082b8357e0ad4ebd25541b99262a428))
+
 # [6.14.0-preview.15](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.14...v6.14.0-preview.15) (2026-12-21)
 
 # [6.14.0-preview.14](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.13...v6.14.0-preview.14) (2026-12-20)
