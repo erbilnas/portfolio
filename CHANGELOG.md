@@ -1,3 +1,10 @@
+# [6.14.0-preview.21](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.20...v6.14.0-preview.21) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ui:** restore native glass and bottom navbar ([e21cf66](https://github.com/erbilnas/portfolio/commit/e21cf664350b3ac53ae8c7e027cabcefce705a75))
+
 # [6.14.0-preview.20](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.19...v6.14.0-preview.20) (2026-12-21)
 
 
