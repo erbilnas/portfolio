@@ -25,7 +25,6 @@ import {
 import {
   BOT_GRAPH_EDGES,
   BOT_MEMORY_ID,
-  botClusterOf,
   botNeighbors,
   botsInCluster,
   busBranchPath,
@@ -88,12 +87,6 @@ const BOT_ICONS: Record<BotId, typeof UserRound> = {
   "persistent-bot-memory": Database,
   "bot-advisor": ClipboardCheck,
   "usage-optimizer": Gauge,
-};
-
-const nodeTone = (id: BotId) => {
-  if (id === "owner" || id === "chief-of-staff") return "leadership";
-  if (id === BOT_MEMORY_ID) return "shared";
-  return botClusterOf(id) ?? "shared";
 };
 
 const measure = () => {
@@ -322,6 +315,23 @@ const nodeState = (id: BotId) => {
   return "idle";
 };
 
+const nodeDimmed = (id: BotId) => nodeState(id) === "idle";
+
+const clusterRelated = (cluster: BotClusterId) => {
+  if (
+    focusId.value === "owner" ||
+    focusId.value === "chief-of-staff" ||
+    focusId.value === BOT_MEMORY_ID
+  ) {
+    return true;
+  }
+  const members = botsInCluster(cluster);
+  return (
+    members.includes(focusId.value) ||
+    members.some((id) => selectedNeighbors.value.has(id))
+  );
+};
+
 const setHover = (id: BotId | null) => {
   hoveredId.value = id;
 };
@@ -352,8 +362,6 @@ watch(
 const owner = getBotById(bots, "owner");
 const chief = getBotById(bots, "chief-of-staff");
 const memory = getBotById(bots, BOT_MEMORY_ID);
-
-const clusterTone = (cluster: BotClusterId) => cluster;
 
 const nodeClass = (id: BotId) => {
   const state = nodeState(id);
@@ -418,8 +426,9 @@ const nodeClass = (id: BotId) => {
           edge.kind === 'memory' ? 'bot-edge-memory' : edge.kind === 'peer' ? 'bot-edge-peer' : 'bot-edge-command',
           edge.active
             ? 'bot-edge-active stroke-neutral-950 opacity-100 dark:stroke-white'
-            : 'opacity-[0.82]',
+            : 'bot-edge-dim opacity-[0.22]',
         ]"
+        stroke-dasharray="6 5"
         :marker-end="edge.marker ? `url(#${markerId}-${edge.active ? 'arrow-active' : 'arrow'})` : undefined"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -444,8 +453,7 @@ const nodeClass = (id: BotId) => {
         data-anchor="owner"
         data-bot-id="owner"
         class="bot-node bot-node-lead"
-        :class="nodeClass('owner')"
-        :data-tone="nodeTone('owner')"
+        :class="[nodeClass('owner'), nodeDimmed('owner') ? 'bot-node-dim' : '']"
         :aria-pressed="selectedId === 'owner'"
         @click="emit('select', 'owner')"
         @mouseenter="setHover('owner')"
@@ -470,8 +478,7 @@ const nodeClass = (id: BotId) => {
         data-anchor="chief-of-staff"
         data-bot-id="chief-of-staff"
         class="bot-node bot-node-lead"
-        :class="nodeClass('chief-of-staff')"
-        :data-tone="nodeTone('chief-of-staff')"
+        :class="[nodeClass('chief-of-staff'), nodeDimmed('chief-of-staff') ? 'bot-node-dim' : '']"
         :aria-pressed="selectedId === 'chief-of-staff'"
         @click="emit('select', 'chief-of-staff')"
         @mouseenter="setHover('chief-of-staff')"
@@ -499,7 +506,7 @@ const nodeClass = (id: BotId) => {
           <p
             :data-anchor="`cluster:${cluster}`"
             class="bot-cluster-hub bg-neutral-50 text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
-            :data-tone="clusterTone(cluster)"
+            :class="clusterRelated(cluster) ? '' : 'bot-node-dim'"
           >
             {{ t(`bots.home.clusters.${cluster}`) }}
           </p>
@@ -514,8 +521,7 @@ const nodeClass = (id: BotId) => {
                 :data-anchor="member"
                 :data-bot-id="member"
                 class="bot-node w-full"
-                :class="nodeClass(member)"
-                :data-tone="nodeTone(member)"
+                :class="[nodeClass(member), nodeDimmed(member) ? 'bot-node-dim' : '']"
                 :aria-pressed="selectedId === member"
                 @click="emit('select', member)"
                 @mouseenter="setHover(member)"
@@ -544,8 +550,7 @@ const nodeClass = (id: BotId) => {
         :data-anchor="BOT_MEMORY_ID"
         data-bot-id="persistent-bot-memory"
         class="bot-node bot-node-memory"
-        :class="nodeClass(BOT_MEMORY_ID)"
-        :data-tone="nodeTone(BOT_MEMORY_ID)"
+        :class="[nodeClass(BOT_MEMORY_ID), nodeDimmed(BOT_MEMORY_ID) ? 'bot-node-dim' : '']"
         :aria-pressed="selectedId === BOT_MEMORY_ID"
         @click="emit('select', BOT_MEMORY_ID)"
         @mouseenter="setHover(BOT_MEMORY_ID)"
@@ -611,18 +616,20 @@ const nodeClass = (id: BotId) => {
   padding: 0.5rem 0.65rem;
   text-align: left;
   border-radius: 14px;
-  box-shadow: inset 3px 0 0 var(--bot-accent, currentColor);
   transition:
     background-color 140ms ease,
     color 140ms ease,
-    box-shadow 140ms ease;
+    opacity 140ms ease;
 }
 
 .bot-node:focus-visible {
   outline: none;
-  box-shadow:
-    inset 3px 0 0 var(--bot-accent, currentColor),
-    0 0 0 2px #a3a3a3;
+  box-shadow: 0 0 0 2px #a3a3a3;
+}
+
+.bot-node-dim,
+.bot-cluster-hub.bot-node-dim {
+  opacity: 0.34;
 }
 
 .bot-node-lead,
@@ -663,25 +670,6 @@ const nodeClass = (id: BotId) => {
   opacity: 0.82;
 }
 
-.bot-node[data-tone="leadership"] {
-  --bot-accent: #171717;
-}
-.bot-node[data-tone="management"] {
-  --bot-accent: #57534e;
-}
-.bot-node[data-tone="technology"] {
-  --bot-accent: #3f3f46;
-}
-.bot-node[data-tone="finance"] {
-  --bot-accent: #854d0e;
-}
-.bot-node[data-tone="operation"] {
-  --bot-accent: #9a3412;
-}
-.bot-node[data-tone="shared"] {
-  --bot-accent: #44403c;
-}
-
 @keyframes bot-edge-flow {
   to {
     stroke-dashoffset: -46;
@@ -699,7 +687,15 @@ const nodeClass = (id: BotId) => {
 html[data-secret-theme="retro-crt"] .bot-edge,
 html[data-secret-theme="retro-crt"] .bot-edge-pulse {
   stroke: hsl(var(--crt-phosphor));
-  opacity: 0.94;
+}
+
+html[data-secret-theme="retro-crt"] .bot-edge-dim {
+  opacity: 0.28;
+}
+
+html[data-secret-theme="retro-crt"] .bot-edge-active,
+html[data-secret-theme="retro-crt"] .bot-edge-pulse {
+  opacity: 1;
 }
 
 html[data-secret-theme="retro-crt"] .bot-board .fill-neutral-900,
@@ -711,10 +707,6 @@ html[data-secret-theme="retro-crt"] .bot-cluster-hub,
 html[data-secret-theme="retro-crt"] .bot-node {
   color: hsl(var(--foreground));
   background: hsl(var(--card));
-}
-
-html[data-secret-theme="retro-crt"] .bot-node {
-  box-shadow: inset 3px 0 0 hsl(var(--crt-phosphor));
 }
 
 html[data-secret-theme="retro-crt"] .bot-node-role,

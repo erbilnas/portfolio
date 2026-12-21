@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useActiveNavSection } from "#imports";
-import WebglLiquidGlass from "@/components/ui/liquid-glass/WebglLiquidGlass.vue";
+import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
 import {
   Tooltip,
   TooltipContent,
@@ -69,20 +69,16 @@ const itemButtonClass = (item: NavigationItem) =>
   <Transition
     enter-active-class="transition duration-300 ease-out"
     leave-active-class="transition duration-300 ease-in"
-    enter-from-class="-translate-y-[calc(100%+2rem)] opacity-0"
+    enter-from-class="translate-y-[calc(100%+2rem)] opacity-0"
     enter-to-class="translate-y-0 opacity-100"
     leave-from-class="translate-y-0 opacity-100"
-    leave-to-class="-translate-y-[calc(100%+2rem)] opacity-0"
+    leave-to-class="translate-y-[calc(100%+2rem)] opacity-0"
   >
-    <WebglLiquidGlass
-      layout="fixed"
+    <LiquidGlass
       :radius="22"
       :frost="0.1"
       :border="0.05"
-      material="clear"
-      :tint="0.5"
-      :glass-blur="10"
-      container-class="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 z-50 -translate-x-1/2"
+      container-class="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2"
       class="flex h-max w-max items-center rounded-[22px] p-1.5"
     >
       <TooltipProvider :delay-duration="200">
@@ -119,10 +115,7 @@ const itemButtonClass = (item: NavigationItem) =>
               </span>
             </TooltipTrigger>
 
-            <TooltipContent
-              side="bottom"
-              class="max-w-[18rem]"
-            >
+            <TooltipContent class="max-w-[18rem]">
               <div class="flex flex-col gap-2">
                 <p class="text-sm font-medium">{{ item.label }}</p>
                 <Transition
@@ -180,7 +173,7 @@ const itemButtonClass = (item: NavigationItem) =>
               />
             </TooltipTrigger>
 
-            <TooltipContent side="bottom">
+            <TooltipContent>
               <p class="text-sm font-medium">{{ item.label }}</p>
             </TooltipContent>
           </Tooltip>
@@ -197,7 +190,7 @@ const itemButtonClass = (item: NavigationItem) =>
                 aria-hidden="true"
               />
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent>
               <p class="text-sm font-medium">
                 {{ t("commandPalette.open") }}
                 <span class="ml-1 text-neutral-500 dark:text-neutral-400">{{
@@ -208,6 +201,6 @@ const itemButtonClass = (item: NavigationItem) =>
           </Tooltip>
         </nav>
       </TooltipProvider>
-    </WebglLiquidGlass>
+    </LiquidGlass>
   </Transition>
 </template>

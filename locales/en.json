@@ -7,7 +7,7 @@
     "projects": "Projects",
     "currentVibes": "Current Vibes",
     "guestbook": "Guestbook",
-    "aiTeam": "My Team",
+    "aiTeam": "My Agent Team",
     "vibesLive": "Live",
     "resume": "Resume",
     "settings": "Settings",
@@ -15,7 +15,7 @@
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "bots": "My Team"
+    "bots": "My Agent Team"
   },
   "settings": {
     "title": "Settings",
@@ -1091,7 +1091,7 @@
     "emailCopied": "Email copied",
     "emailCopyFailed": "Could not copy email",
     "openTerminal": "Open terminal",
-    "openBots": "My Team"
+    "openBots": "My Agent Team"
   },
   "terminal": {
     "title": "Terminal",
@@ -1143,16 +1143,16 @@
     "alt": "Erbil Nas, Senior Software Engineer, erbilnas.com"
   },
   "bots": {
-    "title": "My Team",
-    "seoTitle": "My Team · Erbil Nas",
+    "title": "My Agent Team",
+    "seoTitle": "My Agent Team · Erbil Nas",
     "seoDescription": "Public architecture of a personal team of single-purpose assistants, with routing, independent review, and human approval.",
     "lead": "Single-purpose assistants, routed by a chief of staff. Irreversible work waits for human approval.",
     "backHome": "Back to Home",
-    "openBots": "My Team",
+    "openBots": "My Agent Team",
     "home": {
-      "title": "My Team",
+      "title": "My Agent Team",
       "lead": "Owner, chief of staff, four specialist clusters, and one shared memory.",
-      "diagramLabel": "My Team architecture",
+      "diagramLabel": "My Agent Team architecture",
       "owner": "Owner",
       "memory": "Shared memory",
       "peers": "Connected",

@@ -7,7 +7,7 @@
     "projects": "プロジェクト",
     "currentVibes": "現在の活動",
     "guestbook": "芳名録",
-    "aiTeam": "マイチーム",
+    "aiTeam": "マイエージェントチーム",
     "vibesLive": "ライブ",
     "resume": "履歴書",
     "settings": "設定",
@@ -15,7 +15,7 @@
     "menu": "メニュー",
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる",
-    "bots": "マイチーム"
+    "bots": "マイエージェントチーム"
   },
   "settings": {
     "title": "設定",
@@ -1091,7 +1091,7 @@
     "emailCopied": "メールをコピーしました",
     "emailCopyFailed": "メールをコピーできませんでした",
     "openTerminal": "ターミナルを開く",
-    "openBots": "マイチーム"
+    "openBots": "マイエージェントチーム"
   },
   "terminal": {
     "title": "ターミナル",
@@ -1143,16 +1143,16 @@
     "alt": "Erbil Nas、シニアソフトウェアエンジニア、erbilnas.com"
   },
   "bots": {
-    "title": "マイチーム",
-    "seoTitle": "マイチーム · Erbil Nas",
+    "title": "マイエージェントチーム",
+    "seoTitle": "マイエージェントチーム · Erbil Nas",
     "seoDescription": "単機能の個人向けアシスタントチームの公開アーキテクチャ。振り分け、独立レビュー、人の承認までを示します。",
     "lead": "単機能のアシスタントを参謀役が振り分けます。取り消せない作業は人の承認を待ちます。",
     "backHome": "ホームに戻る",
-    "openBots": "マイチーム",
+    "openBots": "マイエージェントチーム",
     "home": {
-      "title": "マイチーム",
+      "title": "マイエージェントチーム",
       "lead": "オーナー、参謀役、四つの担当クラスタ、ひとつの共有メモリ。",
-      "diagramLabel": "マイチームの構成",
+      "diagramLabel": "マイエージェントチームの構成",
       "owner": "オーナー",
       "memory": "共有メモリ",
       "peers": "つながり",

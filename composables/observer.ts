@@ -17,7 +17,7 @@ const SEO_SECTION_TO_NAV_ID: Record<string, string> = {
   "About Me": "about-me",
   Skills: "skills",
   Experience: "experience",
-  "My Team": "ai-team",
+  "My Agent Team": "ai-team",
   Projects: "projects",
   "Current Vibes": "current-vibes",
   Guestbook: "guestbook",

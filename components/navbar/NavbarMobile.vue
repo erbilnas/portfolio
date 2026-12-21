@@ -9,7 +9,7 @@ import {
   strokeDashOffset,
 } from "@/utils/rounded-rect-progress";
 import { useCommandPalette } from "@/composables/use-command-palette";
-import { Bot, Menu, Search, X } from "lucide-vue-next";
+import { Menu, Search, X } from "lucide-vue-next";
 import NavbarVibesDockMark from "./NavbarVibesDockMark.vue";
 import NavbarVibesPreviewBlock from "./NavbarVibesPreviewBlock.vue";
 import type { NavigationItem } from "./navbar.types";
@@ -139,7 +139,7 @@ watch(sectionLabel, async () => {
     </Transition>
 
     <div
-      class="fixed left-1/2 top-[max(0.75rem,env(safe-area-inset-top))] z-[60] flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center"
+      class="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-[60] flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center"
     >
       <div
         ref="pillRef"
@@ -230,7 +230,7 @@ watch(sectionLabel, async () => {
       <div
         v-if="mobileMenuOpen"
         id="mobile-nav-menu"
-        class="fixed bottom-0 left-0 right-0 z-50 overflow-hidden rounded-t-3xl rounded-b-none bg-white/95 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-md dark:bg-neutral-950/95"
+        class="fixed bottom-0 left-0 right-0 z-50 overflow-hidden rounded-t-3xl rounded-b-none bg-white/95 pb-[max(5.75rem,calc(env(safe-area-inset-bottom)+4.75rem))] backdrop-blur-md dark:bg-neutral-950/95"
         @click.stop
       >
         <div class="flex justify-center pt-2.5" aria-hidden="true">
@@ -280,21 +280,6 @@ watch(sectionLabel, async () => {
                   compact
                 />
               </span>
-            </button>
-            <button
-              type="button"
-              class="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-left text-neutral-700 transition-colors hover:bg-neutral-950/[0.06] hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:ring-neutral-500"
-              :aria-label="t('nav.bots')"
-              @click.stop="emit('navItemClick', () => navigateTo('/bots'))"
-            >
-              <span class="relative inline-flex size-5 shrink-0 items-center justify-center">
-                <Bot
-                  class="size-[18px]"
-                  :stroke-width="1.75"
-                  aria-hidden="true"
-                />
-              </span>
-              <span class="text-sm font-medium">{{ t("nav.bots") }}</span>
             </button>
             <button
               type="button"
