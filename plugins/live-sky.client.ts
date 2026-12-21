@@ -1,7 +1,7 @@
 import { useAtmosphere } from "~/composables/use-atmosphere";
 import { useSettings } from "~/composables/settings";
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(() => {
   const settings = useSettings();
   const { atmosphere, refreshAtmosphere } = useAtmosphere();
 
@@ -33,7 +33,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     applyLiveSky,
   );
 
-  nuxtApp.hook("app:mounted", () => {
+  // app:mounted can run before page hydration; wait until Nuxt is ready.
+  onNuxtReady(() => {
     settings.hydrateLiveSky();
     void refreshAtmosphere().then(applyLiveSky);
   });

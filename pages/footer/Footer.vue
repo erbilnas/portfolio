@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { useSettings } from "~/composables/settings";
 import Copyright from "./Copyright.vue";
 import UsedTechnologies from "./UsedTechnologies.vue";
 
 const { t, locale } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const sectionRef = ref<HTMLElement | null>(null);
 const scrollProgress = ref(0);

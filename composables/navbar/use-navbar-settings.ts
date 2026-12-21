@@ -39,9 +39,7 @@ export const useNavbarSettings = () => {
       try {
         settingsComposable = useSettings();
         const settings = settingsComposable;
-        settings.hydrateUiSounds();
-        settings.hydrateRetroCrt();
-        settings.hydrateLiveSky();
+        // Prefs hydrate on Nuxt ready; Navbar mount can precede page hydration.
         // Sync initial values
         cursorDisabled.value = settings.cursorDisabled.value;
         syncSetting(

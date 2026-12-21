@@ -14,8 +14,6 @@
 </template>
 
 <script setup lang="ts">
-import { useSettings } from "~/composables/settings";
-
 interface Props {
   words: string[];
   duration?: number;
@@ -29,7 +27,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 defineEmits(["animationStart", "animationComplete"]);
 
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 const prefersReduced = ref(false);
 
 const motionAllowed = computed(

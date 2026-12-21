@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   atmosphereFromOpenMeteo,
+  canShowLiveSkyLine,
   fallbackAtmosphere,
   mapSkyPhase,
   mapWeatherCode,
@@ -140,5 +141,16 @@ describe("resolveAtmosphere", () => {
     });
     expect(snapshot.source).toBe("fallback");
     expect(snapshot.weather).toBe("clear");
+  });
+});
+
+describe("canShowLiveSkyLine", () => {
+  test("stays hidden until the client is ready with sky data", () => {
+    expect(canShowLiveSkyLine(false, true, true)).toBe(false);
+    expect(canShowLiveSkyLine(true, false, true)).toBe(false);
+    expect(canShowLiveSkyLine(true, true, false)).toBe(false);
+    expect(canShowLiveSkyLine(true, true, true)).toBe(true);
+    expect(canShowLiveSkyLine(true, false, true, true)).toBe(true);
+    expect(canShowLiveSkyLine(false, false, true, true)).toBe(false);
   });
 });

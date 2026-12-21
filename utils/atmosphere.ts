@@ -50,6 +50,16 @@ export function isSkyWeather(value: unknown): value is SkyWeather {
   );
 }
 
+/** Sky copy is client-only so SSR markup and the first client render match. */
+export function canShowLiveSkyLine(
+  clientReady: boolean,
+  liveSkyEnabled: boolean,
+  hasSnapshot: boolean,
+  badge = false,
+): boolean {
+  return clientReady && hasSnapshot && (badge || liveSkyEnabled);
+}
+
 export function atmosphereIstanbulHour(date: Date): number {
   return Number.parseInt(ISTANBUL_HOUR.format(date), 10);
 }

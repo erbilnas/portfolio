@@ -1,12 +1,10 @@
 import { useSpring } from "vue-use-spring";
-import { useSettings } from "~/composables/settings";
-
 /**
  * Pointer tilt for Current Vibes cover scenes (TravelGlobe-style spring).
  */
 export function useSceneTilt(options?: { maxDeg?: number }) {
   const maxDeg = options?.maxDeg ?? 10;
-  const { reducedMotion } = useSettings();
+  const reducedMotion = useHydrationSafeReducedMotion();
 
   const spring = useSpring(
     { x: 0, y: 0 },

@@ -4,10 +4,8 @@ import BotDetailPanel from "~/components/bots/BotDetailPanel.vue";
 import { bots } from "~/constants/bots";
 import type { BotId } from "~/types/bots";
 import { botClusterOf, botNeighbors, getBotById } from "~/utils/bots";
-import { useSettings } from "~/composables/settings";
-
 const { t } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const sectionRef = ref<HTMLElement | null>(null);
 useObserver("My Agent Team", sectionRef);

@@ -45,7 +45,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 const prefersReduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 const motionOff = computed(
   () => reducedMotion.value || prefersReduced.value,
