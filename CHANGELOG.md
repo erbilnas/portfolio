@@ -1,3 +1,15 @@
+# [6.14.0-preview.18](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.17...v6.14.0-preview.18) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ui:** address liquid glass review notes ([3031f53](https://github.com/erbilnas/portfolio/commit/3031f53a7ba9b45033acc719141170bc42b8d139))
+
+
+### Features
+
+* **ui:** port liquid glass to selected vue surfaces ([7926c13](https://github.com/erbilnas/portfolio/commit/7926c139bfaaa3fe3b68908d992d9aec5a9d5793))
+
 # [6.14.0-preview.17](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.16...v6.14.0-preview.17) (2026-12-21)
 
 
