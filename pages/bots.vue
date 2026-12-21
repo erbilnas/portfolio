@@ -182,7 +182,7 @@ const clusterCards = computed(() => {
       </div>
 
       <section
-        class="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.8fr)] lg:gap-10"
+        class="mt-12 flex flex-col items-stretch gap-8"
         :aria-label="t('bots.home.diagramLabel')"
       >
         <BotArchitectureBoard
@@ -193,7 +193,7 @@ const clusterCards = computed(() => {
         <div
           v-if="selectedBot"
           ref="detailRef"
-          class="scroll-mt-24 lg:sticky lg:top-24"
+          class="scroll-mt-24 w-full"
         >
           <BotDetailPanel
             :bot="selectedBot"
@@ -219,14 +219,14 @@ const clusterCards = computed(() => {
             :key="bot.id"
             type="button"
             class="bots-card text-left"
-            :class="selectedId === bot.id ? 'bots-card-selected' : ''"
+            :class="selectedId === bot.id ? 'bots-card-selected bg-neutral-950 text-white dark:bg-white dark:text-neutral-950' : 'bg-neutral-50 text-neutral-950 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800'"
             :aria-pressed="selectedId === bot.id"
             :data-bot-id="bot.id"
             @click="selectBot(bot)"
           >
-            <span class="bots-card-kicker">{{ t("bots.filters.leadership") }}</span>
+            <span class="bots-card-kicker text-neutral-600 dark:text-neutral-300">{{ t("bots.filters.leadership") }}</span>
             <span class="bots-card-name">{{ agentName(bot.id) }}</span>
-            <span class="bots-card-role">{{ agentRole(bot.id) }}</span>
+            <span class="bots-card-role text-neutral-600 dark:text-neutral-300">{{ agentRole(bot.id) }}</span>
           </button>
         </div>
 
@@ -244,12 +244,12 @@ const clusterCards = computed(() => {
                 <button
                   type="button"
                   class="bots-card w-full text-left"
-                  :class="selectedId === bot.id ? 'bots-card-selected' : ''"
+                  :class="selectedId === bot.id ? 'bots-card-selected bg-neutral-950 text-white dark:bg-white dark:text-neutral-950' : 'bg-neutral-50 text-neutral-950 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800'"
                   :aria-pressed="selectedId === bot.id"
                   :data-bot-id="bot.id"
                   @click="selectBot(bot)"
                 >
-                  <span class="bots-card-kicker">{{ agentRole(bot.id) }}</span>
+                  <span class="bots-card-kicker text-neutral-600 dark:text-neutral-300">{{ agentRole(bot.id) }}</span>
                   <span class="bots-card-name">{{ agentName(bot.id) }}</span>
                 </button>
               </li>
@@ -261,14 +261,14 @@ const clusterCards = computed(() => {
           v-if="visibleBots.some((bot) => bot.id === BOT_MEMORY_ID)"
           type="button"
           class="bots-card mt-5 w-full text-left sm:max-w-md"
-          :class="selectedId === BOT_MEMORY_ID ? 'bots-card-selected' : ''"
+          :class="selectedId === BOT_MEMORY_ID ? 'bots-card-selected bg-neutral-950 text-white dark:bg-white dark:text-neutral-950' : 'bg-neutral-50 text-neutral-950 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800'"
           :aria-pressed="selectedId === BOT_MEMORY_ID"
           data-bot-id="persistent-bot-memory"
           @click="selectBot(BOT_MEMORY_ID)"
         >
-          <span class="bots-card-kicker">{{ t("bots.home.memory") }}</span>
+          <span class="bots-card-kicker text-neutral-600 dark:text-neutral-300">{{ t("bots.home.memory") }}</span>
           <span class="bots-card-name">{{ agentName(BOT_MEMORY_ID) }}</span>
-          <span class="bots-card-role">{{ agentRole(BOT_MEMORY_ID) }}</span>
+          <span class="bots-card-role text-neutral-600 dark:text-neutral-300">{{ agentRole(BOT_MEMORY_ID) }}</span>
         </button>
       </section>
     </div>
@@ -284,13 +284,7 @@ const clusterCards = computed(() => {
   gap: 0.15rem;
   padding: 0.9rem 1rem;
   border-radius: 16px;
-  background: #f6f6f7;
-  color: #171717;
   transition: background-color 140ms ease, color 140ms ease;
-}
-
-.bots-card:hover {
-  background: #eeeeef;
 }
 
 .bots-card:focus-visible {
@@ -298,14 +292,8 @@ const clusterCards = computed(() => {
   box-shadow: 0 0 0 2px #a3a3a3;
 }
 
-.bots-card-selected {
-  background: #171717;
-  color: #fafafa;
-}
-
 .bots-card-kicker {
   font-size: 12px;
-  color: #525252;
 }
 
 .bots-card-name {
@@ -316,49 +304,27 @@ const clusterCards = computed(() => {
 
 .bots-card-role {
   font-size: 0.86rem;
-  color: #525252;
 }
 
 .bots-card-selected .bots-card-kicker,
 .bots-card-selected .bots-card-role {
-  color: #d4d4d4;
+  color: inherit;
+  opacity: 0.78;
 }
+</style>
 
-:global(.dark) .bots-card {
-  background: #141414;
-  color: #f5f5f5;
-}
-
-:global(.dark) .bots-card:hover {
-  background: #1c1c1c;
-}
-
-:global(.dark) .bots-card-kicker,
-:global(.dark) .bots-card-role {
-  color: #a3a3a3;
-}
-
-:global(.dark) .bots-card-selected {
-  background: #f5f5f5;
-  color: #0a0a0a;
-}
-
-:global(.dark) .bots-card-selected .bots-card-kicker,
-:global(.dark) .bots-card-selected .bots-card-role {
-  color: #404040;
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bots-card {
+<style>
+html[data-secret-theme="retro-crt"] .bots-card {
   background: hsl(var(--card));
   color: hsl(var(--foreground));
 }
 
-:global(html[data-secret-theme="retro-crt"]) .bots-card-kicker,
-:global(html[data-secret-theme="retro-crt"]) .bots-card-role {
+html[data-secret-theme="retro-crt"] .bots-card-kicker,
+html[data-secret-theme="retro-crt"] .bots-card-role {
   color: hsl(var(--muted-foreground));
 }
 
-:global(html[data-secret-theme="retro-crt"]) .bots-card-selected {
+html[data-secret-theme="retro-crt"] .bots-card-selected {
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
 }

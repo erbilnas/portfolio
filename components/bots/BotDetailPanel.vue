@@ -18,7 +18,7 @@ const { t } = useI18n();
 
 <template>
   <aside
-    class="bot-detail w-full text-left"
+    class="bot-detail w-full bg-neutral-50 text-left dark:bg-neutral-900"
     data-bot-detail
     :aria-label="t(`bots.agents.${bot.id}.name`)"
   >
@@ -103,14 +103,11 @@ const { t } = useI18n();
 .bot-detail {
   padding: 1.25rem 1.2rem 1.35rem;
   border-radius: 18px;
-  background: #f6f6f7;
 }
+</style>
 
-:global(.dark) .bot-detail {
-  background: #121212;
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bot-detail {
+<style>
+html[data-secret-theme="retro-crt"] .bot-detail {
   background: hsl(var(--card));
   box-shadow: inset 0 0 0 1px hsl(var(--crt-bezel) / 0.45);
 }

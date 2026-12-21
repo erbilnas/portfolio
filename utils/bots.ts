@@ -200,10 +200,50 @@ export function busPath(
   return `M ${x1} ${y1} L ${x1} ${yBus} L ${x2} ${yBus} L ${x2} ${y2}`;
 }
 
-export function peerRailPath(
-  from: { x: number; y: number; left: number },
-  to: { x: number; y: number; left: number },
+export function busBranchPath(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
 ): string {
+  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} L ${to.x.toFixed(1)} ${from.y.toFixed(1)} L ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+}
+
+export function sideBranchPath(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  sideX: number,
+): string {
+  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${to.y.toFixed(1)} L ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+}
+
+export function sideDropPath(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  busY: number,
+  sideX: number,
+): string {
+  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} L ${from.x.toFixed(1)} ${busY.toFixed(1)} L ${sideX.toFixed(1)} ${busY.toFixed(1)} L ${sideX.toFixed(1)} ${to.y.toFixed(1)} L ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+}
+
+export function sideBusPath(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  sideX: number,
+  busY: number,
+): string {
+  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${busY.toFixed(1)} L ${to.x.toFixed(1)} ${busY.toFixed(1)} L ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+}
+
+export function peerRailPath(
+  from: { x: number; y: number; left: number; right?: number },
+  to: { x: number; y: number; left: number; right?: number },
+  side: "left" | "right" = "left",
+): string {
+  if (side === "right") {
+    const fromRight = from.right ?? from.x;
+    const toRight = to.right ?? to.x;
+    const railX = (Math.max(fromRight, toRight) + 14).toFixed(1);
+    return `M ${fromRight.toFixed(1)} ${from.y.toFixed(1)} L ${railX} ${from.y.toFixed(1)} L ${railX} ${to.y.toFixed(1)} L ${toRight.toFixed(1)} ${to.y.toFixed(1)}`;
+  }
   const railX = (Math.min(from.left, to.left) - 14).toFixed(1);
   return `M ${from.left.toFixed(1)} ${from.y.toFixed(1)} L ${railX} ${from.y.toFixed(1)} L ${railX} ${to.y.toFixed(1)} L ${to.left.toFixed(1)} ${to.y.toFixed(1)}`;
 }

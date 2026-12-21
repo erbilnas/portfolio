@@ -15,7 +15,7 @@
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "bots": "Bots"
+    "bots": "My Team"
   },
   "settings": {
     "title": "Settings",
@@ -1090,7 +1090,7 @@
     "emailCopied": "Email copied",
     "emailCopyFailed": "Could not copy email",
     "openTerminal": "Open terminal",
-    "openBots": "Bots"
+    "openBots": "My Team"
   },
   "terminal": {
     "title": "Terminal",

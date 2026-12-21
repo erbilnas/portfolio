@@ -15,7 +15,7 @@
     "menu": "Menü",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "bots": "Botlar"
+    "bots": "Ekibim"
   },
   "settings": {
     "title": "Ayarlar",
@@ -1090,7 +1090,7 @@
     "emailCopied": "E-posta kopyalandı",
     "emailCopyFailed": "E-posta kopyalanamadı",
     "openTerminal": "Terminali aç",
-    "openBots": "Botlar"
+    "openBots": "Ekibim"
   },
   "terminal": {
     "title": "Terminal",

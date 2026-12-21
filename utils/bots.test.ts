@@ -18,8 +18,12 @@ import {
   botNeighbors,
   botsInCategory,
   botsInCluster,
+  busBranchPath,
   busPath,
   connectorPath,
+  sideBranchPath,
+  sideBusPath,
+  sideDropPath,
   edgeTouchesBot,
   peerRailPath,
   filterBots,
@@ -227,12 +231,31 @@ describe("bot architecture graph", () => {
     expect(busPath({ x: 50, y: 10 }, { x: 90, y: 70 }, 40)).toBe(
       "M 50.0 10.0 L 50.0 40.0 L 90.0 40.0 L 90.0 70.0",
     );
+    expect(busBranchPath({ x: 50, y: 40 }, { x: 90, y: 70 })).toBe(
+      "M 50.0 40.0 L 90.0 40.0 L 90.0 70.0",
+    );
+    expect(sideBranchPath({ x: 50, y: 40 }, { x: 90, y: 70 }, 12)).toBe(
+      "M 50.0 40.0 L 12.0 40.0 L 12.0 70.0 L 90.0 70.0",
+    );
+    expect(sideDropPath({ x: 50, y: 10 }, { x: 90, y: 70 }, 40, 12)).toBe(
+      "M 50.0 10.0 L 50.0 40.0 L 12.0 40.0 L 12.0 70.0 L 90.0 70.0",
+    );
+    expect(sideBusPath({ x: 50, y: 10 }, { x: 90, y: 80 }, 12, 60)).toBe(
+      "M 50.0 10.0 L 12.0 10.0 L 12.0 60.0 L 90.0 60.0 L 90.0 80.0",
+    );
     expect(
       peerRailPath(
         { x: 40, y: 20, left: 24 },
         { x: 40, y: 80, left: 24 },
       ),
     ).toBe("M 24.0 20.0 L 10.0 20.0 L 10.0 80.0 L 24.0 80.0");
+    expect(
+      peerRailPath(
+        { x: 40, y: 20, left: 24, right: 80 },
+        { x: 40, y: 80, left: 24, right: 80 },
+        "right",
+      ),
+    ).toBe("M 80.0 20.0 L 94.0 20.0 L 94.0 80.0 L 80.0 80.0");
     expect(isBotClusterId("management")).toBe(true);
     expect(isBotClusterId("leadership")).toBe(false);
   });
@@ -290,6 +313,8 @@ describe("public copy", () => {
 
   test("renames the public team labels to My Team in English", () => {
     expect(en.nav.aiTeam).toBe("My Team");
+    expect(en.nav.bots).toBe("My Team");
+    expect(en.commandPalette.openBots).toBe("My Team");
     expect(en.bots.home.title).toBe("My Team");
     expect(en.bots.title).toBe("My Team");
     expect(en.bots.backHome).toBe("Back to Home");

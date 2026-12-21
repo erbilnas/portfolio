@@ -15,7 +15,7 @@
     "menu": "メニュー",
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる",
-    "bots": "ボット"
+    "bots": "マイチーム"
   },
   "settings": {
     "title": "設定",
@@ -1090,7 +1090,7 @@
     "emailCopied": "メールをコピーしました",
     "emailCopyFailed": "メールをコピーできませんでした",
     "openTerminal": "ターミナルを開く",
-    "openBots": "ボット"
+    "openBots": "マイチーム"
   },
   "terminal": {
     "title": "ターミナル",

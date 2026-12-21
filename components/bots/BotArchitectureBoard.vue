@@ -28,11 +28,13 @@ import {
   botClusterOf,
   botNeighbors,
   botsInCluster,
-  busPath,
+  busBranchPath,
   connectorPath,
   edgeTouchesBot,
   getBotById,
   peerRailPath,
+  sideBranchPath,
+  sideBusPath,
 } from "~/utils/bots";
 
 const props = defineProps<{
@@ -121,6 +123,7 @@ type DrawnEdge = {
   d: string;
   kind: "command" | "peer" | "memory";
   active: boolean;
+  marker: boolean;
 };
 
 const touchesFocus = (ids: BotId[]) =>
@@ -141,6 +144,7 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
       ),
       kind: "command",
       active: touchesFocus(["owner", "chief-of-staff"]),
+      marker: true,
     });
   }
 
@@ -149,26 +153,51 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
     hub: points[`cluster:${cluster}`],
   })).filter((entry) => entry.hub);
 
+  const hubTops = clusterHubs.map((entry) => entry.hub!.top);
+  const firstRowTop = hubTops.length ? Math.min(...hubTops) : 0;
+  const multiRow =
+    hubTops.length > 0 && Math.max(...hubTops) - firstRowTop > 24;
+
   if (chief && clusterHubs.length > 0) {
-    const busY =
-      chief.bottom +
-      (Math.min(...clusterHubs.map((entry) => entry.hub!.top)) - chief.bottom) *
-        0.48;
+    const busY = chief.bottom + (firstRowTop - chief.bottom) * 0.48;
+    const commandRailX = 12;
+    const branchActive = (cluster: BotClusterId) => {
+      const members = botsInCluster(cluster);
+      return (
+        focusId.value === "chief-of-staff" ||
+        members.includes(focusId.value) ||
+        members.some((id) => selectedNeighbors.value.has(id))
+      );
+    };
+    edges.push({
+      id: "command:chief-of-staff->clusters",
+      d: connectorPath(
+        { x: chief.x, y: chief.bottom },
+        { x: chief.x, y: busY },
+      ),
+      kind: "command",
+      active: clusterHubs.some(({ cluster }) => branchActive(cluster)),
+      marker: false,
+    });
     for (const { cluster, hub } of clusterHubs) {
       if (!hub) continue;
-      const members = botsInCluster(cluster);
+      const onFirstRow = hub.top - firstRowTop <= 24;
       edges.push({
         id: `command:chief-of-staff->${cluster}`,
-        d: busPath(
-          { x: chief.x, y: chief.bottom },
-          { x: hub.x, y: hub.top },
-          busY,
-        ),
+        d:
+          multiRow && !onFirstRow
+            ? sideBranchPath(
+                { x: chief.x, y: busY },
+                { x: hub.x, y: hub.top },
+                commandRailX,
+              )
+            : busBranchPath(
+                { x: chief.x, y: busY },
+                { x: hub.x, y: hub.top },
+              ),
         kind: "command",
-        active:
-          focusId.value === "chief-of-staff" ||
-          members.includes(focusId.value) ||
-          members.some((id) => selectedNeighbors.value.has(id)),
+        active: branchActive(cluster),
+        marker: true,
       });
     }
   }
@@ -191,6 +220,7 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
           focusId.value === member ||
           focusId.value === "chief-of-staff" ||
           selectedNeighbors.value.has(member),
+        marker: true,
       });
       previous = node;
     }
@@ -203,9 +233,10 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
     if (!from || !to) continue;
     edges.push({
       id: edge.id,
-      d: peerRailPath(from, to),
+      d: peerRailPath(from, to, boardSize.value.width < 640 ? "right" : "left"),
       kind: "peer",
       active: edgeTouchesBot(edge, focusId.value),
+      marker: true,
     });
   }
 
@@ -221,25 +252,61 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
     }).filter((entry) => entry.last);
 
     if (lasts.length > 0) {
-      const busY =
-        Math.max(...lasts.map((entry) => entry.last!.bottom)) +
-        (memory.top - Math.max(...lasts.map((entry) => entry.last!.bottom))) *
-          0.46;
+      const lastBottoms = lasts.map((entry) => entry.last!.bottom);
+      const lowestLast = Math.max(...lastBottoms);
+      const busY = lowestLast + (memory.top - lowestLast) * 0.46;
+      const memoryRailX = Math.max(boardSize.value.width - 12, 12);
+      const centerXs: number[] = [];
+      let sharedMemoryActive = false;
       for (const { cluster, members, last } of lasts) {
         if (!last) continue;
+        const needsSideDrop = multiRow;
+        const active =
+          focusId.value === BOT_MEMORY_ID ||
+          members.includes(focusId.value) ||
+          focusId.value === "owner" ||
+          focusId.value === "chief-of-staff";
+        if (!needsSideDrop) {
+          centerXs.push(last.x);
+          if (active) sharedMemoryActive = true;
+        }
         edges.push({
           id: `memory:${cluster}->${BOT_MEMORY_ID}`,
-          d: busPath(
-            { x: last.x, y: last.bottom },
+          d: needsSideDrop
+            ? sideBusPath(
+                { x: last.x, y: last.bottom },
+                { x: memory.x, y: memory.top },
+                memoryRailX,
+                busY,
+              )
+            : connectorPath(
+                { x: last.x, y: last.bottom },
+                { x: last.x, y: busY },
+              ),
+          kind: "memory",
+          active,
+          marker: needsSideDrop,
+        });
+      }
+      if (centerXs.length > 0) {
+        const minX = Math.min(...centerXs, memory.x);
+        const maxX = Math.max(...centerXs, memory.x);
+        edges.push({
+          id: "memory:bus",
+          d: `M ${minX.toFixed(1)} ${busY.toFixed(1)} L ${maxX.toFixed(1)} ${busY.toFixed(1)}`,
+          kind: "memory",
+          active: sharedMemoryActive,
+          marker: false,
+        });
+        edges.push({
+          id: "memory:stem",
+          d: connectorPath(
+            { x: memory.x, y: busY },
             { x: memory.x, y: memory.top },
-            busY,
           ),
           kind: "memory",
-          active:
-            focusId.value === BOT_MEMORY_ID ||
-            members.includes(focusId.value) ||
-            focusId.value === "owner" ||
-            focusId.value === "chief-of-staff",
+          active: sharedMemoryActive,
+          marker: true,
         });
       }
     }
@@ -287,12 +354,23 @@ const chief = getBotById(bots, "chief-of-staff");
 const memory = getBotById(bots, BOT_MEMORY_ID);
 
 const clusterTone = (cluster: BotClusterId) => cluster;
+
+const nodeClass = (id: BotId) => {
+  const state = nodeState(id);
+  if (state === "selected") {
+    return "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950";
+  }
+  if (state === "related" || state === "hovered") {
+    return "bg-neutral-100 text-neutral-950 dark:bg-neutral-800 dark:text-white";
+  }
+  return "bg-neutral-50 text-neutral-950 dark:bg-neutral-900 dark:text-white";
+};
 </script>
 
 <template>
   <div
     ref="boardRef"
-    class="bot-board relative w-full overflow-x-clip px-1 sm:px-2"
+    class="bot-board relative w-full overflow-visible px-7 sm:px-8"
     :aria-label="t('bots.home.diagramLabel')"
   >
     <svg
@@ -310,7 +388,10 @@ const clusterTone = (cluster: BotClusterId) => cluster;
           orient="auto"
           markerUnits="strokeWidth"
         >
-          <path d="M 0.4 0.6 L 7.2 4 L 0.4 7.4 Z" class="bot-edge-arrow" />
+          <path
+            d="M 0.4 0.6 L 7.2 4 L 0.4 7.4 Z"
+            class="fill-neutral-900 dark:fill-neutral-100"
+          />
         </marker>
         <marker
           :id="`${markerId}-arrow-active`"
@@ -321,7 +402,10 @@ const clusterTone = (cluster: BotClusterId) => cluster;
           orient="auto"
           markerUnits="strokeWidth"
         >
-          <path d="M 0.4 0.6 L 7.2 4 L 0.4 7.4 Z" class="bot-edge-arrow-active" />
+          <path
+            d="M 0.4 0.6 L 7.2 4 L 0.4 7.4 Z"
+            class="fill-neutral-950 dark:fill-white"
+          />
         </marker>
       </defs>
       <path
@@ -329,12 +413,14 @@ const clusterTone = (cluster: BotClusterId) => cluster;
         :key="edge.id"
         :d="edge.d"
         fill="none"
-        class="bot-edge"
+        class="bot-edge stroke-neutral-900 dark:stroke-neutral-100"
         :class="[
-          `bot-edge-${edge.kind}`,
-          edge.active ? 'bot-edge-active' : 'bot-edge-idle',
+          edge.kind === 'memory' ? 'bot-edge-memory' : edge.kind === 'peer' ? 'bot-edge-peer' : 'bot-edge-command',
+          edge.active
+            ? 'bot-edge-active stroke-neutral-950 opacity-100 dark:stroke-white'
+            : 'opacity-[0.82]',
         ]"
-        :marker-end="`url(#${markerId}-${edge.active ? 'arrow-active' : 'arrow'})`"
+        :marker-end="edge.marker ? `url(#${markerId}-${edge.active ? 'arrow-active' : 'arrow'})` : undefined"
         stroke-linecap="round"
         stroke-linejoin="round"
         :data-bot-edge="edge.id"
@@ -345,7 +431,7 @@ const clusterTone = (cluster: BotClusterId) => cluster;
         :key="`${edge.id}-pulse`"
         :d="edge.d"
         fill="none"
-        class="bot-edge-pulse"
+        class="bot-edge-pulse stroke-neutral-950 dark:stroke-white"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
@@ -358,7 +444,7 @@ const clusterTone = (cluster: BotClusterId) => cluster;
         data-anchor="owner"
         data-bot-id="owner"
         class="bot-node bot-node-lead"
-        :class="`bot-node-${nodeState('owner')}`"
+        :class="nodeClass('owner')"
         :data-tone="nodeTone('owner')"
         :aria-pressed="selectedId === 'owner'"
         @click="emit('select', 'owner')"
@@ -367,10 +453,14 @@ const clusterTone = (cluster: BotClusterId) => cluster;
         @focus="setHover('owner')"
         @blur="setHover(null)"
       >
-        <component :is="BOT_ICONS.owner" class="bot-node-icon" aria-hidden="true" />
+        <component
+          :is="BOT_ICONS.owner"
+          class="bot-node-icon text-neutral-700 dark:text-neutral-200"
+          aria-hidden="true"
+        />
         <span class="bot-node-copy">
           <span class="bot-node-name">{{ agentName("owner") }}</span>
-          <span class="bot-node-role">{{ t("bots.home.owner") }}</span>
+          <span class="bot-node-role text-neutral-600 dark:text-neutral-300">{{ t("bots.home.owner") }}</span>
         </span>
       </button>
 
@@ -380,7 +470,7 @@ const clusterTone = (cluster: BotClusterId) => cluster;
         data-anchor="chief-of-staff"
         data-bot-id="chief-of-staff"
         class="bot-node bot-node-lead"
-        :class="`bot-node-${nodeState('chief-of-staff')}`"
+        :class="nodeClass('chief-of-staff')"
         :data-tone="nodeTone('chief-of-staff')"
         :aria-pressed="selectedId === 'chief-of-staff'"
         @click="emit('select', 'chief-of-staff')"
@@ -391,16 +481,16 @@ const clusterTone = (cluster: BotClusterId) => cluster;
       >
         <component
           :is="BOT_ICONS['chief-of-staff']"
-          class="bot-node-icon"
+          class="bot-node-icon text-neutral-700 dark:text-neutral-200"
           aria-hidden="true"
         />
         <span class="bot-node-copy">
           <span class="bot-node-name">{{ agentName("chief-of-staff") }}</span>
-          <span class="bot-node-role">{{ agentRole("chief-of-staff") }}</span>
+          <span class="bot-node-role text-neutral-600 dark:text-neutral-300">{{ agentRole("chief-of-staff") }}</span>
         </span>
       </button>
 
-      <div class="grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      <div class="bot-clusters grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         <div
           v-for="cluster in BOT_CLUSTER_IDS"
           :key="cluster"
@@ -408,7 +498,7 @@ const clusterTone = (cluster: BotClusterId) => cluster;
         >
           <p
             :data-anchor="`cluster:${cluster}`"
-            class="bot-cluster-hub"
+            class="bot-cluster-hub bg-neutral-50 text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
             :data-tone="clusterTone(cluster)"
           >
             {{ t(`bots.home.clusters.${cluster}`) }}
@@ -424,7 +514,7 @@ const clusterTone = (cluster: BotClusterId) => cluster;
                 :data-anchor="member"
                 :data-bot-id="member"
                 class="bot-node w-full"
-                :class="`bot-node-${nodeState(member)}`"
+                :class="nodeClass(member)"
                 :data-tone="nodeTone(member)"
                 :aria-pressed="selectedId === member"
                 @click="emit('select', member)"
@@ -435,12 +525,12 @@ const clusterTone = (cluster: BotClusterId) => cluster;
               >
                 <component
                   :is="BOT_ICONS[member]"
-                  class="bot-node-icon"
+                  class="bot-node-icon text-neutral-700 dark:text-neutral-200"
                   aria-hidden="true"
                 />
                 <span class="bot-node-copy">
                   <span class="bot-node-name">{{ agentName(member) }}</span>
-                  <span class="bot-node-role">{{ agentRole(member) }}</span>
+                  <span class="bot-node-role text-neutral-600 dark:text-neutral-300">{{ agentRole(member) }}</span>
                 </span>
               </button>
             </li>
@@ -454,7 +544,7 @@ const clusterTone = (cluster: BotClusterId) => cluster;
         :data-anchor="BOT_MEMORY_ID"
         data-bot-id="persistent-bot-memory"
         class="bot-node bot-node-memory"
-        :class="`bot-node-${nodeState(BOT_MEMORY_ID)}`"
+        :class="nodeClass(BOT_MEMORY_ID)"
         :data-tone="nodeTone(BOT_MEMORY_ID)"
         :aria-pressed="selectedId === BOT_MEMORY_ID"
         @click="emit('select', BOT_MEMORY_ID)"
@@ -465,12 +555,12 @@ const clusterTone = (cluster: BotClusterId) => cluster;
       >
         <component
           :is="BOT_ICONS['persistent-bot-memory']"
-          class="bot-node-icon"
+          class="bot-node-icon text-neutral-700 dark:text-neutral-200"
           aria-hidden="true"
         />
         <span class="bot-node-copy">
           <span class="bot-node-name">{{ agentName(BOT_MEMORY_ID) }}</span>
-          <span class="bot-node-role">{{ t("bots.home.memory") }}</span>
+          <span class="bot-node-role text-neutral-600 dark:text-neutral-300">{{ t("bots.home.memory") }}</span>
         </span>
       </button>
     </div>
@@ -482,80 +572,27 @@ const clusterTone = (cluster: BotClusterId) => cluster;
   overflow: visible;
 }
 
-.bot-edge {
-  stroke: #171717;
+.bot-edge-command {
   stroke-width: 2;
-  opacity: 0.78;
-}
-
-.bot-edge-memory {
-  stroke-width: 2.15;
 }
 
 .bot-edge-peer {
   stroke-width: 1.9;
 }
 
-.bot-edge-idle {
-  opacity: 0.72;
+.bot-edge-memory {
+  stroke-width: 2.15;
 }
 
 .bot-edge-active {
-  stroke: #0a0a0a;
   stroke-width: 2.7;
-  opacity: 1;
-}
-
-.bot-edge-arrow {
-  fill: #171717;
-  opacity: 0.86;
-}
-
-.bot-edge-arrow-active {
-  fill: #0a0a0a;
-  opacity: 1;
 }
 
 .bot-edge-pulse {
-  stroke: #0a0a0a;
   stroke-width: 2.7;
   stroke-dasharray: 7 16;
   opacity: 0.95;
   animation: bot-edge-flow 1.35s linear infinite;
-}
-
-:global(.dark) .bot-edge {
-  stroke: #f5f5f5;
-}
-
-:global(.dark) .bot-edge-active,
-:global(.dark) .bot-edge-pulse {
-  stroke: #ffffff;
-}
-
-:global(.dark) .bot-edge-arrow {
-  fill: #f5f5f5;
-}
-
-:global(.dark) .bot-edge-arrow-active {
-  fill: #ffffff;
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bot-edge,
-:global(html[data-secret-theme="retro-crt"]) .bot-edge-pulse {
-  stroke: hsl(var(--crt-phosphor));
-  opacity: 0.92;
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bot-edge-active {
-  opacity: 1;
-  stroke-width: 2.8;
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bot-edge-arrow,
-:global(html[data-secret-theme="retro-crt"]) .bot-edge-arrow-active {
-  fill: hsl(var(--crt-phosphor));
-  opacity: 1;
 }
 
 .bot-cluster-hub {
@@ -564,21 +601,17 @@ const clusterTone = (cluster: BotClusterId) => cluster;
   border-radius: 999px;
   font-size: 12px;
   letter-spacing: 0.01em;
-  color: #404040;
-  background: #f4f4f5;
 }
 
 .bot-node {
   display: flex;
   min-height: 3.15rem;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.55rem 0.8rem;
+  gap: 0.55rem;
+  padding: 0.5rem 0.65rem;
   text-align: left;
-  color: #171717;
-  background: #f7f7f8;
   border-radius: 14px;
-  box-shadow: inset 3px 0 0 var(--bot-accent, #171717);
+  box-shadow: inset 3px 0 0 var(--bot-accent, currentColor);
   transition:
     background-color 140ms ease,
     color 140ms ease,
@@ -588,7 +621,7 @@ const clusterTone = (cluster: BotClusterId) => cluster;
 .bot-node:focus-visible {
   outline: none;
   box-shadow:
-    inset 3px 0 0 var(--bot-accent, #171717),
+    inset 3px 0 0 var(--bot-accent, currentColor),
     0 0 0 2px #a3a3a3;
 }
 
@@ -602,7 +635,6 @@ const clusterTone = (cluster: BotClusterId) => cluster;
   width: 1.05rem;
   height: 1.05rem;
   flex-shrink: 0;
-  color: #404040;
 }
 
 .bot-node-copy {
@@ -612,121 +644,42 @@ const clusterTone = (cluster: BotClusterId) => cluster;
 }
 
 .bot-node-name {
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   line-height: 1.25;
   letter-spacing: -0.02em;
   font-weight: 600;
+  text-wrap: pretty;
 }
 
 .bot-node-role {
   margin-top: 0.1rem;
   font-size: 0.75rem;
   line-height: 1.3;
-  color: #525252;
 }
 
-.bot-node-idle {
-  color: #262626;
-}
-
-.bot-node-related,
-.bot-node-hovered {
-  background: #eeeeef;
-}
-
-.bot-node-selected {
-  background: #171717;
-  color: #fafafa;
-  box-shadow: inset 3px 0 0 #fafafa;
-}
-
-.bot-node-selected .bot-node-icon,
-.bot-node-selected .bot-node-role {
-  color: #e5e5e5;
+.bot-node[aria-pressed="true"] .bot-node-icon,
+.bot-node[aria-pressed="true"] .bot-node-role {
+  color: inherit;
+  opacity: 0.82;
 }
 
 .bot-node[data-tone="leadership"] {
   --bot-accent: #171717;
 }
-.bot-node[data-tone="management"],
-.bot-cluster-hub[data-tone="management"] {
+.bot-node[data-tone="management"] {
   --bot-accent: #57534e;
 }
-.bot-node[data-tone="technology"],
-.bot-cluster-hub[data-tone="technology"] {
+.bot-node[data-tone="technology"] {
   --bot-accent: #3f3f46;
 }
-.bot-node[data-tone="finance"],
-.bot-cluster-hub[data-tone="finance"] {
+.bot-node[data-tone="finance"] {
   --bot-accent: #854d0e;
 }
-.bot-node[data-tone="operation"],
-.bot-cluster-hub[data-tone="operation"] {
+.bot-node[data-tone="operation"] {
   --bot-accent: #9a3412;
 }
 .bot-node[data-tone="shared"] {
   --bot-accent: #44403c;
-}
-
-:global(.dark) .bot-cluster-hub {
-  color: #d4d4d4;
-  background: #171717;
-}
-
-:global(.dark) .bot-node {
-  color: #f5f5f5;
-  background: #141414;
-}
-
-:global(.dark) .bot-node-icon {
-  color: #d4d4d4;
-}
-
-:global(.dark) .bot-node-role {
-  color: #a3a3a3;
-}
-
-:global(.dark) .bot-node-related,
-:global(.dark) .bot-node-hovered {
-  background: #1c1c1c;
-}
-
-:global(.dark) .bot-node-selected {
-  background: #f5f5f5;
-  color: #0a0a0a;
-  box-shadow: inset 3px 0 0 #0a0a0a;
-}
-
-:global(.dark) .bot-node-selected .bot-node-icon,
-:global(.dark) .bot-node-selected .bot-node-role {
-  color: #404040;
-}
-
-:global(.dark) .bot-node:focus-visible {
-  box-shadow:
-    inset 3px 0 0 var(--bot-accent, #f5f5f5),
-    0 0 0 2px #737373;
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bot-cluster-hub {
-  color: hsl(var(--foreground));
-  background: hsl(var(--muted));
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bot-node {
-  color: hsl(var(--foreground));
-  background: hsl(var(--card));
-  box-shadow: inset 3px 0 0 hsl(var(--crt-phosphor));
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bot-node-role,
-:global(html[data-secret-theme="retro-crt"]) .bot-node-icon {
-  color: hsl(var(--muted-foreground));
-}
-
-:global(html[data-secret-theme="retro-crt"]) .bot-node-selected {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
 }
 
 @keyframes bot-edge-flow {
@@ -739,5 +692,38 @@ const clusterTone = (cluster: BotClusterId) => cluster;
   .bot-edge-pulse {
     animation: none;
   }
+}
+</style>
+
+<style>
+html[data-secret-theme="retro-crt"] .bot-edge,
+html[data-secret-theme="retro-crt"] .bot-edge-pulse {
+  stroke: hsl(var(--crt-phosphor));
+  opacity: 0.94;
+}
+
+html[data-secret-theme="retro-crt"] .bot-board .fill-neutral-900,
+html[data-secret-theme="retro-crt"] .bot-board .fill-neutral-950 {
+  fill: hsl(var(--crt-phosphor));
+}
+
+html[data-secret-theme="retro-crt"] .bot-cluster-hub,
+html[data-secret-theme="retro-crt"] .bot-node {
+  color: hsl(var(--foreground));
+  background: hsl(var(--card));
+}
+
+html[data-secret-theme="retro-crt"] .bot-node {
+  box-shadow: inset 3px 0 0 hsl(var(--crt-phosphor));
+}
+
+html[data-secret-theme="retro-crt"] .bot-node-role,
+html[data-secret-theme="retro-crt"] .bot-node-icon {
+  color: hsl(var(--muted-foreground));
+}
+
+html[data-secret-theme="retro-crt"] .bot-node[aria-pressed="true"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
 }
 </style>

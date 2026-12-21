@@ -36,10 +36,10 @@ const selectBot = (id: BotId) => {
   <section
     id="ai-team"
     ref="sectionRef"
-    class="relative scroll-mt-5 overflow-x-clip"
+    class="relative scroll-mt-5 overflow-visible"
   >
     <div
-      class="flex w-full flex-col items-center gap-10 bg-white px-6 py-24 dark:bg-black md:gap-12 md:px-10 md:py-28"
+      class="flex w-full flex-col items-center gap-10 overflow-visible bg-white px-6 py-24 dark:bg-black md:gap-12 md:px-10 md:py-28"
     >
       <div class="mx-auto max-w-3xl text-center">
         <h2
@@ -55,7 +55,7 @@ const selectBot = (id: BotId) => {
       </div>
 
       <div
-        class="grid w-full max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.75fr)] lg:gap-10"
+        class="flex w-full max-w-6xl flex-col items-stretch gap-8"
       >
         <BotArchitectureBoard
           :selected-id="selectedId"
@@ -65,7 +65,7 @@ const selectBot = (id: BotId) => {
 
         <BotDetailPanel
           v-if="selectedBot"
-          class="lg:sticky lg:top-24"
+          class="mx-auto w-full max-w-3xl"
           :bot="selectedBot"
           :category-label="categoryLabel"
           :neighbors="neighbors"
