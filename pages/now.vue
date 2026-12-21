@@ -202,6 +202,7 @@ const cards = computed<NowFeedCardModel[]>(() => {
         year: activity.year,
       });
     }
+    const ogImage = githubRepoOpenGraphUrl(activity.repoUrl);
     next.push({
       id: "github",
       category: t("currentVibes.tabs.github"),
@@ -209,8 +210,9 @@ const cards = computed<NowFeedCardModel[]>(() => {
       detail,
       href: httpHref(activity.repoUrl),
       image:
-        githubRepoOpenGraphUrl(activity.repoUrl) ||
+        ogImage ||
         githubAvatarUrl(activity.username || github.value?.username),
+      imageFit: ogImage ? "contain" : undefined,
       imageFallback: githubAvatarUrl(
         activity.username || github.value?.username,
       ),
@@ -241,12 +243,7 @@ const statusIsLive = computed(
       <header
         class="flex flex-col items-start gap-3 border-b border-neutral-200 pb-5 dark:border-neutral-800 sm:flex-row sm:items-center"
       >
-        <NuxtLink
-          to="/"
-          class="inline-flex h-11 items-center rounded-full bg-neutral-950 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
-        >
-          {{ t("now.backToHome") }}
-        </NuxtLink>
+        <BackToHomeLink :label="t('now.backToHome')" />
       </header>
 
       <section class="grid gap-8 pt-10 md:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] md:items-end md:gap-12 md:pt-14">

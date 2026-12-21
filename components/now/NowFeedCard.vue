@@ -7,6 +7,7 @@ export interface NowFeedCardModel {
   href?: string;
   image?: string;
   imageFallback?: string;
+  imageFit?: "cover" | "contain";
   progress?: number;
   bars?: { label: string; count: number; ratio: number }[];
   featured?: boolean;
@@ -31,6 +32,15 @@ const showImage = computed(
   () => Boolean(imageSrc.value) && !imageFailed.value,
 );
 
+const containImage = computed(
+  () =>
+    props.card.imageFit === "contain" && imageSrc.value === props.card.image,
+);
+
+const featuredLayout = computed(
+  () => Boolean(props.card.featured) && !containImage.value,
+);
+
 const onImageError = () => {
   const fallback = props.card.imageFallback;
   if (fallback && imageSrc.value !== fallback) {
@@ -48,21 +58,30 @@ const onImageError = () => {
     :target="card.href ? '_blank' : undefined"
     :rel="card.href ? 'noopener noreferrer' : undefined"
     class="group flex min-w-0 flex-col overflow-hidden rounded-[1.35rem] bg-neutral-50 text-neutral-950 dark:bg-neutral-900 dark:text-white"
-    :class="card.featured ? 'md:col-span-2 md:flex-row' : ''"
+    :class="
+      featuredLayout
+        ? 'md:col-span-2 md:flex-row'
+        : card.featured
+          ? 'md:col-span-2'
+          : ''
+    "
   >
     <div
       v-if="showImage"
       class="relative shrink-0 overflow-hidden bg-neutral-200 dark:bg-neutral-800"
       :class="
-        card.featured
-          ? 'aspect-[16/10] md:aspect-auto md:min-h-[17.5rem] md:w-[38%] md:self-stretch'
-          : 'aspect-[16/10]'
+        containImage
+          ? 'aspect-[2/1]'
+          : featuredLayout
+            ? 'aspect-[16/10] md:aspect-auto md:min-h-[17.5rem] md:w-[38%] md:self-stretch'
+            : 'aspect-[16/10]'
       "
     >
       <img
         :src="imageSrc"
         :alt="card.title"
-        class="absolute inset-0 h-full w-full object-cover"
+        class="absolute inset-0 h-full w-full"
+        :class="containImage ? 'object-contain object-center' : 'object-cover'"
         loading="lazy"
         decoding="async"
         referrerpolicy="no-referrer"

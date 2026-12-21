@@ -141,12 +141,10 @@ const clusterCards = computed(() => {
     <div
       class="mx-auto flex w-full max-w-6xl flex-col px-6 pb-40 pt-24 md:px-8 md:pt-28"
     >
-      <NuxtLink
-        to="/"
-        class="mb-8 inline-flex min-h-11 w-fit items-center text-sm text-neutral-700 transition-colors hover:text-neutral-950 dark:text-neutral-200 dark:hover:text-white"
-      >
-        {{ t("bots.backHome") }}
-      </NuxtLink>
+      <BackToHomeLink
+        class="mb-8"
+        :label="t('bots.backHome')"
+      />
 
       <header class="max-w-3xl">
         <h1 class="text-5xl font-semibold tracking-tight md:text-6xl">
