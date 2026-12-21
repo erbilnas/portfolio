@@ -1,3 +1,10 @@
+# [6.14.0-preview.27](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.26...v6.14.0-preview.27) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ui:** polish copy, Experience arrows, Agent Team layout, Settings, and mobile nav ([d76faf5](https://github.com/erbilnas/portfolio/commit/d76faf52c4238543315fb317aa7d0ce30b522b13))
+
 # [6.14.0-preview.26](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.25...v6.14.0-preview.26) (2026-12-21)
 
 
