@@ -65,7 +65,13 @@
     "about": "About",
     "builtWith": "Built with Vue, Nuxt, and Tailwind CSS",
     "version": "Version",
-    "sources": "Sources"
+    "sources": "Sources",
+    "tabAppearance": "Appearance",
+    "tabAtmosphere": "Atmosphere",
+    "tabAccessibility": "Accessibility",
+    "tabAppearanceHint": "Appearance",
+    "tabAtmosphereHint": "Atmosphere and audio",
+    "tabAccessibilityHint": "Accessibility and UX"
   },
   "welcome": {
     "hello": "Hello",
