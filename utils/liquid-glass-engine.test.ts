@@ -72,6 +72,21 @@ describe("detectWebgl2", () => {
     };
     expect(detectWebgl2(doc)).toBe(true);
   });
+
+  test("caches the result for the same document", () => {
+    let calls = 0;
+    const doc = {
+      createElement: () => {
+        calls += 1;
+        return {
+          getContext: (kind: string) => (kind === "webgl2" ? {} : null),
+        } as unknown as HTMLCanvasElement;
+      },
+    };
+    expect(detectWebgl2(doc)).toBe(true);
+    expect(detectWebgl2(doc)).toBe(true);
+    expect(calls).toBe(1);
+  });
 });
 
 describe("reduced motion", () => {

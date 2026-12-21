@@ -14,6 +14,8 @@ export function shouldUseWebglGlass(cap: LiquidGlassCapability): boolean {
   return cap.client && cap.webgl2 && !cap.reducedMotion;
 }
 
+const webgl2Cache = new WeakMap<object, boolean>();
+
 export function detectWebgl2(
   doc: Pick<Document, "createElement"> | undefined = typeof document ===
   "undefined"
@@ -21,15 +23,19 @@ export function detectWebgl2(
     : document,
 ): boolean {
   if (!doc) return false;
+  const cached = webgl2Cache.get(doc);
+  if (cached !== undefined) return cached;
+  let available = false;
   try {
     const canvas = doc.createElement("canvas");
-    if (!("getContext" in canvas) || typeof canvas.getContext !== "function") {
-      return false;
+    if ("getContext" in canvas && typeof canvas.getContext === "function") {
+      available = canvas.getContext("webgl2") !== null;
     }
-    return canvas.getContext("webgl2") !== null;
   } catch {
-    return false;
+    available = false;
   }
+  webgl2Cache.set(doc, available);
+  return available;
 }
 
 export function readPrefersReducedMotion(

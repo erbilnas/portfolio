@@ -14,6 +14,11 @@ export function useLiquidGlass() {
   const ready = ref(false);
   const webgl2 = ref(false);
   const prefersReduced = ref(false);
+  let mq: MediaQueryList | null = null;
+
+  const onMotionChange = () => {
+    prefersReduced.value = mq?.matches ?? false;
+  };
 
   const sync = () => {
     if (!import.meta.client) {
@@ -31,12 +36,13 @@ export function useLiquidGlass() {
 
   onMounted(() => {
     sync();
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => {
-      prefersReduced.value = mq.matches;
-    };
-    mq.addEventListener("change", onChange);
-    onUnmounted(() => mq.removeEventListener("change", onChange));
+    mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    mq.addEventListener("change", onMotionChange);
+  });
+
+  onUnmounted(() => {
+    mq?.removeEventListener("change", onMotionChange);
+    mq = null;
   });
 
   const reduced = computed(() =>

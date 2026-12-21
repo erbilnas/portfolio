@@ -402,9 +402,9 @@
   contain-intrinsic-size: auto none auto 28rem;
 }
 
-/* Liquid glass toasts: opaque enough for WCAG text contrast in both themes. */
-[data-sonner-toast].liquid-glass-toast,
-[data-sonner-toast] {
+/* Liquid glass toasts: blur the page behind the toast. Light fill comes from
+   Sonner.vue (`bg-white/90`); the dark fill is overridden below. */
+[data-sonner-toast].liquid-glass-toast {
   backdrop-filter: blur(16px) saturate(1.15);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
 }
