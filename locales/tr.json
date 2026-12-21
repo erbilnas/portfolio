@@ -7,7 +7,7 @@
     "projects": "Projeler",
     "currentVibes": "Güncel Vibe'lar",
     "guestbook": "Ziyaret defteri",
-    "aiTeam": "YZ Ekibi",
+    "aiTeam": "Ekibim",
     "vibesLive": "Canlı",
     "resume": "Özgeçmiş",
     "settings": "Ayarlar",
@@ -15,7 +15,7 @@
     "menu": "Menü",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "bots": "Botlar"
+    "bots": "Ekibim"
   },
   "settings": {
     "title": "Ayarlar",
@@ -1091,7 +1091,7 @@
     "emailCopied": "E-posta kopyalandı",
     "emailCopyFailed": "E-posta kopyalanamadı",
     "openTerminal": "Terminali aç",
-    "openBots": "Botlar"
+    "openBots": "Ekibim"
   },
   "terminal": {
     "title": "Terminal",
@@ -1143,16 +1143,16 @@
     "alt": "Erbil Nas, Kıdemli Yazılım Mühendisi, erbilnas.com"
   },
   "bots": {
-    "title": "Botlar",
-    "seoTitle": "Botlar · Erbil Nas",
-    "seoDescription": "Tek işe odaklı kişisel yapay zeka asistanlarının kamuya açık mimarisi: yönlendirme, bağımsız inceleme ve insan onayı.",
+    "title": "Ekibim",
+    "seoTitle": "Ekibim · Erbil Nas",
+    "seoDescription": "Tek işe odaklı kişisel asistan ekibinin kamuya açık mimarisi: yönlendirme, bağımsız inceleme ve insan onayı.",
     "lead": "Tek işe odaklı asistanlar, bir genelkurmay tarafından yönlendirilir. Geri alınamaz işler insan onayını bekler.",
-    "backHome": "Ana sayfa",
-    "openBots": "Botlar",
+    "backHome": "Ana sayfaya dön",
+    "openBots": "Ekibim",
     "home": {
-      "title": "YZ Ekibi",
+      "title": "Ekibim",
       "lead": "Sahip, genelkurmay, dört uzman kümesi ve tek ortak bellek.",
-      "diagramLabel": "YZ ekibi mimarisi",
+      "diagramLabel": "Ekibim mimarisi",
       "owner": "Sahip",
       "memory": "Ortak bellek",
       "peers": "Bağlı olanlar",
