@@ -37,6 +37,7 @@ onMounted(() => {
 watch(
   () => props.value,
   () => handle?.sync(true),
+  { flush: "post" },
 );
 
 onUnmounted(() => {

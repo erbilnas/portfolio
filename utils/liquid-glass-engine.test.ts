@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import {
   detectWebgl2,
   isReducedMotionActive,
@@ -115,5 +117,25 @@ describe("reduced motion", () => {
         }) as MediaQueryList,
     };
     expect(readPrefersReducedMotion(win)).toBe(true);
+  });
+});
+
+describe("liquid glass vue hosts", () => {
+  test("webgl host does not force relative over a caller fixed class", () => {
+    const src = readFileSync(
+      resolve(import.meta.dir, "../components/ui/liquid-glass/WebglLiquidGlass.vue"),
+      "utf8",
+    );
+    expect(src).toContain('data-glass-host=""');
+    expect(src).not.toMatch(/layout === 'inline' \? '[^']*relative/);
+    expect(src).not.toMatch(/: 'relative'/);
+  });
+
+  test("tab lens syncs after the selected highlight moves", () => {
+    const src = readFileSync(
+      resolve(import.meta.dir, "../components/ui/liquid-glass/GlassLens.vue"),
+      "utf8",
+    );
+    expect(src).toContain('{ flush: "post" }');
   });
 });
