@@ -1,3 +1,10 @@
+# [6.14.0-preview.25](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.24...v6.14.0-preview.25) (2026-12-21)
+
+
+### Bug Fixes
+
+* **globe:** migrate TravelGlobe to cobe 2.x update API ([f5c2120](https://github.com/erbilnas/portfolio/commit/f5c2120a013d6855a22bff7caeab2eb797e5d7bc))
+
 # [6.14.0-preview.24](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.23...v6.14.0-preview.24) (2026-12-21)
 
 
