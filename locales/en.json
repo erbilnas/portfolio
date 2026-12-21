@@ -7,7 +7,7 @@
     "projects": "Projects",
     "currentVibes": "Current Vibes",
     "guestbook": "Guestbook",
-    "aiTeam": "My Agent Team",
+    "aiTeam": "Team",
     "vibesLive": "Live",
     "resume": "Resume",
     "settings": "Settings",
@@ -15,7 +15,7 @@
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "bots": "My Agent Team"
+    "bots": "Team"
   },
   "settings": {
     "title": "Settings",
@@ -1092,7 +1092,7 @@
     "emailCopied": "Email copied",
     "emailCopyFailed": "Could not copy email",
     "openTerminal": "Open terminal",
-    "openBots": "My Agent Team"
+    "openBots": "Team"
   },
   "terminal": {
     "title": "Terminal",
@@ -1144,16 +1144,16 @@
     "alt": "Erbil Nas, Senior Software Engineer, erbilnas.com"
   },
   "bots": {
-    "title": "My Agent Team",
-    "seoTitle": "My Agent Team · Erbil Nas",
+    "title": "Team",
+    "seoTitle": "Team · Erbil Nas",
     "seoDescription": "Public architecture of a personal team of single-purpose assistants, with routing, independent review, and human approval.",
     "lead": "Single-purpose assistants, routed by a chief of staff. Irreversible work waits for human approval.",
     "backHome": "Back to Home",
-    "openBots": "My Agent Team",
+    "openBots": "Team",
     "home": {
-      "title": "My Agent Team",
+      "title": "Team",
       "lead": "How my personal AI team is organized",
-      "diagramLabel": "My Agent Team architecture",
+      "diagramLabel": "Team architecture",
       "slideToView": "Slide to view",
       "owner": "Owner",
       "memory": "Shared memory",

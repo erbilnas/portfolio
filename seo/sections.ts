@@ -26,8 +26,8 @@ export const sectionMeta: Record<string, SectionMeta> = {
     description:
       "My professional work experience and education history as a Software Engineer.",
   },
-  "My Agent Team": {
-    title: `${SITE_NAME} | My Agent Team`,
+  Team: {
+    title: `${SITE_NAME} | Team`,
     description:
       "Public architecture of a personal team: owner, chief of staff, specialist clusters, and shared memory.",
   },

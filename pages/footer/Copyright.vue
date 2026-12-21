@@ -17,15 +17,6 @@ const year = new Date().getFullYear();
     <span class="text-neutral-300 dark:text-neutral-600" aria-hidden="true"
       >·</span
     >
-    <NuxtLink
-      to="/bots"
-      class="transition-colors hover:text-neutral-950 dark:hover:text-white"
-    >
-      {{ t("bots.openBots") }}
-    </NuxtLink>
-    <span class="text-neutral-300 dark:text-neutral-600" aria-hidden="true"
-      >·</span
-    >
     <Version />
   </p>
 </template>

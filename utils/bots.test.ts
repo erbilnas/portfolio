@@ -361,14 +361,14 @@ describe("public copy", () => {
     }
   });
 
-  test("renames the public team labels to My Agent Team in English", () => {
-    expect(en.nav.aiTeam).toBe("My Agent Team");
-    expect(en.nav.bots).toBe("My Agent Team");
-    expect(en.commandPalette.openBots).toBe("My Agent Team");
-    expect(en.bots.home.title).toBe("My Agent Team");
-    expect(en.bots.title).toBe("My Agent Team");
+  test("renames the public team labels to Team in English", () => {
+    expect(en.nav.aiTeam).toBe("Team");
+    expect(en.nav.bots).toBe("Team");
+    expect(en.commandPalette.openBots).toBe("Team");
+    expect(en.bots.home.title).toBe("Team");
+    expect(en.bots.title).toBe("Team");
     expect(en.bots.backHome).toBe("Back to Home");
-    expect(en.bots.home.diagramLabel).toBe("My Agent Team architecture");
+    expect(en.bots.home.diagramLabel).toBe("Team architecture");
     expect(en.bots.home.lead).toBe("How my personal AI team is organized");
     expect(en.guestbook.description).toBe("Leave a quick note before you go");
     expect(en.bots.home.slideToView).toBe("Slide to view");
@@ -383,6 +383,19 @@ describe("public copy", () => {
     expect(JSON.stringify(locales)).not.toContain("Command palette");
     expect(JSON.stringify(en)).not.toContain("AI Team");
     expect(JSON.stringify(en)).not.toContain('"My Team"');
+    expect(JSON.stringify(en)).not.toContain("My Agent Team");
+    expect(tr.nav.aiTeam).toBe("Ekip");
+    expect(ja.nav.aiTeam).toBe("チーム");
+  });
+
+  test("drops the team link from the footer copyright line", () => {
+    const copyright = readFileSync(
+      new URL("../pages/footer/Copyright.vue", import.meta.url),
+      "utf8",
+    );
+    expect(copyright).toContain('t("footer.copyright.madeWith")');
+    expect(copyright).not.toContain('to="/bots"');
+    expect(copyright).not.toContain("bots.openBots");
   });
 
   test("keeps public bot copy free of secrets and private identifiers", () => {

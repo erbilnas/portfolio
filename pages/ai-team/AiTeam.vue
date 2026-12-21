@@ -5,7 +5,7 @@ const { t } = useI18n();
 const reducedMotion = useHydrationSafeReducedMotion();
 
 const sectionRef = ref<HTMLElement | null>(null);
-useObserver("My Agent Team", sectionRef);
+useObserver("Team", sectionRef);
 
 const selectedId = ref<BotId>("chief-of-staff");
 
