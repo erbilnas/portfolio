@@ -1,0 +1,381 @@
+/*
+ * Retro CRT surface polish. Every rule is gated on the secret-theme attribute
+ * so normal light and dark stay untouched when the theme is off.
+ */
+
+html[data-secret-theme="retro-crt"] body {
+  letter-spacing: 0;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+html[data-secret-theme="retro-crt"][data-live-sky] body,
+html.dark[data-secret-theme="retro-crt"][data-live-sky] body {
+  background-image: none;
+}
+
+html[data-secret-theme="retro-crt"] body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    hsl(var(--crt-scan) / 0.055) 3px
+  );
+}
+
+html.reduce-motion[data-secret-theme="retro-crt"] body::after,
+html[data-secret-theme="retro-crt"] body.reduce-motion::after {
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-secret-theme="retro-crt"] body::after {
+    opacity: 0.7;
+  }
+}
+
+html[data-secret-theme="retro-crt"] ::selection {
+  background: hsl(36 62% 42% / 0.32);
+  color: inherit;
+}
+
+html.dark[data-secret-theme="retro-crt"] ::selection {
+  background: hsl(38 78% 58% / 0.32);
+  color: inherit;
+}
+
+html[data-secret-theme="retro-crt"] :is(h1, h2, h3) {
+  text-shadow: 0 0 14px hsl(var(--crt-glow) / 0.18);
+}
+
+html.dark[data-secret-theme="retro-crt"] :is(h1, h2, h3) {
+  text-shadow: 0 0 16px hsl(var(--crt-glow) / 0.28);
+}
+
+html[data-secret-theme="retro-crt"] :is([role="tab"], [role="tablist"] button) {
+  font-family:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+html[data-secret-theme="retro-crt"] :is(img, video, canvas, picture, svg image) {
+  filter: none;
+}
+
+html[data-secret-theme="retro-crt"] .effect {
+  background: hsl(var(--background) / 0.78);
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--crt-bezel) / 0.55),
+    0 0 18px hsl(var(--crt-glow) / 0.08);
+}
+
+/* Page and card fills that ignore the token background. */
+html[data-secret-theme="retro-crt"]
+  :is(
+    .bg-white,
+    .bg-white\/95,
+    .bg-neutral-50,
+    .bg-gray-100,
+    .bg-neutral-100
+  ):not([data-cursor]) {
+  background-color: hsl(var(--background));
+}
+
+html[data-secret-theme="retro-crt"]
+  :is(.bg-neutral-200, .bg-neutral-300, .bg-neutral-300\/90):not([data-cursor]) {
+  background-color: hsl(var(--muted));
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:bg-black,
+    .dark\:bg-neutral-950,
+    .dark\:bg-neutral-900,
+    .dark\:bg-neutral-800,
+    .dark\:bg-gray-50\/\[\.10\]
+  ):not([data-cursor]) {
+  background-color: hsl(var(--background));
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(.dark\:bg-neutral-950\/70, .dark\:bg-neutral-950\/95, .dark\:bg-black\/60) {
+  background-color: hsl(var(--background) / 0.92);
+}
+
+html[data-secret-theme="retro-crt"] .bg-neutral-950,
+html[data-secret-theme="retro-crt"] .bg-neutral-900,
+html[data-secret-theme="retro-crt"] .bg-gray-900,
+html[data-secret-theme="retro-crt"] .bg-neutral-800 {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+html.dark[data-secret-theme="retro-crt"] .dark\:bg-white,
+html.dark[data-secret-theme="retro-crt"] .dark\:bg-neutral-200,
+html.dark[data-secret-theme="retro-crt"] .dark\:bg-neutral-300 {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+html[data-secret-theme="retro-crt"]
+  :is(
+    .bg-neutral-950\/\[0\.06\],
+    .bg-neutral-950\/\[0\.07\],
+    .bg-neutral-950\/\[0\.08\],
+    .bg-neutral-950\/10,
+    .bg-neutral-900\/\[0\.08\],
+    .hover\:bg-neutral-950\/\[0\.03\]:hover,
+    .hover\:bg-neutral-950\/\[0\.04\]:hover,
+    .hover\:bg-neutral-950\/\[0\.06\]:hover,
+    .hover\:bg-neutral-950\/5:hover,
+    .hover\:bg-neutral-900\/\[0\.14\]:hover,
+    .hover\:bg-gray-950\/\[\.05\]:hover
+  ) {
+  background-color: hsl(var(--crt-phosphor) / 0.12);
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:bg-white\/\[0\.06\],
+    .dark\:bg-white\/\[0\.08\],
+    .dark\:bg-white\/\[0\.12\],
+    .dark\:bg-white\/15,
+    .dark\:hover\:bg-white\/\[0\.04\]:hover,
+    .dark\:hover\:bg-white\/\[0\.06\]:hover,
+    .dark\:hover\:bg-white\/\[0\.08\]:hover,
+    .dark\:hover\:bg-white\/\[0\.1\]:hover,
+    .dark\:hover\:bg-white\/10:hover,
+    .dark\:hover\:bg-white\/25:hover,
+    .dark\:hover\:bg-gray-50\/\[\.15\]:hover,
+    .dark\:hover\:bg-neutral-200:hover
+  ) {
+  background-color: hsl(var(--crt-phosphor) / 0.16);
+}
+
+html[data-secret-theme="retro-crt"] .hover\:bg-neutral-800:hover {
+  background-color: hsl(var(--primary) / 0.88);
+}
+
+/* Type: keep secondary copy at >= 4.5:1 against CRT paper and obsidian. */
+html[data-secret-theme="retro-crt"]
+  :is(
+    .text-black,
+    .text-gray-900,
+    .text-gray-900\/75,
+    .text-neutral-950,
+    .text-neutral-900,
+    .text-neutral-800,
+    .text-gray-700
+  ) {
+  color: hsl(var(--foreground));
+}
+
+html[data-secret-theme="retro-crt"]
+  :is(
+    .text-gray-600,
+    .text-gray-500,
+    .text-neutral-700,
+    .text-neutral-600,
+    .text-neutral-500,
+    .text-neutral-400,
+    .text-neutral-300,
+    .text-gray-300
+  ) {
+  color: hsl(var(--muted-foreground));
+}
+
+html[data-secret-theme="retro-crt"] .text-white {
+  color: hsl(var(--primary-foreground));
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:text-white,
+    .dark\:text-neutral-50,
+    .dark\:text-neutral-100,
+    .dark\:text-neutral-200,
+    .dark\:text-gray-300
+  ) {
+  color: hsl(var(--foreground));
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:text-neutral-300,
+    .dark\:text-neutral-400,
+    .dark\:text-neutral-500,
+    .dark\:text-neutral-600,
+    .dark\:text-gray-400,
+    .dark\:text-gray-500,
+    .dark\:text-gray-600,
+    .dark\:text-white\/40,
+    .dark\:text-white\/55
+  ) {
+  color: hsl(var(--muted-foreground));
+}
+
+html.dark[data-secret-theme="retro-crt"] .dark\:text-neutral-950 {
+  color: hsl(var(--primary-foreground));
+}
+
+html[data-secret-theme="retro-crt"]
+  :is(
+    .hover\:text-neutral-950:hover,
+    .hover\:text-neutral-900:hover,
+    .hover\:text-neutral-800:hover,
+    .hover\:text-neutral-700:hover,
+    .hover\:text-neutral-600:hover
+  ) {
+  color: hsl(var(--foreground));
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:hover\:text-white:hover,
+    .dark\:hover\:text-neutral-100:hover,
+    .dark\:hover\:text-neutral-200:hover,
+    .dark\:hover\:text-neutral-300:hover
+  ) {
+  color: hsl(var(--foreground));
+}
+
+html.dark[data-secret-theme="retro-crt"] .dark\:hover\:text-neutral-950:hover {
+  color: hsl(var(--primary-foreground));
+}
+
+html[data-secret-theme="retro-crt"] .hover\:text-white:hover {
+  color: hsl(var(--primary-foreground));
+}
+
+/* Borders, rings, inputs, focus. */
+html[data-secret-theme="retro-crt"]
+  :is(
+    .border-neutral-200,
+    .border-neutral-200\/60,
+    .border-neutral-200\/70,
+    .border-neutral-200\/80,
+    .border-neutral-950\/10,
+    .border-neutral-950\/55,
+    .border-gray-950\/\[\.1\],
+    .border-white\/\[0\.2\],
+    .ring-neutral-200\/90
+  ):not([data-cursor]) {
+  border-color: hsl(var(--crt-bezel) / 0.7);
+  --tw-ring-color: hsl(var(--crt-bezel) / 0.7);
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:border-white\/10,
+    .dark\:border-white\/15,
+    .dark\:border-white\/20,
+    .dark\:border-white\/40,
+    .dark\:border-gray-50\/\[\.1\],
+    .dark\:ring-white\/15,
+    .dark\:outline-white\/10
+  ):not([data-cursor]) {
+  border-color: hsl(var(--crt-bezel) / 0.75);
+  --tw-ring-color: hsl(var(--crt-bezel) / 0.75);
+}
+
+html[data-secret-theme="retro-crt"]
+  :is(
+    .divide-neutral-200 > :not([hidden]) ~ :not([hidden])
+  ) {
+  border-color: hsl(var(--crt-bezel) / 0.45);
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: hsl(var(--crt-bezel) / 0.45);
+}
+
+html[data-secret-theme="retro-crt"]
+  :is(
+    .focus-visible\:ring-neutral-400:focus-visible,
+    .focus-visible\:ring-neutral-950:focus-visible,
+    .focus-visible\:outline-foreground:focus-visible
+  ) {
+  --tw-ring-color: hsl(var(--ring));
+  outline-color: hsl(var(--ring));
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)),
+    0 0 12px hsl(var(--crt-glow) / 0.28);
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:focus-visible\:ring-neutral-500:focus-visible,
+    .dark\:focus-visible\:ring-white:focus-visible
+  ) {
+  --tw-ring-color: hsl(var(--ring));
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)),
+    0 0 14px hsl(var(--crt-glow) / 0.35);
+}
+
+html[data-secret-theme="retro-crt"] .focus-visible\:ring-offset-white:focus-visible,
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:focus-visible\:ring-offset-black:focus-visible,
+    .dark\:focus-visible\:ring-offset-neutral-950:focus-visible
+  ) {
+  --tw-ring-offset-color: hsl(var(--background));
+}
+
+html[data-secret-theme="retro-crt"]
+  :is(input, textarea, select):not([type="hidden"]) {
+  color: hsl(var(--foreground));
+  caret-color: hsl(var(--crt-phosphor));
+}
+
+html[data-secret-theme="retro-crt"]
+  :is(input, textarea)::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+html[data-secret-theme="retro-crt"] .placeholder\:text-neutral-400::placeholder,
+html.dark[data-secret-theme="retro-crt"]
+  .dark\:placeholder\:text-neutral-500::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Progress tracks and fills used in Current Vibes. */
+html[data-secret-theme="retro-crt"]
+  :is(.bg-neutral-400, .bg-neutral-500, .bg-neutral-700, .bg-neutral-900) {
+  background-color: hsl(var(--crt-phosphor));
+}
+
+html.dark[data-secret-theme="retro-crt"]
+  :is(
+    .dark\:bg-white,
+    .dark\:bg-neutral-300,
+    .dark\:bg-neutral-500,
+    .dark\:bg-neutral-600,
+    .dark\:bg-neutral-700
+  ) {
+  background-color: hsl(var(--crt-phosphor));
+}
+
+html[data-secret-theme="retro-crt"] .bg-neutral-950\/80,
+html[data-secret-theme="retro-crt"] .bg-black\/40,
+html[data-secret-theme="retro-crt"] .bg-black\/80,
+html.dark[data-secret-theme="retro-crt"] .dark\:bg-black\/60 {
+  background-color: hsl(30 20% 4% / 0.72);
+}
+
+html[data-secret-theme="retro-crt"] .from-black\/\[0\.035\] {
+  --tw-gradient-from: hsl(var(--crt-phosphor) / 0.08);
+}
+
+html.dark[data-secret-theme="retro-crt"] .dark\:from-white\/\[0\.05\] {
+  --tw-gradient-from: hsl(var(--crt-phosphor) / 0.1);
+}
+
+html[data-secret-theme="retro-crt"] [data-cursor].bg-white,
+html[data-secret-theme="retro-crt"] [data-cursor].bg-white\/\[0\.02\] {
+  background-color: #fff;
+}

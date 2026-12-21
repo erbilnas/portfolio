@@ -14,7 +14,7 @@
     "test:writing": "node --test server/utils/writing-feed.test.mjs scripts/sync-x-articles.test.mjs",
     "test:youtube-music": "bun server/utils/youtube-music.test.mjs",
     "test:goodreads": "bun test server/utils/goodreads.test.mjs",
-    "test": "node --test server/utils/guestbook-sanitize.test.mjs server/utils/writing-feed.test.mjs scripts/sync-x-articles.test.mjs && bun test server/utils/goodreads.test.mjs server/utils/hltb.test.mjs server/utils/og-image.test.mjs server/utils/wave.test.ts utils/og-origin.test.mjs utils/rounded-rect-progress.test.mjs utils/project-case-study.test.mjs utils/istanbul-clock.test.mjs utils/now-status.test.mjs utils/atmosphere.test.ts utils/command-palette.test.ts utils/terminal.test.ts utils/terminal-quest.test.ts utils/settings-prefs.test.ts utils/ui-sounds.test.ts utils/new-year-theme.test.ts utils/new-year-snow.test.ts utils/sponsored-rail-scroll.test.ts utils/bots.test.ts",
+    "test": "node --test server/utils/guestbook-sanitize.test.mjs server/utils/writing-feed.test.mjs scripts/sync-x-articles.test.mjs && bun test server/utils/goodreads.test.mjs server/utils/hltb.test.mjs server/utils/og-image.test.mjs server/utils/wave.test.ts utils/og-origin.test.mjs utils/rounded-rect-progress.test.mjs utils/project-case-study.test.mjs utils/istanbul-clock.test.mjs utils/now-status.test.mjs utils/atmosphere.test.ts utils/command-palette.test.ts utils/terminal.test.ts utils/terminal-quest.test.ts utils/settings-prefs.test.ts utils/ui-sounds.test.ts utils/new-year-theme.test.ts utils/new-year-snow.test.ts utils/sponsored-rail-scroll.test.ts utils/bots.test.ts utils/retro-crt-css.test.ts",
     "postinstall": "nuxt prepare",
     "release": "semantic-release"
   },
