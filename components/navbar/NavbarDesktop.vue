@@ -8,8 +8,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useNavbarVibesPreview } from "@/composables/navbar";
-import { useSettings } from "@/composables/settings";
+import { useCommandPalette } from "@/composables/use-command-palette";
 import { cn } from "@/lib/utils";
+import { Search } from "lucide-vue-next";
 import NavbarVibesDockMark from "./NavbarVibesDockMark.vue";
 import NavbarVibesPreviewBlock from "./NavbarVibesPreviewBlock.vue";
 import type { NavigationItem } from "./navbar.types";
@@ -21,8 +22,16 @@ interface Props {
 const props = defineProps<Props>();
 
 const { preview: vibesPreview } = useNavbarVibesPreview();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
+const { openCommandPalette } = useCommandPalette();
+const { t } = useI18n();
 const activeNavSection = useActiveNavSection();
+const paletteShortcut = ref("Ctrl+K");
+
+onMounted(() => {
+  const mac = /Mac|iPhone|iPad|iPod/.test(navigator.platform);
+  paletteShortcut.value = mac ? "⌘K" : "Ctrl+K";
+});
 
 const UTILITY_IDS = new Set(["resume", "settings"]);
 
@@ -165,6 +174,28 @@ const itemButtonClass = (item: NavigationItem) =>
 
             <TooltipContent>
               <p class="text-sm font-medium">{{ item.label }}</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger
+              :class="itemButtonClass({ label: t('commandPalette.open') })"
+              :aria-label="t('commandPalette.open')"
+              @click="openCommandPalette"
+            >
+              <Search
+                class="size-[18px]"
+                :stroke-width="1.75"
+                aria-hidden="true"
+              />
+            </TooltipTrigger>
+            <TooltipContent>
+              <p class="text-sm font-medium">
+                {{ t("commandPalette.open") }}
+                <span class="ml-1 text-neutral-500 dark:text-neutral-400">{{
+                  paletteShortcut
+                }}</span>
+              </p>
             </TooltipContent>
           </Tooltip>
         </nav>

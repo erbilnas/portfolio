@@ -7,10 +7,15 @@
     "projects": "Projeler",
     "currentVibes": "Güncel Vibe'lar",
     "guestbook": "Ziyaret defteri",
+    "aiTeam": "Ekip",
     "vibesLive": "Canlı",
     "resume": "Özgeçmiş",
     "settings": "Ayarlar",
-    "multipleLanguagesSupported": "Çoklu dil desteği mevcuttur"
+    "multipleLanguagesSupported": "Çoklu dil desteği mevcuttur",
+    "menu": "Menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "bots": "Ekip"
   },
   "settings": {
     "title": "Ayarlar",
@@ -40,6 +45,16 @@
     "fontMono": "Mono",
     "highContrast": "Yüksek Kontrast",
     "highContrastDescription": "Daha güçlü metin kontrastı",
+    "newYearTheme": "Yılbaşı teması",
+    "newYearThemeDescription": "Sıcak ışıklar ve kar",
+    "uiSounds": "Arayüz sesleri",
+    "uiSoundsDescription": "Yumuşak tıklar ve kısa ezgiler",
+    "retroCrtTheme": "Retro CRT teması",
+    "retroCrtThemeDescription": "Fosfor tonu ve tarama çizgileri",
+    "liveSky": "Canlı gökyüzü",
+    "liveSkyDescription": "Sayfayı İstanbul saati ve havaya göre boya",
+    "liveSkyOn": "Açık",
+    "liveSkyOff": "Kapalı",
     "resetToDefaults": "Varsayılana Sıfırla",
     "resetToDefaultsDescription": "Varsayılan ayarlara dön",
     "resetSuccess": "Ayarlar başarıyla sıfırlandı",
@@ -51,14 +66,21 @@
     "about": "Hakkında",
     "builtWith": "Vue, Nuxt ve Tailwind CSS ile geliştirildi",
     "version": "Sürüm",
-    "sources": "Kaynaklar"
+    "sources": "Kaynaklar",
+    "tabAppearance": "Görünüm",
+    "tabAtmosphere": "Atmosfer",
+    "tabAccessibility": "Erişilebilirlik",
+    "tabAppearanceHint": "Görünüm",
+    "tabAtmosphereHint": "Atmosfer ve ses",
+    "tabAccessibilityHint": "Erişilebilirlik ve kullanım"
   },
   "welcome": {
     "hello": "Merhaba",
     "introduction": "Ben {name}.",
     "name": "Erbil",
     "socialMore": "Daha fazla",
-    "actionsLabel": "Özgeçmiş ve siteler",
+    "actionsLabel": "Özgeçmiş ve selam",
+    "sitesLabel": "Skills ve Scripts",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
     "sitesSkillsMark": "AI",
@@ -94,8 +116,28 @@
     "openSource": "Açık kaynak",
     "visit": "Ziyaret Et",
     "viewSource": "Kaynağı Görüntüle",
-    "visitTitle": "{name} - Canlı Demo'yu Ziyaret Et",
+    "visitTitle": "{name} sitesini ziyaret et",
     "githubTitle": "{name} kaynak kodunu GitHub'da görüntüle",
+    "caseStudy": {
+      "title": "Vaka çalışması",
+      "description": "Katalog ve GitHub kaynaklı proje ayrıntıları.",
+      "open": "Ayrıntılar",
+      "openLabel": "{name} vaka çalışmasını aç",
+      "highlights": "Notlar",
+      "language": "Dil",
+      "topics": "Konular",
+      "stack": "Yığın",
+      "homepage": "Site",
+      "problem": "Problem",
+      "outcome": "Sonuç",
+      "year": "Yıl",
+      "stars": "Yıldız",
+      "forks": "Fork",
+      "updated": "Güncelleme",
+      "viewGithub": "GitHub'da görüntüle",
+      "visit": "Ziyaret Et",
+      "noDescription": "Açıklama yok."
+    },
     "apps": {
       "scripts": {
         "name": "Scripts",
@@ -837,6 +879,7 @@
     "scroll": "Kaydırarak",
     "toSeeMore": "daha fazla görüntüleyebilirsin",
     "scrollToSeeMore": "Kaydırmaya başlayın",
+    "scrollProgress": "Kaydırma ilerlemesi",
     "downloadCv": "İndir",
     "showResume": "Özgeçmişi Görüntüle",
     "resumePreview": "Özgeçmiş önizlemesi. İndirme mevcut.",
@@ -913,7 +956,7 @@
   },
   "guestbook": {
     "title": "Ziyaret defteri",
-    "description": "Kısa bir not, adın, sonra yayımlarım. Konu yok.",
+    "description": "Gitmeden önce kısa bir not bırak",
     "notes": "İmzalar",
     "sign": "İmzala",
     "empty": "Henüz not yok. İlki senin olabilir.",
@@ -923,6 +966,49 @@
     "pending": "İnceleme için bekliyor. Onaylayınca görünür.",
     "error": "İmzalanamadı. Biraz sonra dene.",
     "rateLimited": "Yeniden imzalamadan önce biraz bekle."
+  },
+  "wave": {
+    "action": "Selam ver",
+    "sent": "Selam gitti",
+    "rateLimited": "Zaten selam verdin. Biraz sonra dene.",
+    "error": "Selam gidemedi. Biraz sonra dene."
+  },
+  "now": {
+    "title": "Şimdi",
+    "seoTitle": "Şimdi · Erbil Nas",
+    "seoDescription": "Şu anda ne yaptığım: İstanbul saati ve canlı akışlar.",
+    "location": "Sakarya / İstanbul, Türkiye",
+    "locationShort": "İstanbul",
+    "timezone": "İstanbul saati",
+    "clockPending": "--:--",
+    "openNow": "Şimdi sayfasını aç",
+    "backHome": "Ana sayfa",
+    "backToHome": "Ana sayfaya dön",
+    "live": "Canlı",
+    "empty": "Şu an gösterilecek canlı bir kayıt yok.",
+    "githubMonth": "{month} ayında {count} katkı",
+    "githubCommits": "{year} yılında {count} commit",
+    "status": {
+      "listening": "Dinliyor",
+      "playing": "Oynuyor",
+      "reading": "Okuyor",
+      "watching": "Son izlenen",
+      "lastPlayed": "Son çalınan"
+    },
+    "skyLine": "{phase} · {weather}",
+    "skyLineAt": "{phase} · {weather} · {location}",
+    "sky": {
+      "dawn": "Şafak",
+      "day": "Gündüz",
+      "dusk": "Akşam",
+      "night": "Gece"
+    },
+    "weather": {
+      "clear": "Açık",
+      "cloudy": "Bulutlu",
+      "rain": "Yağmur",
+      "snow": "Kar"
+    }
   },
   "footer": {
     "label": "Site alt bilgisi",
@@ -979,6 +1065,226 @@
       "description": "お使いのブラウザは日本語が設定されています。",
       "switch": "日本語に切り替える",
       "dismiss": "閉じる"
+    }
+  },
+  "commandPalette": {
+    "title": "Komut paleti",
+    "description": "Bölüm, proje, yazı ve işlem ara.",
+    "placeholder": "Ara",
+    "empty": "Eşleşme yok",
+    "open": "Komut paleti",
+    "current": "Geçerli",
+    "groups": {
+      "sections": "Git",
+      "projects": "Projeler",
+      "writing": "Yazılar",
+      "actions": "İşlemler"
+    },
+    "toggleTheme": "Temayı değiştir",
+    "toggleNewYearTheme": "Yılbaşı temasını değiştir",
+    "toggleUiSounds": "Arayüz seslerini değiştir",
+    "toggleRetroCrt": "Retro CRT temasını değiştir",
+    "terminalHint": "İpucu: ` tuşuna basın veya terminal yazın",
+    "toggleLiveSky": "Canlı gökyüzünü değiştir",
+    "switchLocale": "{language} diline geç",
+    "openResume": "Özgeçmişi aç",
+    "copyEmail": "E-postayı kopyala",
+    "emailCopied": "E-posta kopyalandı",
+    "emailCopyFailed": "E-posta kopyalanamadı",
+    "openTerminal": "Terminali aç",
+    "openBots": "Ekip"
+  },
+  "terminal": {
+    "title": "Terminal",
+    "description": "Bu site için küçük bir komut satırı.",
+    "placeholder": "help",
+    "inputLabel": "Terminal komutu",
+    "welcome": "Komutları görmek için help yazın.",
+    "helpHeader": "Kullanılabilir komutlar",
+    "unknown": "Bilinmeyen komut: {command}",
+    "emptyVibes": "Henüz canlı vibe yok.",
+    "vibesLoading": "Vibe'lar yükleniyor...",
+    "email": "E-posta",
+    "role": "Yazılım Mühendisi",
+    "commands": {
+      "help": "Komutları listele",
+      "whoami": "Biyografi ve rolü göster",
+      "stack": "Yetenekleri göster",
+      "vibes": "Canlı vibe'ları göster",
+      "contact": "İletişim bağlantılarını göster",
+      "ls": "Dosyaları listele",
+      "cat": "Bir dosyayı oku",
+      "clear": "Çıktıyı temizle",
+      "exit": "Terminali kapat"
+    },
+    "quest": {
+      "helpHint": "Gürültünün altında zayıf bir taşıyıcı var. ls yazın.",
+      "helpUnlocked": "Retro CRT açıldı. Ayarlar'dan değiştirebilirsiniz.",
+      "ls": "readme.txt\nsignal.log",
+      "catUsage": "Kullanım: cat dosya",
+      "catMissing": "Dosya yok: {file}",
+      "readme": "Saha notları\nİşitme eşiğinin hemen altında bir yayın var.\nsignal yazın.",
+      "signalLogIdle": "[kilit yok]\nÖnce signal, sonra scan.",
+      "signalLogLocked": "LOCK 7.13\nPAYLOAD 50 48 4F 53 50 48 4F 52",
+      "signalOk": "Taşıyıcı yakalandı. Bant gürültülü.\nscan yazın.",
+      "signalAgain": "Taşıyıcı hâlâ tutuluyor.\nscan yazın.",
+      "scanNeed": "Taşıyıcı yok. Önce signal yazın.",
+      "scanOk": "Paket alındı. Hex yük signal.log dosyasına yazıldı.\ndecode yazın.",
+      "scanAgain": "Paket zaten alındı.\ndecode yazın.",
+      "decodeNeed": "Çözülecek bir şey yok. Önce scan yazın.",
+      "decodeOk": "Çözülen yük: PHOSPHOR.\nunlock yazın.",
+      "decodeAgain": "Yük zaten çözüldü: PHOSPHOR.",
+      "unlockNeed": "Kanal kilitli. Önce yükü çözün.",
+      "unlockBadPass": "Parola reddedildi.",
+      "unlockOk": "Fosfor kanalı açıldı.\nRetro CRT teması açıldı. Ayarlar'dan değiştirebilirsiniz.",
+      "unlockAgain": "Zaten açık. Retro CRT Ayarlar'da."
+    }
+  },
+  "og": {
+    "alt": "Erbil Nas, Kıdemli Yazılım Mühendisi, erbilnas.com"
+  },
+  "bots": {
+    "title": "Ekip",
+    "seoTitle": "Ekip · Erbil Nas",
+    "seoDescription": "Tek işe odaklı kişisel asistan ekibinin kamuya açık mimarisi: yönlendirme, bağımsız inceleme ve insan onayı.",
+    "lead": "Tek işe odaklı asistanlar, bir genelkurmay tarafından yönlendirilir. Geri alınamaz işler insan onayını bekler.",
+    "backHome": "Ana sayfaya dön",
+    "openBots": "Ekip",
+    "home": {
+      "title": "Ekip",
+      "lead": "Kişisel ajan ekibimin nasıl düzenlendiği",
+      "diagramLabel": "Ekip mimarisi",
+      "slideToView": "Görmek için kaydır",
+      "owner": "Sahip",
+      "memory": "Ortak bellek",
+      "peers": "Bağlı olanlar",
+      "openAgent": "Tüm mimariyi aç",
+      "clusters": {
+        "management": "Yönetim",
+        "technology": "Teknoloji",
+        "finance": "Finans",
+        "operation": "Operasyon"
+      }
+    },
+    "filterLabel": "Kategoriye göre süz",
+    "orgLabel": "Organizasyon",
+    "agentsLabel": "Asistanlar",
+    "filters": {
+      "all": "Tümü",
+      "leadership": "Liderlik",
+      "technology": "Teknoloji",
+      "operation": "Operasyon",
+      "finance": "Finans",
+      "shared": "Ortak"
+    },
+    "detail": {
+      "responsibility": "Sorumluluk",
+      "handoff": "Devir",
+      "guardrails": "Koruma kuralları"
+    },
+    "steps": {
+      "request": "İstek",
+      "chiefOfStaff": "Genelkurmay",
+      "softwareEngineer": "Yazılım Mühendisi",
+      "pullRequest": "Pull request",
+      "codeReviewer": "Kod İnceleyici",
+      "humanApproval": "İnsan onayı",
+      "deploy": "Yayın",
+      "specialist": "Uzman asistan",
+      "independentReview": "Bağımsız inceleme",
+      "report": "Rapor",
+      "proposedChange": "Önerilen değişiklik",
+      "draft": "Taslak",
+      "brief": "Özet",
+      "sharedMemory": "Ortak bellek",
+      "auditNotes": "Denetim notları",
+      "efficiencyNotes": "Verim notları",
+      "owner": "Sahip onayı"
+    },
+    "guardrails": {
+      "leastPrivilege": "Her asistan yalnızca işinin gerektirdiği erişimi alır.",
+      "humanInTheLoop": "Birleştirme, yayın, finansal işlem ve diğer geri alınamaz adımlar insan onayını bekler.",
+      "independentReview": "Kod incelemesi, değişikliği yazan asistandan ayrı kalır.",
+      "noSecrets": "Kimlik bilgileri, jetonlar ve özel kayıtlar kamuya açık mimari notlarının dışında tutulur.",
+      "architectureOnly": "Bu sayfa rolleri ve devirleri anlatır. Canlı sistemleri veya özel veriyi açmaz.",
+      "humanRemainsInControl": "Araç yönlendirmesi tavsiye niteliğindedir. Kontrol bir insanda kalır."
+    },
+    "agents": {
+      "owner": {
+        "name": "Erbil Nas",
+        "role": "Sahip",
+        "responsibility": "Birleştirme, yayın ve her türlü finansal veya geri alınamaz işlem için son onay."
+      },
+      "chief-of-staff": {
+        "name": "Genelkurmay",
+        "role": "Yönlendirici ve koordinatör",
+        "responsibility": "İstekleri alır, doğru uzmana yönlendirir ve geri alınamaz işi sahibine yükseltir."
+      },
+      "software-engineer": {
+        "name": "Yazılım Mühendisi",
+        "role": "Uygulama",
+        "responsibility": "Bulut ajanlarıyla kod yazar ve pull request açar. Birleştirmez ve yayınlamaz."
+      },
+      "code-reviewer": {
+        "name": "Kod İnceleyici",
+        "role": "Bağımsız inceleme",
+        "responsibility": "Her pull request'i, değişikliği yazan asistandan ayrı olarak inceler."
+      },
+      "site-reliability-engineer": {
+        "name": "Site Güvenilirlik Mühendisi",
+        "role": "Güvenilirlik",
+        "responsibility": "Çalışma süresi, güvenlik sinyalleri ve bağımlılık sağlığını izler; insan kararı gerekenleri raporlar."
+      },
+      "home-assistant": {
+        "name": "Ev Asistanı",
+        "role": "Ev otomasyonu",
+        "responsibility": "Akıllı ev otomasyonlarını planlar ve değişiklik önerir. Geri alınamaz ev işlemleri onay bekler."
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "Araç yol arkadaşı",
+        "responsibility": "Sürüş ve yol bağlamını yol arkadaşı olarak sunar. Aracın kontrolü bir insanda kalır."
+      },
+      "travel-agency": {
+        "name": "Seyahat Acentesi",
+        "role": "Gezi planı",
+        "responsibility": "Güzergah ve gezi hazırlığı taslağı çıkarır. Rezervasyon ve ücretli değişiklikler insan onayını bekler."
+      },
+      "community-manager": {
+        "name": "Topluluk Yöneticisi",
+        "role": "Sosyal ve içerik",
+        "responsibility": "Sosyal paylaşımlar ve içerik notları taslaklar. Yayın insan onayını bekler."
+      },
+      "family-care": {
+        "name": "Aile Bakımı",
+        "role": "Ev programı",
+        "responsibility": "Aile ve evcil hayvan programlarını düzenlemeye yardım eder. Özel hane ayrıntıları bu sayfada yer almaz."
+      },
+      "game-scout": {
+        "name": "Oyun Gözcüsü",
+        "role": "Oyunlar",
+        "responsibility": "Oyun fırsatlarını ve yaklaşan çıkışları izler, kısa bir özet döner."
+      },
+      "finance-manager": {
+        "name": "Finans Yöneticisi",
+        "role": "Piyasalar",
+        "responsibility": "Portföy ve piyasa bağlamını izler. Her finansal işlem insan onayını bekler."
+      },
+      "persistent-bot-memory": {
+        "name": "Kalıcı Bot Belleği",
+        "role": "Ortak bilgi",
+        "responsibility": "Diğer asistanların okuyabileceği ortak bir bilgi tabanı tutar; özel kayıtları yayınlamaz."
+      },
+      "bot-advisor": {
+        "name": "Bot Danışmanı ve İK",
+        "role": "Ajan tasarımı",
+        "responsibility": "Asistan rollerini, devirleri ve koruma kurallarını denetler; tasarım değişikliklerini insan incelemesine sunar."
+      },
+      "usage-optimizer": {
+        "name": "Kullanım Optimize Edici",
+        "role": "Verim",
+        "responsibility": "Boşa giden kullanımı ve daha ucuz yönlendirmeyi arar; limitleri insan onayına sunar."
+      }
     }
   }
 }

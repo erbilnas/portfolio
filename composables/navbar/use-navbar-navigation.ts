@@ -92,6 +92,7 @@ function settleOnElement(element: HTMLElement, onSettled: () => void) {
 export const useNavbarNavigation = () => {
   const { preview } = useNavbarVibesPreview();
   const { setVibe } = useVibeQuery();
+  const route = useRoute();
 
   const scrollToSection = (
     sectionId: NavbarSection,
@@ -137,6 +138,13 @@ export const useNavbarNavigation = () => {
       settleOnElement(element, finish);
       return true;
     };
+
+    if (route.path !== "/") {
+      void navigateTo("/").then(() => {
+        scrollToSection(sectionId, onDone);
+      });
+      return;
+    }
 
     if (performScroll()) {
       return;
@@ -203,6 +211,14 @@ export const useNavbarNavigation = () => {
       ),
       label: t("nav.experience"),
       action: () => scrollToSection("experience"),
+    },
+    {
+      id: "ai-team",
+      icon: defineAsyncComponent(() =>
+        import("lucide-vue-next").then((m) => m.Bot),
+      ),
+      label: t("nav.aiTeam"),
+      action: () => scrollToSection("ai-team"),
     },
     {
       id: "current-vibes",

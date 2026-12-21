@@ -5,14 +5,15 @@ import enLocale from "~/locales/en.json";
 import trLocale from "~/locales/tr.json";
 import jaLocale from "~/locales/ja.json";
 import { useWelcomeSpotlight } from "~/composables/welcome";
-import { useSettings } from "~/composables/settings";
+import NowStatusBadge from "~/components/now/NowStatusBadge.vue";
+import VisitorWave from "~/components/VisitorWave.vue";
 import IntroductionText from "./IntroductionText.vue";
 import SocialLinks from "./SocialLinks.vue";
 import WelcomeActions from "./WelcomeActions.vue";
 import WelcomeHello from "./WelcomeHello.vue";
 
 const { locale } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const sectionRef = ref<HTMLElement | null>(null);
 const scrollProgress = ref(0);
@@ -154,8 +155,11 @@ watch(motionAllowed, () => {
           <div
             class="mt-10 flex w-full flex-col items-center gap-5 md:mt-14 md:gap-6"
           >
-            <WelcomeActions />
+            <WelcomeActions>
+              <VisitorWave />
+            </WelcomeActions>
             <SocialLinks :magnet-enabled="magnetEnabled" />
+            <NowStatusBadge />
           </div>
         </div>
       </div>

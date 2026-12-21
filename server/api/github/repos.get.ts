@@ -1,5 +1,6 @@
 import type { Project } from "~/types/projects";
 import type { GitHubRepo } from "~/types/github";
+import { mapRepoToProject } from "~/utils/map-github-repo";
 
 const parseUsernameFromUrl = (url: string | undefined): string | null => {
   if (!url) return null;
@@ -9,24 +10,6 @@ const parseUsernameFromUrl = (url: string | undefined): string | null => {
   } catch {
     return null;
   }
-};
-
-const mapRepoToProject = (repo: GitHubRepo): Project => {
-  const tech = repo.topics?.length
-    ? repo.topics
-    : repo.language
-      ? [repo.language]
-      : [];
-
-  return {
-    key: repo.name.toLowerCase().replace(/\s+/g, "-"),
-    name: repo.name,
-    description: repo.description || "No description",
-    tech,
-    features: [],
-    github: repo.html_url,
-    visit: repo.homepage || undefined,
-  };
 };
 
 export default defineEventHandler(async (event) => {
@@ -74,7 +57,12 @@ export default defineEventHandler(async (event) => {
           message: "GitHub user not found",
         };
       }
-      throw new Error(`GitHub API error: ${response.status}`);
+      // Unauthenticated GitHub often answers 403/429. Keep the homepage
+      // quiet and omit the repo strip rather than failing the request.
+      return {
+        status: response.status,
+        message: "GitHub service is not available at this time",
+      };
     }
 
     const repos = (await response.json()) as GitHubRepo[];

@@ -109,6 +109,8 @@ const runtimeConfig = {
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  // Keep the Nuxt 3 root layout (`app.vue`, `pages/`, …) instead of moving into `app/`.
+  srcDir: ".",
   /** Only register `.vue` files; `components/ui` comes from shadcn `addComponent` only. */
   components: [
     {
@@ -117,6 +119,7 @@ export default defineNuxtConfig({
       ignore: ["**/ui/**"],
     },
   ],
+  css: ["~/assets/css/retro-crt.css"],
   modules: [
     "@nuxt/image",
     "@nuxtjs/tailwindcss",
@@ -186,12 +189,15 @@ export default defineNuxtConfig({
         { property: "og:url", content: process.env.NUXT_APP_URL },
         {
           property: "og:image",
-          content:
-            process.env.NUXT_APP_OG_IMAGE ||
-            `${process.env.NUXT_APP_URL || "https://erbilnas.com"}/og-image.png`,
+          content: `${process.env.NUXT_APP_URL || "https://erbilnas.com"}/api/og?locale=en`,
         },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
+        { property: "og:image:type", content: "image/png" },
+        {
+          property: "og:image:alt",
+          content: "Erbil Nas, Senior Software Engineer, erbilnas.com",
+        },
         {
           property: "og:site_name",
           content: process.env.NUXT_APP_TITLE || "Erbil Nas",
@@ -209,9 +215,11 @@ export default defineNuxtConfig({
         },
         {
           name: "twitter:image",
-          content:
-            process.env.NUXT_APP_OG_IMAGE ||
-            `${process.env.NUXT_APP_URL || "https://erbilnas.com"}/og-image.png`,
+          content: `${process.env.NUXT_APP_URL || "https://erbilnas.com"}/api/og?locale=en`,
+        },
+        {
+          name: "twitter:image:alt",
+          content: "Erbil Nas, Senior Software Engineer, erbilnas.com",
         },
       ],
       link: [
@@ -234,7 +242,7 @@ export default defineNuxtConfig({
   nitro: {
     externals: {
       // Native Chrome-TLS client. Bundling it drops the platform binary.
-      external: ["impit"],
+      external: ["impit", "sharp"],
     },
     logLevel:
       isPreview || process.env.NODE_ENV !== "production" ? "verbose" : "silent",
@@ -250,6 +258,10 @@ export default defineNuxtConfig({
       "site-settings": {
         driver: "fs",
         base: process.env.SITE_SETTINGS_DATA_DIR || "./.data/site-settings",
+      },
+      wave: {
+        driver: "fs",
+        base: process.env.WAVE_DATA_DIR || "./.data/wave",
       },
     },
   },

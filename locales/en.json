@@ -7,10 +7,15 @@
     "projects": "Projects",
     "currentVibes": "Current Vibes",
     "guestbook": "Guestbook",
+    "aiTeam": "Team",
     "vibesLive": "Live",
     "resume": "Resume",
     "settings": "Settings",
-    "multipleLanguagesSupported": "Multiple languages are supported"
+    "multipleLanguagesSupported": "Multiple languages are supported",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "bots": "Team"
   },
   "settings": {
     "title": "Settings",
@@ -40,6 +45,16 @@
     "fontMono": "Mono",
     "highContrast": "High Contrast",
     "highContrastDescription": "Stronger text contrast",
+    "newYearTheme": "New Year theme",
+    "newYearThemeDescription": "Warm lights and snow",
+    "uiSounds": "UI sounds",
+    "uiSoundsDescription": "Soft clicks and chimes",
+    "retroCrtTheme": "Retro CRT theme",
+    "retroCrtThemeDescription": "Phosphor tint and scanlines",
+    "liveSky": "Live sky",
+    "liveSkyDescription": "Tint the page from Istanbul time and weather",
+    "liveSkyOn": "On",
+    "liveSkyOff": "Off",
     "resetToDefaults": "Reset to Defaults",
     "resetToDefaultsDescription": "Restore default settings",
     "resetSuccess": "Settings reset successfully",
@@ -51,14 +66,21 @@
     "about": "About",
     "builtWith": "Built with Vue, Nuxt, and Tailwind CSS",
     "version": "Version",
-    "sources": "Sources"
+    "sources": "Sources",
+    "tabAppearance": "Appearance",
+    "tabAtmosphere": "Atmosphere",
+    "tabAccessibility": "Accessibility",
+    "tabAppearanceHint": "Appearance",
+    "tabAtmosphereHint": "Atmosphere and audio",
+    "tabAccessibilityHint": "Accessibility and UX"
   },
   "welcome": {
     "hello": "Hello",
     "introduction": "It's me, {name}.",
     "name": "Erbil",
     "socialMore": "More",
-    "actionsLabel": "Resume and sites",
+    "actionsLabel": "Resume and say hi",
+    "sitesLabel": "Skills and scripts",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
     "sitesSkillsMark": "AI",
@@ -94,8 +116,28 @@
     "openSource": "Open source",
     "visit": "Visit",
     "viewSource": "View Source",
-    "visitTitle": "Visit {name} - Live Demo",
+    "visitTitle": "Visit {name}",
     "githubTitle": "View {name} source code on GitHub",
+    "caseStudy": {
+      "title": "Case study",
+      "description": "Project details from the catalog and GitHub.",
+      "open": "Details",
+      "openLabel": "Open case study for {name}",
+      "highlights": "Notes",
+      "language": "Language",
+      "topics": "Topics",
+      "stack": "Stack",
+      "homepage": "Homepage",
+      "problem": "Problem",
+      "outcome": "Outcome",
+      "year": "Year",
+      "stars": "Stars",
+      "forks": "Forks",
+      "updated": "Updated",
+      "viewGithub": "View on GitHub",
+      "visit": "Visit",
+      "noDescription": "No description provided."
+    },
     "apps": {
       "scripts": {
         "name": "Scripts",
@@ -837,6 +879,7 @@
     "scroll": "Scroll",
     "toSeeMore": "to see more",
     "scrollToSeeMore": "Scroll to see more",
+    "scrollProgress": "Scroll progress",
     "downloadCv": "Download",
     "showResume": "Show Resume",
     "resumePreview": "CV preview. Download available.",
@@ -913,7 +956,7 @@
   },
   "guestbook": {
     "title": "Guestbook",
-    "description": "A short note, your name, then I publish it. No threads.",
+    "description": "Leave a quick note before you go",
     "notes": "Signed",
     "sign": "Sign",
     "empty": "No notes yet. Yours can be the first.",
@@ -923,6 +966,49 @@
     "pending": "Held for review. It shows up after I approve it.",
     "error": "Could not sign. Try again later.",
     "rateLimited": "Wait a bit before signing again."
+  },
+  "wave": {
+    "action": "Say hi",
+    "sent": "Hi sent",
+    "rateLimited": "You already waved. Try later.",
+    "error": "Could not wave. Try again later."
+  },
+  "now": {
+    "title": "Now",
+    "seoTitle": "Now · Erbil Nas",
+    "seoDescription": "What I am doing now, with Istanbul local time and live feeds.",
+    "location": "Sakarya / Istanbul, Turkey",
+    "locationShort": "Istanbul",
+    "timezone": "Istanbul time",
+    "clockPending": "--:--",
+    "openNow": "Open the Now page",
+    "backHome": "Home",
+    "backToHome": "Back to Home",
+    "live": "Live",
+    "empty": "No live feed is available right now.",
+    "githubMonth": "{count} contributions in {month}",
+    "githubCommits": "{count} commits in {year}",
+    "status": {
+      "listening": "Listening to",
+      "playing": "Playing",
+      "reading": "Reading",
+      "watching": "Last watched",
+      "lastPlayed": "Last played"
+    },
+    "skyLine": "{phase} · {weather}",
+    "skyLineAt": "{phase} · {weather} · {location}",
+    "sky": {
+      "dawn": "Dawn",
+      "day": "Day",
+      "dusk": "Dusk",
+      "night": "Night"
+    },
+    "weather": {
+      "clear": "Clear",
+      "cloudy": "Cloudy",
+      "rain": "Rain",
+      "snow": "Snow"
+    }
   },
   "footer": {
     "label": "Site footer",
@@ -979,6 +1065,226 @@
       "description": "お使いのブラウザは日本語が設定されています。",
       "switch": "日本語に切り替える",
       "dismiss": "閉じる"
+    }
+  },
+  "commandPalette": {
+    "title": "Command Palette",
+    "description": "Search sections, projects, writing, and actions.",
+    "placeholder": "Search",
+    "empty": "No matches",
+    "open": "Command Palette",
+    "current": "Current",
+    "groups": {
+      "sections": "Jump",
+      "projects": "Projects",
+      "writing": "Writing",
+      "actions": "Actions"
+    },
+    "toggleTheme": "Toggle theme",
+    "toggleNewYearTheme": "Toggle New Year theme",
+    "toggleUiSounds": "Toggle UI sounds",
+    "toggleRetroCrt": "Toggle Retro CRT theme",
+    "terminalHint": "Tip: press ` or search terminal",
+    "toggleLiveSky": "Toggle live sky",
+    "switchLocale": "Switch to {language}",
+    "openResume": "Open resume",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied",
+    "emailCopyFailed": "Could not copy email",
+    "openTerminal": "Open terminal",
+    "openBots": "Team"
+  },
+  "terminal": {
+    "title": "Terminal",
+    "description": "A small command line for this site.",
+    "placeholder": "help",
+    "inputLabel": "Terminal command",
+    "welcome": "Type help to list commands.",
+    "helpHeader": "Available commands",
+    "unknown": "Unknown command: {command}",
+    "emptyVibes": "No live vibes yet.",
+    "vibesLoading": "Loading vibes...",
+    "email": "Email",
+    "role": "Software Engineer",
+    "commands": {
+      "help": "List commands",
+      "whoami": "Show bio and role",
+      "stack": "Show skills",
+      "vibes": "Show live vibes",
+      "contact": "Show contact links",
+      "ls": "List files",
+      "cat": "Read a file",
+      "clear": "Clear output",
+      "exit": "Close terminal"
+    },
+    "quest": {
+      "helpHint": "A faint carrier sits under the noise. Try ls.",
+      "helpUnlocked": "Retro CRT is unlocked. Toggle it in Settings.",
+      "ls": "readme.txt\nsignal.log",
+      "catUsage": "Usage: cat filename",
+      "catMissing": "No such file: {file}",
+      "readme": "Field notes\nSomething is transmitting just below hearing.\nType signal.",
+      "signalLogIdle": "[no lock]\nRun signal, then scan.",
+      "signalLogLocked": "LOCK 7.13\nPAYLOAD 50 48 4F 53 50 48 4F 52",
+      "signalOk": "Carrier acquired. The band is noisy.\nRun scan.",
+      "signalAgain": "Carrier still held.\nRun scan.",
+      "scanNeed": "No carrier. Run signal first.",
+      "scanOk": "Packet captured. Hex payload saved to signal.log.\nRun decode.",
+      "scanAgain": "Packet already captured.\nRun decode.",
+      "decodeNeed": "Nothing to decode. Run scan first.",
+      "decodeOk": "Decoded payload: PHOSPHOR.\nRun unlock.",
+      "decodeAgain": "Payload already decoded: PHOSPHOR.",
+      "unlockNeed": "Channel sealed. Decode the payload first.",
+      "unlockBadPass": "Passphrase rejected.",
+      "unlockOk": "Phosphor channel open.\nRetro CRT theme unlocked. Toggle it in Settings.",
+      "unlockAgain": "Already unlocked. Retro CRT is available in Settings."
+    }
+  },
+  "og": {
+    "alt": "Erbil Nas, Senior Software Engineer, erbilnas.com"
+  },
+  "bots": {
+    "title": "Team",
+    "seoTitle": "Team · Erbil Nas",
+    "seoDescription": "Public architecture of a personal team of single-purpose assistants, with routing, independent review, and human approval.",
+    "lead": "Single-purpose assistants, routed by a chief of staff. Irreversible work waits for human approval.",
+    "backHome": "Back to Home",
+    "openBots": "Team",
+    "home": {
+      "title": "Team",
+      "lead": "How my personal AI team is organized",
+      "diagramLabel": "Team architecture",
+      "slideToView": "Slide to view",
+      "owner": "Owner",
+      "memory": "Shared memory",
+      "peers": "Connected",
+      "openAgent": "Open full architecture",
+      "clusters": {
+        "management": "Management",
+        "technology": "Technology",
+        "finance": "Finance",
+        "operation": "Operation"
+      }
+    },
+    "filterLabel": "Filter by category",
+    "orgLabel": "Organization",
+    "agentsLabel": "Assistants",
+    "filters": {
+      "all": "All",
+      "leadership": "Leadership",
+      "technology": "Technology",
+      "operation": "Operation",
+      "finance": "Finance",
+      "shared": "Shared"
+    },
+    "detail": {
+      "responsibility": "Responsibility",
+      "handoff": "Handoff",
+      "guardrails": "Guardrails"
+    },
+    "steps": {
+      "request": "Request",
+      "chiefOfStaff": "Chief of Staff",
+      "softwareEngineer": "Software Engineer",
+      "pullRequest": "Pull request",
+      "codeReviewer": "Code Reviewer",
+      "humanApproval": "Human approval",
+      "deploy": "Deploy",
+      "specialist": "Specialist assistant",
+      "independentReview": "Independent review",
+      "report": "Report",
+      "proposedChange": "Proposed change",
+      "draft": "Draft",
+      "brief": "Brief",
+      "sharedMemory": "Shared memory",
+      "auditNotes": "Audit notes",
+      "efficiencyNotes": "Efficiency notes",
+      "owner": "Owner approval"
+    },
+    "guardrails": {
+      "leastPrivilege": "Each assistant gets only the access its job needs.",
+      "humanInTheLoop": "Merges, deploys, financial moves, and other irreversible actions wait for human approval.",
+      "independentReview": "Code review stays independent from the assistant that wrote the change.",
+      "noSecrets": "Credentials, tokens, and private records stay out of public architecture notes.",
+      "architectureOnly": "This page describes roles and handoffs. It does not expose live systems or private data.",
+      "humanRemainsInControl": "Vehicle guidance stays advisory. A person remains in control."
+    },
+    "agents": {
+      "owner": {
+        "name": "Erbil Nas",
+        "role": "Owner",
+        "responsibility": "Final approval on merges, deploys, and any financial or irreversible action."
+      },
+      "chief-of-staff": {
+        "name": "Chief of Staff",
+        "role": "Router and coordinator",
+        "responsibility": "Receives requests, routes them to the right specialist, and escalates irreversible work to the owner."
+      },
+      "software-engineer": {
+        "name": "Software Engineer",
+        "role": "Implementation",
+        "responsibility": "Writes code and opens pull requests through cloud agents. Does not merge or deploy."
+      },
+      "code-reviewer": {
+        "name": "Code Reviewer",
+        "role": "Independent review",
+        "responsibility": "Reviews every pull request on its own, separate from the assistant that wrote the change."
+      },
+      "site-reliability-engineer": {
+        "name": "Site Reliability Engineer",
+        "role": "Reliability",
+        "responsibility": "Watches uptime, security signals, and dependency health, then reports what needs a human decision."
+      },
+      "home-assistant": {
+        "name": "Home Assistant",
+        "role": "Home automation",
+        "responsibility": "Plans smart-home automations and proposes changes. Irreversible home actions wait for approval."
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "Vehicle companion",
+        "responsibility": "Offers driving and trip context as a companion. A person stays in control of the vehicle."
+      },
+      "travel-agency": {
+        "name": "Travel Agency",
+        "role": "Trip planning",
+        "responsibility": "Drafts itineraries and trip prep. Bookings and paid changes wait for human approval."
+      },
+      "community-manager": {
+        "name": "Community Manager",
+        "role": "Social and content",
+        "responsibility": "Drafts social posts and content notes. Publishing waits for human approval."
+      },
+      "family-care": {
+        "name": "Family Care",
+        "role": "Household schedules",
+        "responsibility": "Helps coordinate family and pet schedules. Private household details stay off this page."
+      },
+      "game-scout": {
+        "name": "Game Scout",
+        "role": "Games",
+        "responsibility": "Tracks game deals and upcoming releases, then hands back a short brief."
+      },
+      "finance-manager": {
+        "name": "Finance Manager",
+        "role": "Markets",
+        "responsibility": "Tracks portfolio and market context. Any financial action waits for human approval."
+      },
+      "persistent-bot-memory": {
+        "name": "Persistent Bot Memory",
+        "role": "Shared knowledge",
+        "responsibility": "Keeps a shared knowledge base the other assistants can read, without publishing private records."
+      },
+      "bot-advisor": {
+        "name": "Bot Advisor and HR",
+        "role": "Agent design",
+        "responsibility": "Audits assistant roles, handoffs, and guardrails, then recommends design changes for human review."
+      },
+      "usage-optimizer": {
+        "name": "Usage Optimizer",
+        "role": "Efficiency",
+        "responsibility": "Looks for wasted usage and cheaper routing, then proposes limits for human approval."
+      }
     }
   }
 }

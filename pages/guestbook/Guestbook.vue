@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Button } from "@/components/ui/button";
+import { getPayloadCachedData } from "~/utils/payload-cached-data";
 
 const { t, locale } = useI18n();
 
@@ -15,6 +16,7 @@ useObserver("Guestbook", sectionRef);
 
 const { data, refresh } = useFetch<{ entries: GuestbookNote[] }>(
   "/api/guestbook",
+  { key: "home-guestbook", lazy: true, getCachedData: getPayloadCachedData },
 );
 
 const name = ref("");

@@ -27,6 +27,18 @@ export default defineNuxtPlugin(() => {
     } else {
       html.classList.remove("reduce-motion");
     }
+
+    if (settings.newYearThemeEnabled.value) {
+      html.setAttribute("data-seasonal-theme", "new-year");
+    } else {
+      html.removeAttribute("data-seasonal-theme");
+    }
+
+    if (settings.retroCrtEnabled.value) {
+      html.setAttribute("data-secret-theme", "retro-crt");
+    } else {
+      html.removeAttribute("data-secret-theme");
+    }
   };
 
   // Initial apply
@@ -34,8 +46,26 @@ export default defineNuxtPlugin(() => {
 
   // Watch for changes
   watch(
-    [settings.fontSize, settings.fontFamily, settings.highContrast, settings.reducedMotion],
+    [
+      settings.fontSize,
+      settings.fontFamily,
+      settings.highContrast,
+      settings.reducedMotion,
+      settings.newYearThemeEnabled,
+      settings.retroCrtEnabled,
+    ],
     applyHtmlClasses,
     { deep: true }
   );
+
+  // Wait until Nuxt is ready so stored prefs cannot change the tree mid-hydration.
+  // app:mounted can fire before page setup in Nuxt 4.
+  onNuxtReady(() => {
+    settings.hydrateClientPreferences();
+    settings.hydrateNewYearTheme();
+    settings.hydrateUiSounds();
+    settings.hydrateRetroCrt();
+    settings.hydrateLiveSky();
+    applyHtmlClasses();
+  });
 });

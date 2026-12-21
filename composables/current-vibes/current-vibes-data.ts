@@ -6,6 +6,7 @@ import type {
   MusicPlayer,
   TraktWatchedDetail,
 } from "~/types/current-vibes";
+import { getPayloadCachedData } from "~/utils/payload-cached-data";
 
 export interface CardData {
   type: "game" | "music" | "blog" | "map" | "trakt" | "github" | "reading";
@@ -21,26 +22,40 @@ export const useCurrentVibesData = () => {
     error: gameError,
   } = useFetch<GameDetails | { status: number; message: string }>(
     "/api/video-games",
-    { key: "vibes-video-games", lazy: true },
+    { key: "vibes-video-games", lazy: true, getCachedData: getPayloadCachedData },
   );
   const { data: blogData } = useFetch<MediumPost>("/api/blog", {
     key: "vibes-blog",
     lazy: true,
+    getCachedData: getPayloadCachedData,
   });
   const { data: musicData } = useFetch<MusicPlayer>("/api/music", {
     key: "vibes-music",
     lazy: true,
+    getCachedData: getPayloadCachedData,
   });
   const { data: traktData } = useFetch<TraktWatchedDetail | null>(
     "/api/trakt/history",
-    { key: "vibes-trakt-history", lazy: true },
+    {
+      key: "vibes-trakt-history",
+      lazy: true,
+      getCachedData: getPayloadCachedData,
+    },
   );
   const { data: readingData } = useFetch<
     GoodreadsBook | { status: number; message: string } | null
-  >("/api/goodreads", { key: "vibes-goodreads", lazy: true });
+  >("/api/goodreads", {
+    key: "vibes-goodreads",
+    lazy: true,
+    getCachedData: getPayloadCachedData,
+  });
   const { data: githubData } = useFetch<
     GitHubStats | { status: number; message: string }
-  >("/api/github", { key: "vibes-github", lazy: true });
+  >("/api/github", {
+    key: "vibes-github",
+    lazy: true,
+    getCachedData: getPayloadCachedData,
+  });
 
   // Watch for data changes
   watch(
@@ -138,5 +153,8 @@ export const useCurrentVibesData = () => {
     gameData: validGameData,
     blogData,
     musicData,
+    githubData,
+    traktData,
+    readingData,
   };
 };

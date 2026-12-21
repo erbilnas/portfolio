@@ -7,10 +7,15 @@
     "projects": "プロジェクト",
     "currentVibes": "現在の活動",
     "guestbook": "芳名録",
+    "aiTeam": "チーム",
     "vibesLive": "ライブ",
     "resume": "履歴書",
     "settings": "設定",
-    "multipleLanguagesSupported": "複数言語に対応しています"
+    "multipleLanguagesSupported": "複数言語に対応しています",
+    "menu": "メニュー",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "bots": "チーム"
   },
   "settings": {
     "title": "設定",
@@ -40,6 +45,16 @@
     "fontMono": "等幅",
     "highContrast": "ハイコントラスト",
     "highContrastDescription": "文字のコントラストを上げる",
+    "newYearTheme": "新年テーマ",
+    "newYearThemeDescription": "あたたかい灯りと雪",
+    "uiSounds": "UIサウンド",
+    "uiSoundsDescription": "控えめなクリック音とチャイム",
+    "retroCrtTheme": "レトロCRTテーマ",
+    "retroCrtThemeDescription": "蛍光色の色味と走査線",
+    "liveSky": "ライブスカイ",
+    "liveSkyDescription": "イスタンブールの時刻と天気でページを染める",
+    "liveSkyOn": "オン",
+    "liveSkyOff": "オフ",
     "resetToDefaults": "デフォルトに戻す",
     "resetToDefaultsDescription": "設定を初期値に戻す",
     "resetSuccess": "設定をリセットしました",
@@ -51,14 +66,21 @@
     "about": "について",
     "builtWith": "Vue、Nuxt、Tailwind CSSで構築",
     "version": "バージョン",
-    "sources": "ソース"
+    "sources": "ソース",
+    "tabAppearance": "外観",
+    "tabAtmosphere": "雰囲気",
+    "tabAccessibility": "アクセシビリティ",
+    "tabAppearanceHint": "外観",
+    "tabAtmosphereHint": "雰囲気とサウンド",
+    "tabAccessibilityHint": "アクセシビリティと操作性"
   },
   "welcome": {
     "hello": "こんにちは",
     "introduction": "私、{name}です。",
     "name": "Erbil",
     "socialMore": "もっと",
-    "actionsLabel": "履歴書とサイト",
+    "actionsLabel": "履歴書と挨拶",
+    "sitesLabel": "SkillsとScripts",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
     "sitesSkillsMark": "AI",
@@ -94,8 +116,28 @@
     "openSource": "オープンソース",
     "visit": "訪問",
     "viewSource": "ソースを表示",
-    "visitTitle": "{name} - ライブデモを訪問",
+    "visitTitle": "{name}のサイトを開く",
     "githubTitle": "GitHubで{name}のソースコードを表示",
+    "caseStudy": {
+      "title": "ケーススタディ",
+      "description": "カタログと GitHub にあるプロジェクト詳細です。",
+      "open": "詳細",
+      "openLabel": "{name}のケーススタディを開く",
+      "highlights": "メモ",
+      "language": "言語",
+      "topics": "トピック",
+      "stack": "スタック",
+      "homepage": "サイト",
+      "problem": "課題",
+      "outcome": "結果",
+      "year": "年",
+      "stars": "スター",
+      "forks": "フォーク",
+      "updated": "更新",
+      "viewGithub": "GitHubで見る",
+      "visit": "サイトを開く",
+      "noDescription": "説明はありません。"
+    },
     "apps": {
       "scripts": {
         "name": "Scripts",
@@ -837,6 +879,7 @@
     "scroll": "スクロール",
     "toSeeMore": "続きを見る",
     "scrollToSeeMore": "スクロールして続きを見る",
+    "scrollProgress": "スクロール進捗",
     "downloadCv": "ダウンロード",
     "showResume": "履歴書を表示",
     "resumePreview": "履歴書のプレビュー。ダウンロードできます。",
@@ -913,7 +956,7 @@
   },
   "guestbook": {
     "title": "芳名録",
-    "description": "短い一言と名前。公開はあとから。スレッドはありません。",
+    "description": "帰る前に短い一言を残す",
     "notes": "記名",
     "sign": "記す",
     "empty": "まだ記入はありません。最初でも構いません。",
@@ -923,6 +966,49 @@
     "pending": "確認待ちです。承認後に表示されます。",
     "error": "書けませんでした。しばらくしてから。",
     "rateLimited": "再記入の前に少し待ってください。"
+  },
+  "wave": {
+    "action": "挨拶する",
+    "sent": "挨拶しました",
+    "rateLimited": "すでに挨拶済みです。しばらくしてから。",
+    "error": "送れませんでした。しばらくしてから。"
+  },
+  "now": {
+    "title": "いま",
+    "seoTitle": "いま · Erbil Nas",
+    "seoDescription": "イスタンブールの現地時間と、いまの活動。",
+    "location": "サカリヤ / イスタンブール、トルコ",
+    "locationShort": "イスタンブール",
+    "timezone": "イスタンブール時間",
+    "clockPending": "--:--",
+    "openNow": "いまのページを開く",
+    "backHome": "ホーム",
+    "backToHome": "ホームに戻る",
+    "live": "ライブ",
+    "empty": "いま表示できるライブ情報はありません。",
+    "githubMonth": "{month}の貢献 {count}",
+    "githubCommits": "{year}年のコミット {count}",
+    "status": {
+      "listening": "再生中",
+      "playing": "プレイ中",
+      "reading": "読書中",
+      "watching": "最近観た作品",
+      "lastPlayed": "前回の再生"
+    },
+    "skyLine": "{phase} · {weather}",
+    "skyLineAt": "{phase} · {weather} · {location}",
+    "sky": {
+      "dawn": "夜明け",
+      "day": "昼",
+      "dusk": "夕暮れ",
+      "night": "夜"
+    },
+    "weather": {
+      "clear": "晴れ",
+      "cloudy": "曇り",
+      "rain": "雨",
+      "snow": "雪"
+    }
   },
   "footer": {
     "label": "フッター",
@@ -979,6 +1065,226 @@
       "description": "お使いのブラウザは日本語が設定されています。",
       "switch": "日本語に切り替える",
       "dismiss": "閉じる"
+    }
+  },
+  "commandPalette": {
+    "title": "コマンドパレット",
+    "description": "セクション、プロジェクト、記事、操作を検索します。",
+    "placeholder": "検索",
+    "empty": "一致する項目はありません",
+    "open": "コマンドパレット",
+    "current": "現在",
+    "groups": {
+      "sections": "移動",
+      "projects": "プロジェクト",
+      "writing": "記事",
+      "actions": "操作"
+    },
+    "toggleTheme": "テーマを切り替え",
+    "toggleNewYearTheme": "新年テーマを切り替え",
+    "toggleUiSounds": "UIサウンドを切り替え",
+    "toggleRetroCrt": "レトロCRTテーマを切り替え",
+    "terminalHint": "ヒント: ` キーを押すか terminal で検索",
+    "toggleLiveSky": "ライブスカイを切り替え",
+    "switchLocale": "{language}に切り替え",
+    "openResume": "履歴書を開く",
+    "copyEmail": "メールをコピー",
+    "emailCopied": "メールをコピーしました",
+    "emailCopyFailed": "メールをコピーできませんでした",
+    "openTerminal": "ターミナルを開く",
+    "openBots": "チーム"
+  },
+  "terminal": {
+    "title": "ターミナル",
+    "description": "このサイト用の小さなコマンドラインです。",
+    "placeholder": "help",
+    "inputLabel": "ターミナルコマンド",
+    "welcome": "コマンド一覧は help と入力してください。",
+    "helpHeader": "利用できるコマンド",
+    "unknown": "不明なコマンド: {command}",
+    "emptyVibes": "表示できる最新の活動はまだありません。",
+    "vibesLoading": "活動を読み込み中...",
+    "email": "メール",
+    "role": "ソフトウェアエンジニア",
+    "commands": {
+      "help": "コマンド一覧",
+      "whoami": "自己紹介と役割を表示",
+      "stack": "スキルを表示",
+      "vibes": "現在の活動を表示",
+      "contact": "連絡先を表示",
+      "ls": "ファイル一覧",
+      "cat": "ファイルを読む",
+      "clear": "出力を消去",
+      "exit": "ターミナルを閉じる"
+    },
+    "quest": {
+      "helpHint": "ノイズの下に弱い搬送波があります。ls と入力してください。",
+      "helpUnlocked": "レトロCRTのロックが解除されました。設定から切り替えできます。",
+      "ls": "readme.txt\nsignal.log",
+      "catUsage": "使い方: cat filename",
+      "catMissing": "ファイルがありません: {file}",
+      "readme": "フィールドノート\n聞こえるぎりぎりの下で何かが送信されています。\nsignal と入力してください。",
+      "signalLogIdle": "[ロックなし]\n先に signal、それから scan。",
+      "signalLogLocked": "LOCK 7.13\nPAYLOAD 50 48 4F 53 50 48 4F 52",
+      "signalOk": "搬送波を捕捉しました。帯域は雑音だらけです。\nscan と入力してください。",
+      "signalAgain": "搬送波は保持されています。\nscan と入力してください。",
+      "scanNeed": "搬送波がありません。先に signal を実行してください。",
+      "scanOk": "パケットを取得しました。16進ペイロードを signal.log に保存しました。\ndecode と入力してください。",
+      "scanAgain": "パケットは取得済みです。\ndecode と入力してください。",
+      "decodeNeed": "復号するものがありません。先に scan を実行してください。",
+      "decodeOk": "復号したペイロード: PHOSPHOR。\nunlock と入力してください。",
+      "decodeAgain": "ペイロードは復号済みです: PHOSPHOR。",
+      "unlockNeed": "チャネルは封鎖されています。先にペイロードを復号してください。",
+      "unlockBadPass": "パスフレーズが拒否されました。",
+      "unlockOk": "蛍光チャネルが開きました。\nレトロCRTテーマのロックが解除されました。設定から切り替えできます。",
+      "unlockAgain": "すでに解除済みです。レトロCRTは設定から使えます。"
+    }
+  },
+  "og": {
+    "alt": "Erbil Nas、シニアソフトウェアエンジニア、erbilnas.com"
+  },
+  "bots": {
+    "title": "チーム",
+    "seoTitle": "チーム · Erbil Nas",
+    "seoDescription": "単機能の個人向けアシスタントチームの公開アーキテクチャ。振り分け、独立レビュー、人の承認までを示します。",
+    "lead": "単機能のアシスタントを参謀役が振り分けます。取り消せない作業は人の承認を待ちます。",
+    "backHome": "ホームに戻る",
+    "openBots": "チーム",
+    "home": {
+      "title": "チーム",
+      "lead": "個人のAIチームの構成",
+      "diagramLabel": "チームの構成",
+      "slideToView": "スライドして表示",
+      "owner": "オーナー",
+      "memory": "共有メモリ",
+      "peers": "つながり",
+      "openAgent": "全体の構成を開く",
+      "clusters": {
+        "management": "マネジメント",
+        "technology": "技術",
+        "finance": "財務",
+        "operation": "運用"
+      }
+    },
+    "filterLabel": "カテゴリで絞り込む",
+    "orgLabel": "組織",
+    "agentsLabel": "アシスタント",
+    "filters": {
+      "all": "すべて",
+      "leadership": "統括",
+      "technology": "技術",
+      "operation": "運用",
+      "finance": "財務",
+      "shared": "共有"
+    },
+    "detail": {
+      "responsibility": "担当",
+      "handoff": "受け渡し",
+      "guardrails": "安全策"
+    },
+    "steps": {
+      "request": "依頼",
+      "chiefOfStaff": "参謀役",
+      "softwareEngineer": "ソフトウェアエンジニア",
+      "pullRequest": "プルリクエスト",
+      "codeReviewer": "コードレビュアー",
+      "humanApproval": "人の承認",
+      "deploy": "デプロイ",
+      "specialist": "担当アシスタント",
+      "independentReview": "独立レビュー",
+      "report": "報告",
+      "proposedChange": "変更案",
+      "draft": "下書き",
+      "brief": "要約",
+      "sharedMemory": "共有メモリ",
+      "auditNotes": "監査メモ",
+      "efficiencyNotes": "効率メモ",
+      "owner": "オーナー承認"
+    },
+    "guardrails": {
+      "leastPrivilege": "各アシスタントは、担当に必要な権限だけを持ちます。",
+      "humanInTheLoop": "マージ、デプロイ、金融操作など取り消せない作業は人の承認を待ちます。",
+      "independentReview": "コードレビューは、変更を書いたアシスタントから独立しています。",
+      "noSecrets": "認証情報、トークン、非公開の記録は公開アーキテクチャに含めません。",
+      "architectureOnly": "このページは役割と受け渡しを説明します。稼働中のシステムや個人データは出しません。",
+      "humanRemainsInControl": "車両の案内は助言にとどまります。操作は人が担います。"
+    },
+    "agents": {
+      "owner": {
+        "name": "Erbil Nas",
+        "role": "オーナー",
+        "responsibility": "マージ、デプロイ、金融および取り消せない操作の最終承認を行います。"
+      },
+      "chief-of-staff": {
+        "name": "参謀役",
+        "role": "振り分けと調整",
+        "responsibility": "依頼を受け取り、適切な担当へ渡し、取り消せない作業はオーナーへ上げます。"
+      },
+      "software-engineer": {
+        "name": "ソフトウェアエンジニア",
+        "role": "実装",
+        "responsibility": "クラウドエージェントでコードを書き、プルリクエストを開きます。マージやデプロイはしません。"
+      },
+      "code-reviewer": {
+        "name": "コードレビュアー",
+        "role": "独立レビュー",
+        "responsibility": "すべてのプルリクエストを、変更を書いたアシスタントとは別にレビューします。"
+      },
+      "site-reliability-engineer": {
+        "name": "サイト信頼性エンジニア",
+        "role": "信頼性",
+        "responsibility": "稼働、セキュリティ信号、依存関係の状態を見守り、人の判断が必要な点を報告します。"
+      },
+      "home-assistant": {
+        "name": "ホームアシスタント",
+        "role": "住宅オートメーション",
+        "responsibility": "スマートホームの自動化を計画し、変更案を出します。取り消せない住宅操作は承認を待ちます。"
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "車両コンパニオン",
+        "responsibility": "運転と移動の文脈を補助として伝えます。車両の操作は人が担います。"
+      },
+      "travel-agency": {
+        "name": "旅行代理",
+        "role": "旅程",
+        "responsibility": "旅程と出発準備の下書きを作ります。予約や有料の変更は人の承認を待ちます。"
+      },
+      "community-manager": {
+        "name": "コミュニティマネージャー",
+        "role": "発信とコンテンツ",
+        "responsibility": "投稿とコンテンツの下書きを作ります。公開は人の承認を待ちます。"
+      },
+      "family-care": {
+        "name": "ファミリーケア",
+        "role": "家庭の予定",
+        "responsibility": "家族とペットの予定づくりを手伝います。家庭の詳細はこのページに出しません。"
+      },
+      "game-scout": {
+        "name": "ゲームスカウト",
+        "role": "ゲーム",
+        "responsibility": "ゲームのセールと発売予定を追い、短い要約を返します。"
+      },
+      "finance-manager": {
+        "name": "ファイナンスマネージャー",
+        "role": "市場",
+        "responsibility": "ポートフォリオと市場の状況を追います。金融操作は人の承認を待ちます。"
+      },
+      "persistent-bot-memory": {
+        "name": "永続ボットメモリ",
+        "role": "共有知識",
+        "responsibility": "他のアシスタントが読める共有知識ベースを保ち、非公開の記録は公開しません。"
+      },
+      "bot-advisor": {
+        "name": "ボットアドバイザーと人事",
+        "role": "エージェント設計",
+        "responsibility": "役割、受け渡し、安全策を監査し、設計変更を人の確認に回します。"
+      },
+      "usage-optimizer": {
+        "name": "利用最適化",
+        "role": "効率",
+        "responsibility": "無駄な利用とより安い振り分けを探し、上限案を人の承認に回します。"
+      }
     }
   }
 }

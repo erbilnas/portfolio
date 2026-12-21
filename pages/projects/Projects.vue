@@ -1,17 +1,18 @@
 <script lang="ts" setup>
 import SponsoredShowcase from "~/components/sponsored-by-me/SponsoredShowcase.vue";
+import ProjectCaseStudyDrawer from "~/components/projects/ProjectCaseStudyDrawer.vue";
 import ProjectsRepoStrip from "~/components/projects/ProjectsRepoStrip.vue";
 import { sponsoredApps } from "~/constants/sponsored-apps";
 import { useProjectsData } from "~/composables/use-projects-data";
 
 const { t } = useI18n();
 const sectionRef = ref<HTMLElement | null>(null);
-const { projects, pending, error } = useProjectsData();
+const { projects, error } = useProjectsData();
 
 useObserver("Projects", sectionRef);
 
 const showRepoStrip = computed(
-  () => !pending.value && !error.value && projects.value.length > 0,
+  () => !error.value && projects.value.length > 0,
 );
 </script>
 
@@ -50,5 +51,7 @@ const showRepoStrip = computed(
         :projects="projects"
       />
     </div>
+
+    <ProjectCaseStudyDrawer />
   </section>
 </template>

@@ -143,7 +143,7 @@ export default defineCachedEventHandler(async (event) => {
 
   const seedId = configuredUserId(envUserId, profileUrl);
   if (!seedId && !profileUrl) {
-    return null;
+    return sendJsonNull(event);
   }
 
   try {
@@ -171,7 +171,9 @@ export default defineCachedEventHandler(async (event) => {
       profile.counts,
       yearStats,
     );
-    if (!featuredBook) return null;
+    if (!featuredBook) {
+      return sendJsonNull(event);
+    }
 
     if (featuredBook.bookId) {
       const extra = await enrichFromBookPage(

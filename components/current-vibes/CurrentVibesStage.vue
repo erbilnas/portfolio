@@ -2,7 +2,6 @@
 import { useI18n } from "#imports";
 import type { CardMetadata } from "~/composables/current-vibes/cards-metadata";
 import type { CardData } from "~/composables/current-vibes/current-vibes-data";
-import { useSettings } from "~/composables/settings";
 import {
   Popover,
   PopoverContent,
@@ -16,7 +15,7 @@ interface Props {
 
 const props = defineProps<Props>();
 const { t } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const TravelGlobe = defineAsyncComponent(
   () => import("~/components/current-vibes/TravelGlobe.vue"),

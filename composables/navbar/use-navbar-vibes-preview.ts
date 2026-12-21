@@ -4,6 +4,7 @@ import type {
   MusicPlayer,
   TraktWatchedDetail,
 } from "~/types/current-vibes";
+import { getPayloadCachedData } from "~/utils/payload-cached-data";
 import { proxiedMediaUrl } from "~/utils/proxied-media-url";
 
 export type NavbarVibesKind = "music" | "game" | "trakt" | "reading";
@@ -23,6 +24,7 @@ export const useNavbarVibesPreview = () => {
     key: "vibes-music",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: gameData } = useFetch<
     GameDetails | { status: number; message: string }
@@ -30,6 +32,7 @@ export const useNavbarVibesPreview = () => {
     key: "vibes-video-games",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: readingData } = useFetch<
     GoodreadsBook | { status: number; message: string } | null
@@ -37,6 +40,7 @@ export const useNavbarVibesPreview = () => {
     key: "vibes-goodreads",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: traktData } = useFetch<TraktWatchedDetail | null>(
     "/api/trakt/history",
@@ -44,10 +48,21 @@ export const useNavbarVibesPreview = () => {
       key: "vibes-trakt-history",
       lazy: true,
       server: false,
+      getCachedData: getPayloadCachedData,
     },
   );
 
+  // Shared keys with Current Vibes mean Nuxt 4 can hydrate this preview from
+  // the page payload even though these fetches are `server: false`. Keep the
+  // first client render empty so it matches SSR, then reveal the mark.
+  const previewReady = ref(false);
+  onMounted(() => {
+    previewReady.value = true;
+  });
+
   const preview = computed<NavbarVibesPreview | null>(() => {
+    if (!previewReady.value) return null;
+
     const player = musicData.value?.player;
     if (player?.name && player?.artist && player.is_playing) {
       return {

@@ -3,15 +3,18 @@ import NavbarDesktop from "./NavbarDesktop.vue";
 import NavbarMobile from "./NavbarMobile.vue";
 import NavbarSettingsDrawer from "./NavbarSettingsDrawer.vue";
 import ResumeDrawer from "@/components/ResumeDrawer.vue";
+import CommandHost from "@/components/command/CommandHost.vue";
 import {
   useNavbarNavigation,
   useNavbarScroll,
   useNavbarMobile,
   useNavbarSettings,
 } from "@/composables/navbar";
+import { useCommandPalette } from "@/composables/use-command-palette";
+import { useTerminalDrawer } from "@/composables/use-terminal-drawer";
 
 const { navigationItems } = useNavbarNavigation();
-const { navbarVisible, isMobile, setupScrollListeners } = useNavbarScroll();
+const { setupScrollListeners } = useNavbarScroll();
 const {
   mobileMenuOpen,
   toggleMobileMenu,
@@ -27,6 +30,11 @@ const {
   fontFamily,
   highContrast,
   languageSwitchToastEnabled,
+  newYearThemeEnabled,
+  uiSounds,
+  retroCrtUnlocked,
+  retroCrtEnabled,
+  liveSkyEnabled,
   initializeSettings,
   openSettingsDrawer,
   setLightTheme,
@@ -38,8 +46,14 @@ const {
   handleSetFontFamily,
   handleToggleHighContrast,
   handleToggleLanguageSwitchToast,
+  handleToggleNewYearTheme,
+  handleToggleUiSounds,
+  handleToggleRetroCrt,
+  handleToggleLiveSky,
   handleResetToDefaults,
 } = useNavbarSettings();
+const { open: commandPaletteOpen } = useCommandPalette();
+const { open: terminalDrawerOpen } = useTerminalDrawer();
 
 const navigationItemsWithSettings = computed(() => {
   return navigationItems.value.map((item) => {
@@ -51,6 +65,10 @@ const navigationItemsWithSettings = computed(() => {
     }
     return item;
   });
+});
+
+watch([commandPaletteOpen, terminalDrawerOpen], ([paletteOpen, terminalOpen]) => {
+  if (paletteOpen || terminalOpen) closeMobileMenu();
 });
 
 let cleanupScrollListeners: (() => void) | null = null;
@@ -68,15 +86,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <NavbarDesktop
-    v-if="!isMobile"
-    :navigation-items="navigationItemsWithSettings"
-  />
+  <!-- CSS breakpoints so SSR paints the matching chrome before hydration. -->
+  <div class="hidden md:block">
+    <NavbarDesktop :navigation-items="navigationItemsWithSettings" />
+  </div>
 
   <NavbarMobile
-    v-if="isMobile"
+    class="md:hidden"
     :navigation-items="navigationItemsWithSettings"
-    :navbar-visible="navbarVisible"
     :mobile-menu-open="mobileMenuOpen"
     @toggle-menu="toggleMobileMenu"
     @nav-item-click="handleNavItemClick"
@@ -92,6 +109,11 @@ onUnmounted(() => {
     :font-family="fontFamily"
     :high-contrast="highContrast"
     :language-switch-toast-enabled="languageSwitchToastEnabled"
+    :new-year-theme-enabled="newYearThemeEnabled"
+    :ui-sounds="uiSounds"
+    :retro-crt-unlocked="retroCrtUnlocked"
+    :retro-crt-enabled="retroCrtEnabled"
+    :live-sky-enabled="liveSkyEnabled"
     :on-toggle-cursor="handleToggleCursor"
     :on-set-light-theme="setLightTheme"
     :on-set-dark-theme="setDarkTheme"
@@ -101,8 +123,13 @@ onUnmounted(() => {
     :on-set-font-family="handleSetFontFamily"
     :on-toggle-high-contrast="handleToggleHighContrast"
     :on-toggle-language-switch-toast="handleToggleLanguageSwitchToast"
+    :on-toggle-new-year-theme="handleToggleNewYearTheme"
+    :on-toggle-ui-sounds="handleToggleUiSounds"
+    :on-toggle-retro-crt="handleToggleRetroCrt"
+    :on-toggle-live-sky="handleToggleLiveSky"
     :on-reset-to-defaults="handleResetToDefaults"
   />
 
   <ResumeDrawer />
+  <CommandHost />
 </template>

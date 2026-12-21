@@ -14,7 +14,7 @@
     </div>
 
     <svg
-      v-if="!useCheapGlass"
+      v-if="filterReady"
       class="filter"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -155,6 +155,13 @@ function syncCheapGlass() {
 
 const filterId = `lg-filter-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
+// SSR and the first client paint have no measured size, so a 0x0 displacement
+// map would flash a broken SVG filter before hydration or cheap-glass mode.
+const filterReady = computed(
+  () =>
+    !useCheapGlass.value && dimensions.width > 0 && dimensions.height > 0,
+);
+
 const baseStyle = computed(() => {
   if (useCheapGlass.value) {
     return {
@@ -164,7 +171,7 @@ const baseStyle = computed(() => {
   }
   return {
     "--frost": props.frost,
-    "--lg-filter": `url(#${filterId})`,
+    "--lg-filter": filterReady.value ? `url(#${filterId})` : "none",
     "border-radius": `${props.radius}px`,
   };
 });

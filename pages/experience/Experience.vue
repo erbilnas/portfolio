@@ -6,7 +6,6 @@ import {
   ExperienceTabs,
 } from "~/components/experience";
 import { useTimelineItems } from "~/composables/experience";
-import { useSettings } from "~/composables/settings";
 import type { ExperienceTabKey } from "~/types/experience";
 
 const sectionRef = ref<HTMLElement | null>(null);
@@ -14,7 +13,7 @@ const sectionRef = ref<HTMLElement | null>(null);
 useObserver("Experience", sectionRef);
 
 const { t } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const activeTabKey = ref<ExperienceTabKey>("workExperience");
 
@@ -30,6 +29,14 @@ const tabs = computed(() => [
 ]);
 
 const timelineItems = useTimelineItems(activeTabKey);
+const workTabKey = ref<ExperienceTabKey>("workExperience");
+const educationTabKey = ref<ExperienceTabKey>("education");
+const workItems = useTimelineItems(workTabKey);
+const educationItems = useTimelineItems(educationTabKey);
+const measureItems = computed(() => [
+  ...workItems.value,
+  ...educationItems.value,
+]);
 </script>
 
 <template>
@@ -70,7 +77,10 @@ const timelineItems = useTimelineItems(activeTabKey);
             role="tabpanel"
             :aria-labelledby="`experience-tab-${activeTabKey}`"
           >
-            <ExperienceStack :items="timelineItems" />
+            <ExperienceStack
+              :items="timelineItems"
+              :measure-items="measureItems"
+            />
           </div>
         </Transition>
       </div>

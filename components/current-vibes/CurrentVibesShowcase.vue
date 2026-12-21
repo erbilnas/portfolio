@@ -3,14 +3,12 @@ import CurrentVibesStage from "~/components/current-vibes/CurrentVibesStage.vue"
 import { useCardsMetadata } from "~/composables/current-vibes";
 import type { CardData } from "~/composables/current-vibes/current-vibes-data";
 import { useVibeQuery } from "~/composables/current-vibes/vibe-query";
-import { useSettings } from "~/composables/settings";
-
 const props = defineProps<{
   cards: CardData[];
 }>();
 
 const { t } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 const { getCardMetadata } = useCardsMetadata();
 const { vibe, setVibe } = useVibeQuery();
 

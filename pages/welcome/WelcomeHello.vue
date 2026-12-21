@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { WELCOME_HELLOS } from "~/constants/welcome-hellos";
-import { useSettings } from "~/composables/settings";
-
 const props = defineProps<{
   /** 0–1 scroll progress through Welcome. */
   progress: number;
 }>();
 
 const { t } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const prefersReduced = ref(false);
 /** Locale hello first so LCP/CLS never catch a mid-crossfade frame. */

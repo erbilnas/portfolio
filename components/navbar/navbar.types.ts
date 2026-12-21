@@ -3,6 +3,7 @@ export type NavbarSection =
   | "about-me"
   | "skills"
   | "experience"
+  | "ai-team"
   | "projects"
   | "current-vibes"
   | "guestbook";

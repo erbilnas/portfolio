@@ -4,8 +4,6 @@
  * Cover is the signal; live state uses ink pulse (no brand hue).
  */
 import type { NavbarVibesPreview } from "~/composables/navbar";
-import { useSettings } from "~/composables/settings";
-
 const props = withDefaults(
   defineProps<{
     preview: NavbarVibesPreview;
@@ -14,7 +12,7 @@ const props = withDefaults(
   { size: "sm" },
 );
 
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const coverBroken = ref(false);
 watch(

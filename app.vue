@@ -17,6 +17,7 @@ import { toast } from "vue-sonner";
 import "vue-sonner/style.css";
 import { useI18nLocale } from "~/composables/use-i18n-locale";
 import { useSettings } from "~/composables/settings";
+import { buildTrustedOgImageUrl } from "~/utils/og-origin";
 
 // Use a ref to ensure reactivity and avoid initialization order issues
 const isClient = ref(false);
@@ -176,6 +177,46 @@ useHead({
   htmlAttrs: {
     lang: locale,
   },
+});
+
+const requestEvent = import.meta.server ? useRequestEvent() : null;
+const runtimeConfig = useRuntimeConfig();
+
+const readRawHeader = (name: string): string => {
+  const rawHeaders = (
+    requestEvent?.node?.req as { rawHeaders?: string[] } | undefined
+  )?.rawHeaders;
+  if (!rawHeaders) return "";
+  const target = name.toLowerCase();
+  for (let i = 0; i < rawHeaders.length; i += 2) {
+    if (rawHeaders[i]?.toLowerCase() === target) {
+      return rawHeaders[i + 1] || "";
+    }
+  }
+  return "";
+};
+
+const ogImageUrl = computed(() => {
+  const localeCode = VALID_LOCALES.includes(locale.value as (typeof VALID_LOCALES)[number])
+    ? locale.value
+    : "en";
+  return buildTrustedOgImageUrl({
+    host: readRawHeader("host"),
+    forwardedHost: readRawHeader("x-forwarded-host"),
+    siteUrl: runtimeConfig.public.siteUrl,
+    locale: localeCode,
+  });
+});
+const ogImageAlt = computed(() => t("og.alt"));
+
+useSeoMeta({
+  ogImage: ogImageUrl,
+  twitterImage: ogImageUrl,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: "image/png",
+  ogImageAlt,
+  twitterImageAlt: ogImageAlt,
 });
 
 // JSON-LD Person schema for search engines
