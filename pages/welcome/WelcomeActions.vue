@@ -41,7 +41,7 @@ const segmentClass =
       <div
         class="relative isolate inline-flex max-w-full items-center"
         data-glass-host=""
-        role="toolbar"
+        role="group"
         :aria-label="t('welcome.actionsLabel')"
       >
         <GlassLayer
