@@ -91,26 +91,33 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-1.5">
+  <div class="flex flex-col items-center">
     <button
       type="button"
-      class="inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] text-neutral-600 ring-1 ring-neutral-200/90 transition-colors duration-150 ease-out hover:text-neutral-950 hover:ring-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-default disabled:opacity-70 dark:text-neutral-300 dark:ring-white/15 dark:hover:text-white dark:hover:ring-white/25 dark:focus-visible:ring-neutral-500"
+      class="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-[14px] px-3.5 text-sm font-medium text-neutral-950 transition-[color,background-color] duration-150 ease-out hover:bg-neutral-950/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground active:bg-neutral-950/[0.1] disabled:cursor-default dark:text-white dark:hover:bg-white/[0.1] dark:active:bg-white/[0.14]"
       :class="pulse ? 'text-neutral-950 dark:text-white' : ''"
       :disabled="pending || waved"
       :aria-pressed="waved"
+      :aria-label="
+        countLabel
+          ? `${waved ? t('wave.sent') : t('wave.action')} (${countLabel})`
+          : waved
+            ? t('wave.sent')
+            : t('wave.action')
+      "
       @click="sendWave"
     >
       <span>{{ waved ? t("wave.sent") : t("wave.action") }}</span>
       <span
         v-if="countLabel"
-        class="tabular-nums text-neutral-400 dark:text-neutral-500"
+        class="tabular-nums text-neutral-500 dark:text-neutral-400"
       >
         {{ countLabel }}
       </span>
     </button>
     <p
       v-if="errorKey"
-      class="text-xs text-neutral-500 dark:text-neutral-400"
+      class="mt-1.5 text-xs text-neutral-500 dark:text-neutral-400"
       role="status"
     >
       {{ t(`wave.${errorKey}`) }}
