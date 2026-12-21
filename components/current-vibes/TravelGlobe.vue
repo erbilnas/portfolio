@@ -24,6 +24,8 @@ const spring = useSpring(
 
 let globe: ReturnType<typeof createGlobe> | null = null;
 let resizeObserver: ResizeObserver | null = null;
+let rafId: number | null = null;
+let globeAlive = false;
 
 const places = computed((): TravelPlace[] => {
   const raw = appConfig.maps?.places;
@@ -63,21 +65,78 @@ function themeOptions(): Pick<
   };
 }
 
-function onRender(state: Record<string, unknown>) {
+function stopRenderLoop() {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+}
+
+function renderFrame() {
+  rafId = null;
+  if (!globeAlive || !globe) {
+    return;
+  }
+
   if (pointerInteracting.value === null && !reducedMotion.value) {
     phi.value += 0.0025;
   }
-  state.phi = phi.value + spring.r;
-  state.width = width.value * 2;
-  state.height = width.value * 2;
+
+  globe.update({
+    phi: phi.value + spring.r,
+    width: width.value * 2,
+    height: width.value * 2,
+  });
+
+  if (globeAlive && globe) {
+    rafId = requestAnimationFrame(renderFrame);
+  }
+}
+
+function startRenderLoop() {
+  if (rafId !== null || !globeAlive || !globe) {
+    return;
+  }
+  rafId = requestAnimationFrame(renderFrame);
+}
+
+function unwrapCanvas() {
+  const canvas = canvasRef.value;
+  const container = containerRef.value;
+  if (!canvas || !container) {
+    return;
+  }
+  // cobe 2 wraps the canvas in a relative div and does not unwrap on destroy.
+  while (canvas.parentElement && canvas.parentElement !== container) {
+    const wrapper = canvas.parentElement;
+    const parent = wrapper.parentElement;
+    if (!parent) {
+      break;
+    }
+    parent.insertBefore(canvas, wrapper);
+    wrapper.remove();
+  }
 }
 
 function destroyGlobe() {
+  globeAlive = false;
+  stopRenderLoop();
   globe?.destroy();
   globe = null;
+  unwrapCanvas();
 }
 
-function createOrRecreateGlobe() {
+function syncGlobeAppearance() {
+  if (!globeAlive || !globe) {
+    return;
+  }
+  globe.update({
+    ...themeOptions(),
+    markers: markers.value,
+  });
+}
+
+function createGlobeInstance() {
   const canvas = canvasRef.value;
   if (!canvas || width.value <= 0) {
     return;
@@ -97,8 +156,9 @@ function createOrRecreateGlobe() {
     opacity: 1,
     scale: 1.07,
     ...theme,
-    onRender,
   });
+  globeAlive = true;
+  startRenderLoop();
 }
 
 function updatePointerInteraction(clientX: number | null) {
@@ -127,10 +187,17 @@ function measure() {
   const next = Math.max(el.clientWidth, el.clientHeight);
   if (next > 0 && next !== width.value) {
     width.value = next;
-    createOrRecreateGlobe();
+    if (globeAlive && globe) {
+      globe.update({
+        width: next * 2,
+        height: next * 2,
+      });
+    } else {
+      createGlobeInstance();
+    }
   } else if (next > 0 && !globe) {
     width.value = next;
-    createOrRecreateGlobe();
+    createGlobeInstance();
   }
 }
 
@@ -149,9 +216,7 @@ onBeforeUnmount(() => {
 });
 
 watch([isDark, markers], () => {
-  if (width.value > 0) {
-    createOrRecreateGlobe();
-  }
+  syncGlobeAppearance();
 });
 </script>
 
