@@ -982,6 +982,8 @@
     "clockPending": "--:--",
     "openNow": "Open the Now page",
     "backHome": "Home",
+    "backToHome": "Back to Home",
+    "live": "Live",
     "empty": "No live feed is available right now.",
     "githubMonth": "{count} contributions in {month}",
     "githubCommits": "{count} commits in {year}",

@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import LiveSkyIndicator from "~/components/now/LiveSkyIndicator.vue";
+import NowFeedCard, {
+  type NowFeedCardModel,
+} from "~/components/now/NowFeedCard.vue";
 import { useCurrentVibesData } from "~/composables/current-vibes";
 import { useIstanbulClock } from "~/composables/use-istanbul-clock";
 import {
@@ -12,6 +15,12 @@ import {
   validMusicPlayer,
   validReadingBook,
 } from "~/utils/now-status";
+import {
+  gameProgressPercent,
+  monthActivityBars,
+  readingProgressPercent,
+} from "~/utils/now-feed";
+import { proxiedMediaUrl } from "~/utils/proxied-media-url";
 
 const { t } = useI18n();
 const { clock, dateLabel } = useIstanbulClock();
@@ -27,6 +36,8 @@ const {
 const feedsReady = ref(false);
 onMounted(() => {
   feedsReady.value = true;
+  void preloadRouteComponents("/");
+  void preloadPayload("/");
 });
 
 const pageTitle = computed(() => t("now.seoTitle"));
@@ -76,196 +87,262 @@ const statusLabel = computed(() => {
   }
 });
 
-const gameEntry = computed(() => {
+const coverUrl = (src: string | undefined) => {
+  const proxied = proxiedMediaUrl(src || "");
+  return proxied || undefined;
+};
+
+const gameDetail = (
+  platform: string | undefined,
+  hours: string | undefined,
+) => {
+  const parts = [
+    platform || undefined,
+    hours ? `${hours} ${t("currentVibes.cards.hours")}` : undefined,
+  ].filter(Boolean);
+  return parts.length ? parts.join(" · ") : undefined;
+};
+
+const cards = computed<NowFeedCardModel[]>(() => {
+  const next: NowFeedCardModel[] = [];
+
+  const player = music.value?.player;
+  if (player?.name) {
+    next.push({
+      id: "music",
+      category: player.is_playing
+        ? t("currentVibes.cards.music.listeningTo")
+        : t("currentVibes.cards.music.lastPlayed"),
+      title: player.name,
+      detail: player.artist || undefined,
+      href: httpHref(player.url),
+      image: coverUrl(player.album?.image),
+    });
+  }
+
   const details = game.value;
-  if (!details) return null;
-  if (details.playing?.title) {
-    return {
+  if (details?.playing?.title) {
+    next.push({
+      id: "game",
       category: t("currentVibes.cards.game.currentlyPlaying"),
       title: details.playing.title,
-      detail: details.playing.platform || undefined,
-      href: undefined as string | undefined,
-    };
-  }
-  if (details.last_completed?.title) {
-    return {
+      detail: gameDetail(details.playing.platform, details.playing.progress),
+      image: coverUrl(details.playing.image),
+      progress: gameProgressPercent(
+        details.playing.progress,
+        details.playing.completion_time,
+      ),
+    });
+  } else if (details?.last_completed?.title) {
+    next.push({
+      id: "game",
       category: t("currentVibes.cards.game.recentlyCompleted"),
       title: details.last_completed.title,
-      detail: details.last_completed.platform || undefined,
-      href: undefined as string | undefined,
-    };
+      detail: gameDetail(
+        details.last_completed.platform,
+        details.last_completed.progress,
+      ),
+      image: coverUrl(details.last_completed.image),
+    });
   }
-  return null;
-});
 
-const musicEntry = computed(() => {
-  const player = music.value?.player;
-  if (!player?.name) return null;
-  return {
-    category: player.is_playing
-      ? t("currentVibes.cards.music.listeningTo")
-      : t("currentVibes.cards.music.lastPlayed"),
-    title: player.name,
-    detail: player.artist || undefined,
-    href: httpHref(player.url),
-  };
-});
-
-const readingEntry = computed(() => {
   const book = reading.value;
-  if (!book) return null;
-  return {
-    category:
-      book.status === "finished"
-        ? t("currentVibes.cards.reading.recentlyFinished")
-        : t("currentVibes.cards.reading.currentlyReading"),
-    title: book.title,
-    detail: book.author || undefined,
-    href: httpHref(book.link),
-  };
-});
-
-const traktEntry = computed(() => {
-  const item = traktData.value;
-  if (!item?.title) return null;
-  return {
-    category: t("currentVibes.cards.trakt.lastWatched"),
-    title: item.title,
-    detail: item.subtitle || undefined,
-    href: undefined as string | undefined,
-  };
-});
-
-const writingEntry = computed(() => {
-  const post = blog.value;
-  if (!post) return null;
-  return {
-    category: t("currentVibes.cards.blog.latestPost"),
-    title: post.title,
-    detail: undefined as string | undefined,
-    href: httpHref(post.link),
-  };
-});
-
-const githubEntry = computed(() => {
-  const activity = githubActivity.value;
-  if (!activity) return null;
-  const title = activity.repo || t("currentVibes.cards.github.title");
-  let detail: string | undefined;
-  if (activity.monthLabel && activity.monthCount) {
-    detail = t("now.githubMonth", {
-      count: activity.monthCount,
-      month: activity.monthLabel,
-    });
-  } else if (activity.commits && activity.year) {
-    detail = t("now.githubCommits", {
-      count: activity.commits,
-      year: activity.year,
+  if (book) {
+    next.push({
+      id: "reading",
+      category:
+        book.status === "finished"
+          ? t("currentVibes.cards.reading.recentlyFinished")
+          : t("currentVibes.cards.reading.currentlyReading"),
+      title: book.title,
+      detail: book.author || undefined,
+      href: httpHref(book.link),
+      image: coverUrl(book.image),
+      progress:
+        book.status === "reading" ? readingProgressPercent(book) : undefined,
     });
   }
-  return {
-    category: t("currentVibes.tabs.github"),
-    title,
-    detail,
-    href: httpHref(activity.repoUrl),
-  };
-});
 
-const feeds = computed(() => {
-  return [
-    githubEntry.value,
-    musicEntry.value,
-    gameEntry.value,
-    readingEntry.value,
-    traktEntry.value,
-    writingEntry.value,
-  ].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+  const watched = traktData.value;
+  if (watched?.title) {
+    next.push({
+      id: "trakt",
+      category: t("currentVibes.cards.trakt.lastWatched"),
+      title: watched.title,
+      detail: watched.subtitle || undefined,
+      image: coverUrl(watched.image),
+    });
+  }
+
+  const post = blog.value;
+  if (post) {
+    next.push({
+      id: "writing",
+      category: t("currentVibes.cards.blog.latestPost"),
+      title: post.title,
+      href: httpHref(post.link),
+    });
+  }
+
+  const activity = githubActivity.value;
+  if (activity) {
+    const title = activity.repo || t("currentVibes.cards.github.title");
+    let detail: string | undefined;
+    if (activity.monthLabel && activity.monthCount) {
+      detail = t("now.githubMonth", {
+        count: activity.monthCount,
+        month: activity.monthLabel,
+      });
+    } else if (activity.commits && activity.year) {
+      detail = t("now.githubCommits", {
+        count: activity.commits,
+        year: activity.year,
+      });
+    }
+    next.push({
+      id: "github",
+      category: t("currentVibes.tabs.github"),
+      title,
+      detail,
+      href: httpHref(activity.repoUrl),
+      bars: monthActivityBars(github.value?.contributionsByMonth),
+    });
+  }
+
+  if (next[0]) next[0].featured = true;
+  return next;
 });
 
 const clockLabel = computed(() => clock.value || t("now.clockPending"));
+const statusIsLive = computed(
+  () =>
+    status.value.kind === "listening" ||
+    status.value.kind === "playing" ||
+    status.value.kind === "reading",
+);
 </script>
 
 <template>
-  <div class="min-h-dvh bg-white text-neutral-950 dark:bg-black dark:text-white">
+  <div
+    class="min-h-dvh overflow-x-clip bg-white text-neutral-950 dark:bg-black dark:text-white"
+  >
     <div
-      class="mx-auto flex w-full max-w-2xl flex-col px-6 pb-32 pt-24 md:px-8 md:pt-28"
+      class="mx-auto flex w-full max-w-5xl flex-col px-5 pb-40 pt-20 md:px-8 md:pt-12"
     >
-      <NuxtLink
-        to="/"
-        class="mb-10 w-fit text-sm text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+      <header
+        class="flex flex-col items-start gap-3 border-b border-neutral-200 pb-5 dark:border-neutral-800 sm:flex-row sm:items-center sm:justify-between"
       >
-        {{ t("now.backHome") }}
-      </NuxtLink>
-
-      <p class="text-sm text-neutral-500 dark:text-neutral-400">
-        {{ t("now.location") }}
-      </p>
-      <h1 class="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">
-        {{ t("now.title") }}
-      </h1>
-
-      <p
-        class="mt-6 font-medium tabular-nums tracking-tight text-4xl md:text-5xl"
-      >
-        {{ clockLabel }}
-      </p>
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
-        <span>{{ t("now.timezone") }}</span>
-        <span v-if="dateLabel"> · {{ dateLabel }}</span>
-      </p>
-      <LiveSkyIndicator class="mt-2" />
-
-      <p
-        v-if="status.title"
-        class="mt-8 text-lg text-neutral-700 dark:text-neutral-200"
-      >
-        <span class="text-neutral-500 dark:text-neutral-400">{{
-          statusLabel
-        }}</span>
-        {{ " " }}{{ status.title }}
-      </p>
-
-      <ul
-        v-if="feeds.length"
-        class="mt-12 divide-y divide-neutral-200 dark:divide-neutral-800"
-      >
-        <li
-          v-for="feed in feeds"
-          :key="feed.category + feed.title"
-          class="py-5"
+        <NuxtLink
+          to="/"
+          class="inline-flex h-11 items-center rounded-full bg-neutral-950 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
         >
-          <p class="text-sm text-neutral-500 dark:text-neutral-400">
-            {{ feed.category }}
-          </p>
-          <component
-            :is="feed.href ? 'a' : 'p'"
-            :href="feed.href"
-            :target="feed.href ? '_blank' : undefined"
-            :rel="feed.href ? 'noopener noreferrer' : undefined"
-            class="mt-1 block text-xl font-medium tracking-tight"
-            :class="
-              feed.href
-                ? 'hover:text-neutral-600 dark:hover:text-neutral-300'
-                : ''
-            "
+          {{ t("now.backToHome") }}
+        </NuxtLink>
+        <p class="inline-flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-200">
+          <svg
+            class="size-3.5 shrink-0"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
           >
-            {{ feed.title }}
-          </component>
+            <path
+              d="M8 14s4.5-3.4 4.5-7A4.5 4.5 0 0 0 3.5 7C3.5 10.6 8 14 8 14Z"
+              stroke="currentColor"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="8"
+              cy="7"
+              r="1.4"
+              fill="currentColor"
+            />
+          </svg>
+          {{ t("now.location") }}
+        </p>
+      </header>
+
+      <section class="grid gap-8 pt-10 md:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] md:items-end md:gap-12 md:pt-14">
+        <div class="min-w-0">
+          <p class="text-sm text-neutral-700 dark:text-neutral-200">
+            {{ t("now.title") }}
+          </p>
+          <h1
+            class="mt-3 font-medium tabular-nums tracking-tight text-6xl md:text-8xl"
+          >
+            {{ clockLabel }}
+          </h1>
+          <p class="mt-3 text-sm text-neutral-700 dark:text-neutral-200">
+            <span>{{ t("now.timezone") }}</span>
+            <span v-if="dateLabel"> · {{ dateLabel }}</span>
+          </p>
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-4 md:items-end">
+          <LiveSkyIndicator badge />
+          <div
+            v-if="status.title"
+            class="flex max-w-full items-start gap-3"
+          >
+            <span
+              class="mt-1.5 size-2 shrink-0 rounded-full bg-neutral-950 dark:bg-white"
+              :class="statusIsLive ? 'now-status-pulse' : ''"
+              aria-hidden="true"
+            />
+            <p class="min-w-0 text-left text-base text-neutral-800 dark:text-neutral-100">
+              <span class="text-neutral-700 dark:text-neutral-200">{{
+                statusLabel
+              }}</span>
+              {{ " " }}{{ status.title }}
+            </p>
+          </div>
           <p
-            v-if="feed.detail"
-            class="mt-1 text-sm text-neutral-500 dark:text-neutral-400"
+            v-else
+            class="text-base text-neutral-700 dark:text-neutral-200"
           >
-            {{ feed.detail }}
+            {{ t("now.location") }}
           </p>
-        </li>
-      </ul>
+        </div>
+      </section>
+
+      <section
+        v-if="cards.length"
+        class="mt-12 grid gap-4 md:mt-16 md:grid-cols-2"
+      >
+        <NowFeedCard
+          v-for="card in cards"
+          :key="card.id"
+          :card="card"
+        />
+      </section>
 
       <p
         v-else-if="feedsReady"
-        class="mt-12 text-sm text-neutral-500 dark:text-neutral-400"
+        class="mt-12 text-sm text-neutral-700 dark:text-neutral-200"
       >
         {{ t("now.empty") }}
       </p>
     </div>
   </div>
 </template>
+
+<style scoped>
+.now-status-pulse {
+  animation: now-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-status-pulse {
+    animation: none;
+  }
+}
+
+@keyframes now-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+</style>

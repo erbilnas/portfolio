@@ -57,7 +57,12 @@ export default defineEventHandler(async (event) => {
           message: "GitHub user not found",
         };
       }
-      throw new Error(`GitHub API error: ${response.status}`);
+      // Unauthenticated GitHub often answers 403/429. Keep the homepage
+      // quiet and omit the repo strip rather than failing the request.
+      return {
+        status: response.status,
+        message: "GitHub service is not available at this time",
+      };
     }
 
     const repos = (await response.json()) as GitHubRepo[];

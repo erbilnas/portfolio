@@ -15,6 +15,7 @@ useObserver("Guestbook", sectionRef);
 
 const { data, refresh } = useFetch<{ entries: GuestbookNote[] }>(
   "/api/guestbook",
+  { key: "home-guestbook", lazy: true },
 );
 
 const name = ref("");
