@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useActiveNavSection } from "#imports";
-import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
+import WebglLiquidGlass from "@/components/ui/liquid-glass/WebglLiquidGlass.vue";
 import {
   Tooltip,
   TooltipContent,
@@ -74,10 +74,13 @@ const itemButtonClass = (item: NavigationItem) =>
     leave-from-class="translate-y-0 opacity-100"
     leave-to-class="translate-y-[calc(100%+2rem)] opacity-0"
   >
-    <LiquidGlass
+    <WebglLiquidGlass
       :radius="22"
       :frost="0.1"
       :border="0.05"
+      material="clear"
+      :tint="0.5"
+      :glass-blur="10"
       container-class="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2"
       class="flex h-max w-max items-center rounded-[22px] p-1.5"
     >
@@ -201,6 +204,6 @@ const itemButtonClass = (item: NavigationItem) =>
           </Tooltip>
         </nav>
       </TooltipProvider>
-    </LiquidGlass>
+    </WebglLiquidGlass>
   </Transition>
 </template>
