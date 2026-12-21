@@ -23,6 +23,7 @@ export interface LiveStatus {
 export interface GithubNowActivity {
   repo?: string;
   repoUrl?: string;
+  username?: string;
   monthLabel?: string;
   monthCount?: number;
   commits?: number;
@@ -155,9 +156,37 @@ export function githubNowActivity(
   return {
     repo: topRepo?.label,
     repoUrl: topRepo?.url,
+    username: stats.username?.trim() || undefined,
     monthLabel: lastActiveMonth?.label,
     monthCount: lastActiveMonth?.count,
     commits: stats.commits > 0 ? stats.commits : undefined,
     year: stats.year,
   };
+}
+
+/** GitHub social preview for owner/repo, when the URL is a repository. */
+export function githubRepoOpenGraphUrl(
+  repoUrl: string | undefined,
+): string | undefined {
+  const href = httpHref(repoUrl);
+  if (!href) return undefined;
+  try {
+    const url = new URL(href);
+    if (url.hostname !== "github.com" && url.hostname !== "www.github.com") {
+      return undefined;
+    }
+    const [owner, repo] = url.pathname.split("/").filter(Boolean);
+    if (!owner || !repo) return undefined;
+    return `https://opengraph.githubassets.com/1/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  } catch {
+    return undefined;
+  }
+}
+
+export function githubAvatarUrl(
+  username: string | undefined,
+): string | undefined {
+  const login = username?.trim();
+  if (!login || !/^[A-Za-z0-9-]+$/.test(login)) return undefined;
+  return `https://github.com/${encodeURIComponent(login)}.png`;
 }

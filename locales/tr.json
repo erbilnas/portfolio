@@ -996,6 +996,7 @@
       "lastPlayed": "Son çalınan"
     },
     "skyLine": "{phase} · {weather}",
+    "skyLineAt": "{phase} · {weather} · {location}",
     "sky": {
       "dawn": "Şafak",
       "day": "Gündüz",
@@ -1153,6 +1154,7 @@
       "title": "Ajan Ekibim",
       "lead": "Sahip, genelkurmay, dört uzman kümesi ve tek ortak bellek.",
       "diagramLabel": "Ajan Ekibim mimarisi",
+      "slideToView": "Görmek için kaydır",
       "owner": "Sahip",
       "memory": "Ortak bellek",
       "peers": "Bağlı olanlar",

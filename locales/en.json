@@ -996,6 +996,7 @@
       "lastPlayed": "Last played"
     },
     "skyLine": "{phase} · {weather}",
+    "skyLineAt": "{phase} · {weather} · {location}",
     "sky": {
       "dawn": "Dawn",
       "day": "Day",
@@ -1153,6 +1154,7 @@
       "title": "My Agent Team",
       "lead": "Owner, chief of staff, four specialist clusters, and one shared memory.",
       "diagramLabel": "My Agent Team architecture",
+      "slideToView": "Slide to view",
       "owner": "Owner",
       "memory": "Shared memory",
       "peers": "Connected",

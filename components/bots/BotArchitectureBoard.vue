@@ -50,7 +50,11 @@ const { t } = useI18n();
 const markerId = useId();
 
 const boardRef = ref<HTMLElement | null>(null);
+const scrollRef = ref<HTMLElement | null>(null);
 const boardSize = ref({ width: 0, height: 0 });
+const canSlide = ref(false);
+const isMobileChart = ref(false);
+const didCenterMobileChart = ref(false);
 const hoveredId = ref<BotId | null>(null);
 const anchors = ref<
   Record<
@@ -110,7 +114,34 @@ const measure = () => {
     };
   }
   anchors.value = next;
+  const scroller = scrollRef.value;
+  canSlide.value = Boolean(
+    scroller && scroller.scrollWidth > scroller.clientWidth + 8,
+  );
+  if (
+    scroller &&
+    canSlide.value &&
+    isMobileChart.value &&
+    !didCenterMobileChart.value
+  ) {
+    scroller.scrollLeft = Math.max(
+      0,
+      (scroller.scrollWidth - scroller.clientWidth) / 2,
+    );
+    didCenterMobileChart.value = true;
+  }
 };
+
+const syncMobileChart = () => {
+  isMobileChart.value =
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 767px)").matches;
+  measure();
+};
+
+const showSlideHint = computed(
+  () => isMobileChart.value && canSlide.value,
+);
 
 type DrawnEdge = {
   id: string;
@@ -345,16 +376,17 @@ const setHover = (id: BotId | null) => {
 let observer: ResizeObserver | null = null;
 
 onMounted(() => {
-  measure();
+  syncMobileChart();
   requestAnimationFrame(() => measure());
   observer = new ResizeObserver(() => measure());
   if (boardRef.value) observer.observe(boardRef.value);
-  window.addEventListener("resize", measure);
+  if (scrollRef.value) observer.observe(scrollRef.value);
+  window.addEventListener("resize", syncMobileChart);
 });
 
 onBeforeUnmount(() => {
   observer?.disconnect();
-  window.removeEventListener("resize", measure);
+  window.removeEventListener("resize", syncMobileChart);
 });
 
 watch(
@@ -382,6 +414,18 @@ const nodeClass = (id: BotId) => {
 </script>
 
 <template>
+  <div class="bot-board-shell relative w-full min-w-0">
+    <p
+      v-if="showSlideHint"
+      class="mb-2 flex items-center justify-end gap-1 text-xs text-neutral-500 md:hidden dark:text-neutral-400"
+    >
+      <span>{{ t("bots.home.slideToView") }}</span>
+      <span aria-hidden="true">→</span>
+    </p>
+    <div
+      ref="scrollRef"
+      class="bot-board-scroll"
+    >
   <div
     ref="boardRef"
     class="bot-board relative w-full overflow-visible px-7 sm:px-8"
@@ -452,7 +496,7 @@ const nodeClass = (id: BotId) => {
       />
     </svg>
 
-    <div class="relative z-10 flex flex-col items-center gap-10 md:gap-12">
+    <div class="bot-board-stack relative z-10 flex flex-col items-center gap-10 md:gap-12">
       <button
         v-if="owner"
         type="button"
@@ -576,6 +620,8 @@ const nodeClass = (id: BotId) => {
       </button>
     </div>
   </div>
+    </div>
+  </div>
 </template>
 
 <style scoped>
@@ -685,6 +731,92 @@ const nodeClass = (id: BotId) => {
 @media (prefers-reduced-motion: reduce) {
   .bot-edge-pulse {
     animation: none;
+  }
+}
+
+.bot-board-scroll {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .bot-board-scroll {
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  .bot-board {
+    width: max-content;
+    min-width: 46rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .bot-board-stack {
+    gap: 1.15rem;
+  }
+
+  .bot-clusters {
+    display: flex;
+    width: max-content;
+    gap: 0.7rem;
+  }
+
+  .bot-clusters > div {
+    width: 10.5rem;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .bot-clusters ul {
+    margin-top: 0.7rem;
+    gap: 0.45rem;
+  }
+
+  .bot-cluster-hub {
+    min-height: 1.6rem;
+    padding: 0.2rem 0.55rem;
+    font-size: 11px;
+  }
+
+  .bot-node {
+    min-height: 2.55rem;
+    gap: 0.4rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 12px;
+  }
+
+  .bot-node-lead,
+  .bot-node-memory {
+    min-width: min(100%, 14.5rem);
+  }
+
+  .bot-node-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .bot-node-name {
+    font-size: 0.78rem;
+  }
+
+  .bot-node-role {
+    font-size: 0.68rem;
+  }
+
+  .bot-edge-command,
+  .bot-edge-peer,
+  .bot-edge-memory {
+    stroke-width: 1.45;
+  }
+
+  .bot-edge-active,
+  .bot-edge-pulse {
+    stroke-width: 1.9;
   }
 }
 </style>

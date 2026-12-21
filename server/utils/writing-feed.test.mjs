@@ -6,6 +6,7 @@ import {
   articlesFromTimeline,
   buildWritingPayload,
   buildWritingStats,
+  firstImageFromHtml,
   comparePublishedDesc,
   estimateReadTime,
   mergeStoredArticles,
@@ -493,6 +494,44 @@ test("mergeWritingItems uses the parsed Medium date when the feed has no match",
   assert.equal(items[0].published_at, "2026-11-27");
   assert.equal(items[0].link, realXFile.articles[0].url);
   assert.equal(/first published on Medium/i.test(items[0].description), false);
+});
+
+test("firstImageFromHtml reads the first absolute image URL", () => {
+  assert.equal(
+    firstImageFromHtml(
+      '<p>Hi</p><img alt="" src="https://cdn-images-1.medium.com/max/1024/cover.jpg">',
+    ),
+    "https://cdn-images-1.medium.com/max/1024/cover.jpg",
+  );
+  assert.equal(firstImageFromHtml('<img src="/relative.jpg">'), undefined);
+  assert.equal(firstImageFromHtml(""), undefined);
+});
+
+test("writingItemsFromMedium uses thumbnail, then the first content image", () => {
+  const [fromThumb] = writingItemsFromMedium([
+    mediumItem({ thumbnail: "https://cdn-images-1.medium.com/max/1024/thumb.jpg" }),
+  ]);
+  assert.equal(fromThumb.cover, "https://cdn-images-1.medium.com/max/1024/thumb.jpg");
+
+  const [fromHtml] = writingItemsFromMedium([
+    mediumItem({
+      thumbnail: "",
+      content: '<img src="https://cdn-images-1.medium.com/max/1024/from-content.jpg">',
+    }),
+  ]);
+  assert.equal(
+    fromHtml.cover,
+    "https://cdn-images-1.medium.com/max/1024/from-content.jpg",
+  );
+});
+
+test("buildWritingPayload keeps the latest post cover", () => {
+  const payload = buildWritingPayload(
+    writingItemsFromMedium([
+      mediumItem({ thumbnail: "https://cdn-images-1.medium.com/max/1024/thumb.jpg" }),
+    ]),
+  );
+  assert.equal(payload.cover, "https://cdn-images-1.medium.com/max/1024/thumb.jpg");
 });
 
 test("mergeWritingItems falls back to the Medium thumbnail when X has no cover", () => {

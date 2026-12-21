@@ -22,10 +22,13 @@ const snapshot = computed(() => atmosphere.value);
 const label = computed(() => {
   if (!snapshot.value) return "";
   if (!props.badge && !liveSkyEnabled.value) return "";
-  return t("now.skyLine", {
-    phase: t(`now.sky.${snapshot.value.phase}`),
-    weather: t(`now.weather.${snapshot.value.weather}`),
-  });
+  const phase = t(`now.sky.${snapshot.value.phase}`);
+  const weather = t(`now.weather.${snapshot.value.weather}`);
+  const location = snapshot.value.location?.trim();
+  if (location) {
+    return t("now.skyLineAt", { phase, weather, location });
+  }
+  return t("now.skyLine", { phase, weather });
 });
 </script>
 

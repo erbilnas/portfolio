@@ -323,6 +323,30 @@ export const stripFirstPublishedOnMedium = (text) => {
 };
 
 /**
+ * First absolute http(s) image URL in HTML, if any.
+ * @param {unknown} html
+ * @returns {string | undefined}
+ */
+export const firstImageFromHtml = (html) => {
+  if (!html) return undefined;
+  const match = String(html).match(/<img[^>]+src=["']([^"']+)["']/i);
+  const src = match?.[1]?.trim();
+  if (!src || !/^https?:\/\//i.test(src)) return undefined;
+  return src;
+};
+
+/**
+ * @param {unknown} value
+ * @returns {string | undefined}
+ */
+const httpImageUrl = (value) => {
+  if (typeof value !== "string") return undefined;
+  const src = value.trim();
+  if (!src || !/^https?:\/\//i.test(src)) return undefined;
+  return src;
+};
+
+/**
  * @param {object[]} mediumItems
  * @returns {object[]}
  */
@@ -341,9 +365,9 @@ export const writingItemsFromMedium = (mediumItems) => {
       readTime: estimateReadTime(item.description || item.content),
       source: "medium",
       cover:
-        typeof item.thumbnail === "string" && item.thumbnail.trim()
-          ? item.thumbnail.trim()
-          : undefined,
+        httpImageUrl(item.thumbnail) ||
+        firstImageFromHtml(item.content) ||
+        firstImageFromHtml(item.description),
     }));
 };
 
@@ -501,6 +525,7 @@ export const buildWritingPayload = (items) => {
     readTime: recentPost.readTime ?? estimateReadTime(recentPost.description),
     source: recentPost.source,
     originalSource: recentPost.originalSource,
+    cover: httpImageUrl(recentPost.cover),
     stats: buildWritingStats(items),
     recent: items.slice(0, 5).map((item) => ({
       title: item.title,

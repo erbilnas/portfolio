@@ -6,6 +6,7 @@ export interface NowFeedCardModel {
   detail?: string;
   href?: string;
   image?: string;
+  imageFallback?: string;
   progress?: number;
   bars?: { label: string; count: number; ratio: number }[];
   featured?: boolean;
@@ -16,17 +17,28 @@ const props = defineProps<{
 }>();
 
 const imageFailed = ref(false);
+const imageSrc = ref(props.card.image);
 
 watch(
-  () => props.card.image,
-  () => {
+  () => [props.card.image, props.card.imageFallback] as const,
+  ([image]) => {
     imageFailed.value = false;
+    imageSrc.value = image;
   },
 );
 
 const showImage = computed(
-  () => Boolean(props.card.image) && !imageFailed.value,
+  () => Boolean(imageSrc.value) && !imageFailed.value,
 );
+
+const onImageError = () => {
+  const fallback = props.card.imageFallback;
+  if (fallback && imageSrc.value !== fallback) {
+    imageSrc.value = fallback;
+    return;
+  }
+  imageFailed.value = true;
+};
 </script>
 
 <template>
@@ -48,12 +60,13 @@ const showImage = computed(
       "
     >
       <img
-        :src="card.image"
+        :src="imageSrc"
         :alt="card.title"
         class="absolute inset-0 h-full w-full object-cover"
         loading="lazy"
         decoding="async"
-        @error="imageFailed = true"
+        referrerpolicy="no-referrer"
+        @error="onImageError"
       />
     </div>
 

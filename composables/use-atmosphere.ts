@@ -11,6 +11,9 @@ let loaded = false;
 function isSnapshot(value: unknown): value is AtmosphereSnapshot {
   if (!value || typeof value !== "object") return false;
   const snapshot = value as AtmosphereSnapshot;
+  if (snapshot.location != null && typeof snapshot.location !== "string") {
+    return false;
+  }
   return isSkyPhase(snapshot.phase) && isSkyWeather(snapshot.weather);
 }
 
