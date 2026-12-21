@@ -192,75 +192,53 @@
     display: none;
   }
 
-  /* Secret retro CRT: warm phosphor, quiet scanlines, readable in both modes. */
+  /* Secret retro CRT tokens. Surface remaps live in retro-crt.css. */
   html[data-secret-theme="retro-crt"] {
-    --background: 40 28% 96%;
-    --foreground: 28 22% 12%;
-    --card: 40 28% 96%;
-    --card-foreground: 28 22% 12%;
-    --popover: 40 28% 96%;
-    --popover-foreground: 28 22% 12%;
-    --primary: 28 22% 12%;
-    --primary-foreground: 40 28% 96%;
-    --secondary: 38 18% 91%;
-    --secondary-foreground: 28 22% 12%;
-    --muted: 38 18% 91%;
-    --muted-foreground: 28 12% 32%;
-    --accent: 38 18% 91%;
-    --accent-foreground: 28 22% 12%;
-    --border: 34 14% 78%;
-    --input: 34 14% 78%;
-    --ring: 28 22% 12%;
-    --crt-scan: 28 22% 12%;
+    --background: 42 28% 93%;
+    --foreground: 36 42% 10%;
+    --card: 40 24% 89%;
+    --card-foreground: 36 42% 10%;
+    --popover: 42 30% 94%;
+    --popover-foreground: 36 42% 10%;
+    --primary: 32 62% 26%;
+    --primary-foreground: 42 32% 94%;
+    --secondary: 40 22% 86%;
+    --secondary-foreground: 36 42% 10%;
+    --muted: 40 22% 86%;
+    --muted-foreground: 32 18% 28%;
+    --accent: 38 36% 84%;
+    --accent-foreground: 36 42% 10%;
+    --border: 34 42% 46%;
+    --input: 34 32% 52%;
+    --ring: 32 70% 30%;
+    --crt-scan: 36 42% 10%;
+    --crt-glow: 36 78% 36%;
+    --crt-phosphor: 32 62% 28%;
+    --crt-bezel: 34 48% 42%;
   }
 
   html.dark[data-secret-theme="retro-crt"] {
-    --background: 30 14% 6%;
-    --foreground: 38 42% 86%;
-    --card: 30 14% 6%;
-    --card-foreground: 38 42% 86%;
-    --popover: 30 14% 6%;
-    --popover-foreground: 38 42% 86%;
-    --primary: 38 42% 86%;
-    --primary-foreground: 30 14% 6%;
-    --secondary: 32 12% 12%;
-    --secondary-foreground: 38 42% 86%;
-    --muted: 32 12% 12%;
-    --muted-foreground: 36 18% 70%;
-    --accent: 32 12% 12%;
-    --accent-foreground: 38 42% 86%;
-    --border: 32 10% 20%;
-    --input: 32 10% 20%;
-    --ring: 38 42% 86%;
-    --crt-scan: 38 42% 86%;
-  }
-
-  html[data-secret-theme="retro-crt"] body {
-    letter-spacing: 0;
-  }
-
-  html[data-secret-theme="retro-crt"] body::after {
-    content: "";
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 2px,
-      hsl(var(--crt-scan) / 0.045) 3px
-    );
-  }
-
-  html[data-secret-theme="retro-crt"] ::selection {
-    background: hsl(36 40% 48% / 0.28);
-    color: inherit;
-  }
-
-  html.dark[data-secret-theme="retro-crt"] ::selection {
-    background: hsl(38 42% 62% / 0.28);
-    color: inherit;
+    --background: 30 16% 5%;
+    --foreground: 38 78% 74%;
+    --card: 30 14% 8%;
+    --card-foreground: 38 78% 74%;
+    --popover: 30 14% 7%;
+    --popover-foreground: 38 78% 74%;
+    --primary: 38 82% 68%;
+    --primary-foreground: 30 16% 5%;
+    --secondary: 32 14% 11%;
+    --secondary-foreground: 38 78% 74%;
+    --muted: 32 14% 11%;
+    --muted-foreground: 36 28% 68%;
+    --accent: 34 18% 13%;
+    --accent-foreground: 38 78% 74%;
+    --border: 36 46% 36%;
+    --input: 36 32% 28%;
+    --ring: 38 82% 64%;
+    --crt-scan: 38 78% 74%;
+    --crt-glow: 38 90% 58%;
+    --crt-phosphor: 38 82% 68%;
+    --crt-bezel: 36 52% 42%;
   }
 
   /* Live sky: quiet wash only. New Year keeps its own seasonal field. */
