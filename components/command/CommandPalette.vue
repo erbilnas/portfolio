@@ -9,7 +9,7 @@ import {
   DialogOverlay,
   DialogPortal,
 } from "radix-vue";
-import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
+import WebglLiquidGlass from "@/components/ui/liquid-glass/WebglLiquidGlass.vue";
 import { CONTACT_EMAIL } from "~/constants/contact";
 import { sponsoredApps } from "~/constants/sponsored-apps";
 import { useNavbarNavigation } from "~/composables/navbar";
@@ -364,15 +364,18 @@ const flatIndex = (command: ActionCommand) =>
         class="fixed left-1/2 top-[12vh] z-50 w-[min(36rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-[22px] border-0 bg-transparent p-0 shadow-none outline-none"
         @open-auto-focus.prevent
       >
-      <LiquidGlass
+      <WebglLiquidGlass
         layout="inline"
         container-class="w-full"
         :radius="22"
         :frost="0.16"
         :border="0.05"
+        material="clear"
+        :tint="0.62"
+        :glass-blur="12"
         class="w-full"
       >
-        <div class="flex w-full flex-col bg-white dark:bg-neutral-950">
+        <div class="flex w-full flex-col bg-white/80 dark:bg-neutral-950/80">
           <DialogTitle class="sr-only">
             {{ t("commandPalette.title") }}
           </DialogTitle>
@@ -393,7 +396,7 @@ const flatIndex = (command: ActionCommand) =>
                 activeCommand ? `command-${activeCommand.id}` : undefined
               "
               :placeholder="t('commandPalette.placeholder')"
-              class="w-full bg-transparent text-base text-neutral-950 outline-none placeholder:text-neutral-400 dark:text-white dark:placeholder:text-neutral-500"
+              class="w-full rounded-[12px] bg-white/70 px-1 text-base text-neutral-950 outline-none placeholder:text-neutral-500 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-neutral-400"
               @keydown="onInputKeydown"
             >
           </div>
@@ -461,7 +464,7 @@ const flatIndex = (command: ActionCommand) =>
             {{ t("commandPalette.terminalHint") }}
           </p>
         </div>
-      </LiquidGlass>
+      </WebglLiquidGlass>
       </DialogContent>
     </DialogPortal>
   </Dialog>

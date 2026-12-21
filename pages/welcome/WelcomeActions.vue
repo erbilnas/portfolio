@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
+import GlassLayer from "@/components/ui/liquid-glass/GlassLayer.vue";
+import { useLiquidGlass } from "~/composables/use-liquid-glass";
 import { useResumeDrawer } from "~/composables/use-resume-drawer";
 
 const { t } = useI18n();
 const { openResumeDrawer } = useResumeDrawer();
+const { enabled } = useLiquidGlass();
 
 const sites = [
   {
@@ -41,20 +44,27 @@ const segmentClass =
     >
       <button
         type="button"
+        data-glass-host=""
         :class="[
           segmentClass,
-          'bg-neutral-950 px-4 font-medium text-white hover:bg-neutral-800 sm:w-auto',
+          'relative isolate bg-neutral-950 px-4 font-medium text-white hover:bg-neutral-800 sm:w-auto',
           'dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200',
         ]"
         @click="openResumeDrawer"
       >
+        <GlassLayer
+          v-if="enabled"
+          material="tinted"
+          :swell="true"
+          :pull="false"
+        />
         <Icon
           name="ph:read-cv-logo"
           :size="18"
-          class="shrink-0"
+          class="relative z-10 shrink-0"
           aria-hidden="true"
         />
-        {{ t("common.showResume") }}
+        <span class="relative z-10">{{ t("common.showResume") }}</span>
       </button>
 
       <div class="flex items-center justify-center">
