@@ -21,6 +21,7 @@ import {
   busBranchPath,
   busPath,
   connectorPath,
+  sideApproachPath,
   sideBranchPath,
   sideBusPath,
   sideDropPath,
@@ -237,6 +238,9 @@ describe("bot architecture graph", () => {
     expect(sideBranchPath({ x: 50, y: 40 }, { x: 90, y: 70 }, 12)).toBe(
       "M 50.0 40.0 L 12.0 40.0 L 12.0 70.0 L 90.0 70.0",
     );
+    expect(sideApproachPath({ x: 50, y: 40 }, { x: 90, y: 70 }, 12)).toBe(
+      "M 50.0 40.0 L 12.0 40.0 L 12.0 58.0 L 90.0 58.0 L 90.0 70.0",
+    );
     expect(sideDropPath({ x: 50, y: 10 }, { x: 90, y: 70 }, 40, 12)).toBe(
       "M 50.0 10.0 L 50.0 40.0 L 12.0 40.0 L 12.0 70.0 L 90.0 70.0",
     );
@@ -248,14 +252,14 @@ describe("bot architecture graph", () => {
         { x: 40, y: 20, left: 24 },
         { x: 40, y: 80, left: 24 },
       ),
-    ).toBe("M 24.0 20.0 L 10.0 20.0 L 10.0 80.0 L 24.0 80.0");
+    ).toBe("M 24.0 20.0 L 12.0 20.0 L 12.0 80.0 L 24.0 80.0");
     expect(
       peerRailPath(
         { x: 40, y: 20, left: 24, right: 80 },
         { x: 40, y: 80, left: 24, right: 80 },
         "right",
       ),
-    ).toBe("M 80.0 20.0 L 94.0 20.0 L 94.0 80.0 L 80.0 80.0");
+    ).toBe("M 80.0 20.0 L 92.0 20.0 L 92.0 80.0 L 80.0 80.0");
     expect(isBotClusterId("management")).toBe(true);
     expect(isBotClusterId("leadership")).toBe(false);
   });
@@ -270,6 +274,19 @@ describe("welcome teaser", () => {
     expect(welcome).toContain("VisitorWave");
     expect(welcome).not.toContain('to="/bots"');
     expect(welcome).not.toContain("bots.openBots");
+  });
+});
+
+describe("architecture connectors", () => {
+  test("uses compact user-space arrowheads that stop short of nodes", () => {
+    const board = readFileSync(
+      new URL("../components/bots/BotArchitectureBoard.vue", import.meta.url),
+      "utf8",
+    );
+    expect(board).toContain('markerUnits="userSpaceOnUse"');
+    expect(board).not.toContain('markerUnits="strokeWidth"');
+    expect(board).toContain("BOT_EDGE_GAP");
+    expect(board).toContain("sideApproachPath");
   });
 });
 
@@ -295,6 +312,7 @@ describe("navbar team entry", () => {
     expect(mobile).not.toContain('to="/bots"');
     expect(desktop).toContain("bottom-[max(1.25rem,env(safe-area-inset-bottom))]");
     expect(mobile).toContain("bottom-[max(1.25rem,env(safe-area-inset-bottom))]");
+    expect(mobile).toContain("!flex w-full");
   });
 });
 
@@ -344,6 +362,13 @@ describe("public copy", () => {
     expect(en.bots.title).toBe("My Agent Team");
     expect(en.bots.backHome).toBe("Back to Home");
     expect(en.bots.home.diagramLabel).toBe("My Agent Team architecture");
+    expect(en.commandPalette.title).toBe("Command Palette");
+    expect(en.commandPalette.open).toBe("Command Palette");
+    expect(en.projects.caseStudy.visit).toBe("Visit");
+    expect(tr.projects.caseStudy.visit).toBe("Ziyaret Et");
+    expect(ja.projects.caseStudy.visit).toBe("サイトを開く");
+    expect(JSON.stringify(locales)).not.toContain("Live Demo");
+    expect(JSON.stringify(locales)).not.toContain("Command palette");
     expect(JSON.stringify(en)).not.toContain("AI Team");
     expect(JSON.stringify(en)).not.toContain('"My Team"');
   });

@@ -116,7 +116,7 @@
     "openSource": "Açık kaynak",
     "visit": "Ziyaret Et",
     "viewSource": "Kaynağı Görüntüle",
-    "visitTitle": "{name} - Canlı Demo'yu Ziyaret Et",
+    "visitTitle": "{name} sitesini ziyaret et",
     "githubTitle": "{name} kaynak kodunu GitHub'da görüntüle",
     "caseStudy": {
       "title": "Vaka çalışması",
@@ -135,7 +135,7 @@
       "forks": "Fork",
       "updated": "Güncelleme",
       "viewGithub": "GitHub'da görüntüle",
-      "liveDemo": "Canlı Demo",
+      "visit": "Ziyaret Et",
       "noDescription": "Açıklama yok."
     },
     "apps": {

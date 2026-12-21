@@ -253,7 +253,7 @@ const liveIsExternal = computed(() =>
           :rel="liveIsExternal ? 'noopener noreferrer' : undefined"
           :class="primaryActionClass"
         >
-          {{ t("projects.caseStudy.liveDemo") }}
+          {{ t("projects.caseStudy.visit") }}
         </Button>
       </footer>
     </SheetContent>

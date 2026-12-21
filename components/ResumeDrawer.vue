@@ -8,6 +8,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import ResumePdfViewer from "@/components/ResumePdfViewer.client.vue";
 import { useResumeDrawer } from "~/composables/use-resume-drawer";
 
 const { t } = useI18n();
@@ -15,6 +16,7 @@ const route = useRoute();
 const router = useRouter();
 const appConfig = useAppConfig();
 const { open, openResumeDrawer } = useResumeDrawer();
+const previewFailed = ref(false);
 
 const resumeUrl = computed(
   () => (appConfig.resumePdfUrl as string | undefined) ?? "/resume.pdf",
@@ -23,14 +25,6 @@ const resumeUrl = computed(
 const isExternal = computed(() => {
   const url = resumeUrl.value;
   return url.startsWith("http://") || url.startsWith("https://");
-});
-
-/** Quiet Chrome PDF chrome; FitH keeps the page readable in a tall drawer. */
-const previewSrc = computed(() => {
-  const url = resumeUrl.value;
-  if (isExternal.value) return url;
-  const join = url.includes("#") ? "&" : "#";
-  return `${url}${join}toolbar=0&navpanes=0&view=FitH`;
 });
 
 const clearResumeQuery = () => {
@@ -50,6 +44,9 @@ const openFromQuery = () => {
 };
 
 watch(() => route.query.resume, openFromQuery, { immediate: true });
+watch(open, (isOpen) => {
+  if (isOpen) previewFailed.value = false;
+});
 
 onMounted(openFromQuery);
 </script>
@@ -59,7 +56,8 @@ onMounted(openFromQuery);
     <SheetContent
       side="right"
       :show-close="false"
-      class="flex w-full flex-col gap-0 p-0 sm:max-w-2xl md:max-w-3xl lg:max-w-4xl"
+      overlay-class="z-[80]"
+      class="z-[80] flex h-[100dvh] w-full max-w-none flex-col gap-0 p-0 sm:max-w-2xl md:max-w-3xl lg:max-w-4xl"
     >
       <div
         class="flex shrink-0 items-center gap-3 border-b border-border/70 px-4 py-3 sm:px-5"
@@ -95,16 +93,17 @@ onMounted(openFromQuery);
         </div>
       </div>
 
-      <div class="relative min-h-0 flex-1 bg-background">
-        <object
-          v-if="open"
-          :data="previewSrc"
-          type="application/pdf"
-          class="absolute inset-0 h-full w-full"
-          :aria-label="t('nav.resume')"
-        >
+      <div class="min-h-0 flex-1 overflow-y-auto bg-neutral-200 dark:bg-neutral-900">
+        <div class="mx-auto w-full px-3 py-4 sm:px-5">
+          <ResumePdfViewer
+            v-if="open && !previewFailed"
+            :src="resumeUrl"
+            :label="t('nav.resume')"
+            @fail="previewFailed = true"
+          />
           <div
-            class="flex h-full min-h-[50dvh] flex-col items-center justify-center gap-4 p-8 text-center text-muted-foreground"
+            v-else
+            class="flex min-h-[50dvh] flex-col items-center justify-center gap-4 p-8 text-center text-muted-foreground"
           >
             <p>{{ t("common.resumeUnavailable") }}</p>
             <Button
@@ -120,7 +119,7 @@ onMounted(openFromQuery);
               {{ t("common.downloadCv") }}
             </Button>
           </div>
-        </object>
+        </div>
       </div>
     </SheetContent>
   </Sheet>

@@ -116,7 +116,7 @@
     "openSource": "Open source",
     "visit": "Visit",
     "viewSource": "View Source",
-    "visitTitle": "Visit {name} - Live Demo",
+    "visitTitle": "Visit {name}",
     "githubTitle": "View {name} source code on GitHub",
     "caseStudy": {
       "title": "Case study",
@@ -135,7 +135,7 @@
       "forks": "Forks",
       "updated": "Updated",
       "viewGithub": "View on GitHub",
-      "liveDemo": "Live Demo",
+      "visit": "Visit",
       "noDescription": "No description provided."
     },
     "apps": {
@@ -1067,11 +1067,11 @@
     }
   },
   "commandPalette": {
-    "title": "Command palette",
+    "title": "Command Palette",
     "description": "Search sections, projects, writing, and actions.",
     "placeholder": "Search",
     "empty": "No matches",
-    "open": "Command palette",
+    "open": "Command Palette",
     "current": "Current",
     "groups": {
       "sections": "Jump",
