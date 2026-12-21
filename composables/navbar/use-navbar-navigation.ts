@@ -213,6 +213,14 @@ export const useNavbarNavigation = () => {
       action: () => scrollToSection("experience"),
     },
     {
+      id: "ai-team",
+      icon: defineAsyncComponent(() =>
+        import("lucide-vue-next").then((m) => m.Network),
+      ),
+      label: t("nav.aiTeam"),
+      action: () => scrollToSection("ai-team"),
+    },
+    {
       id: "current-vibes",
       icon: defineAsyncComponent(() =>
         import("lucide-vue-next").then((m) => m.AudioLines),

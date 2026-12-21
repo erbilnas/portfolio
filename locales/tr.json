@@ -7,6 +7,7 @@
     "projects": "Projeler",
     "currentVibes": "Güncel Vibe'lar",
     "guestbook": "Ziyaret defteri",
+    "aiTeam": "YZ Ekibi",
     "vibesLive": "Canlı",
     "resume": "Özgeçmiş",
     "settings": "Ayarlar",
@@ -1139,6 +1140,21 @@
     "lead": "Tek işe odaklı asistanlar, bir genelkurmay tarafından yönlendirilir. Geri alınamaz işler insan onayını bekler.",
     "backHome": "Ana sayfa",
     "openBots": "Botlar",
+    "home": {
+      "title": "YZ Ekibi",
+      "lead": "Sahip, genelkurmay, dört uzman kümesi ve tek ortak bellek.",
+      "diagramLabel": "YZ ekibi mimarisi",
+      "owner": "Sahip",
+      "memory": "Ortak bellek",
+      "peers": "Bağlı olanlar",
+      "openAgent": "Tüm mimariyi aç",
+      "clusters": {
+        "management": "Yönetim",
+        "technology": "Teknoloji",
+        "finance": "Finans",
+        "operation": "Operasyon"
+      }
+    },
     "filterLabel": "Kategoriye göre süz",
     "orgLabel": "Organizasyon",
     "agentsLabel": "Asistanlar",

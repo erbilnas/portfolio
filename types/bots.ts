@@ -6,6 +6,19 @@ export const BOT_CATEGORY_IDS = [
   "shared",
 ] as const;
 
+export const BOT_CLUSTER_IDS = [
+  "management",
+  "technology",
+  "finance",
+  "operation",
+] as const;
+
+export type BotClusterId = (typeof BOT_CLUSTER_IDS)[number];
+
+export const BOT_EDGE_KINDS = ["command", "peer", "memory"] as const;
+
+export type BotEdgeKind = (typeof BOT_EDGE_KINDS)[number];
+
 export type BotCategoryId = (typeof BOT_CATEGORY_IDS)[number];
 
 export const BOT_FILTER_IDS = ["all", ...BOT_CATEGORY_IDS] as const;
@@ -70,4 +83,11 @@ export interface BotRecord {
   category: BotCategoryId;
   handoff: readonly HandoffStepId[];
   guardrails: readonly GuardrailId[];
+}
+
+export interface BotGraphEdge {
+  id: string;
+  from: BotId;
+  to: BotId;
+  kind: BotEdgeKind;
 }

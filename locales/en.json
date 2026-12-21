@@ -7,6 +7,7 @@
     "projects": "Projects",
     "currentVibes": "Current Vibes",
     "guestbook": "Guestbook",
+    "aiTeam": "AI Team",
     "vibesLive": "Live",
     "resume": "Resume",
     "settings": "Settings",
@@ -1139,6 +1140,21 @@
     "lead": "Single-purpose assistants, routed by a chief of staff. Irreversible work waits for human approval.",
     "backHome": "Home",
     "openBots": "Bots",
+    "home": {
+      "title": "AI Team",
+      "lead": "Owner, chief of staff, four specialist clusters, and one shared memory.",
+      "diagramLabel": "AI team architecture",
+      "owner": "Owner",
+      "memory": "Shared memory",
+      "peers": "Connected",
+      "openAgent": "Open full architecture",
+      "clusters": {
+        "management": "Management",
+        "technology": "Technology",
+        "finance": "Finance",
+        "operation": "Operation"
+      }
+    },
     "filterLabel": "Filter by category",
     "orgLabel": "Organization",
     "agentsLabel": "Assistants",
