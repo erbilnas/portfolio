@@ -18,8 +18,10 @@ import {
   botNeighbors,
   botsInCategory,
   botsInCluster,
+  busPath,
   connectorPath,
   edgeTouchesBot,
+  peerRailPath,
   filterBots,
   getBotById,
   isBotClusterId,
@@ -215,10 +217,22 @@ describe("bot architecture graph", () => {
     expect(edgeTouchesBot(selected[0]!, null)).toBe(false);
   });
 
-  test("builds a cubic connector path between two points", () => {
+  test("builds an orthogonal connector path between two points", () => {
     expect(connectorPath({ x: 10, y: 20 }, { x: 40, y: 80 })).toBe(
-      "M 10.0 20.0 C 10.0 50.0, 40.0 50.0, 40.0 80.0",
+      "M 10.0 20.0 L 10.0 50.0 L 40.0 50.0 L 40.0 80.0",
     );
+    expect(connectorPath({ x: 12, y: 8 }, { x: 12.4, y: 40 })).toBe(
+      "M 12.0 8.0 L 12.4 40.0",
+    );
+    expect(busPath({ x: 50, y: 10 }, { x: 90, y: 70 }, 40)).toBe(
+      "M 50.0 10.0 L 50.0 40.0 L 90.0 40.0 L 90.0 70.0",
+    );
+    expect(
+      peerRailPath(
+        { x: 40, y: 20, left: 24 },
+        { x: 40, y: 80, left: 24 },
+      ),
+    ).toBe("M 24.0 20.0 L 10.0 20.0 L 10.0 80.0 L 24.0 80.0");
     expect(isBotClusterId("management")).toBe(true);
     expect(isBotClusterId("leadership")).toBe(false);
   });
@@ -247,6 +261,8 @@ describe("public copy", () => {
       expect(copy.home.openAgent, `${locale} home open`).toBeTruthy();
       expect(copy.home.peers, `${locale} home peers`).toBeTruthy();
       expect(messages.nav.aiTeam, `${locale} nav aiTeam`).toBeTruthy();
+      expect(copy.title, `${locale} bots title`).toBeTruthy();
+      expect(copy.backHome, `${locale} back home`).toBeTruthy();
 
       for (const cluster of BOT_CLUSTER_IDS) {
         expect(
@@ -270,6 +286,15 @@ describe("public copy", () => {
         expect(copy.guardrails[guardrail], `${locale} guardrail ${guardrail}`).toBeTruthy();
       }
     }
+  });
+
+  test("renames the public team labels to My Team in English", () => {
+    expect(en.nav.aiTeam).toBe("My Team");
+    expect(en.bots.home.title).toBe("My Team");
+    expect(en.bots.title).toBe("My Team");
+    expect(en.bots.backHome).toBe("Back to Home");
+    expect(en.bots.home.diagramLabel).toBe("My Team architecture");
+    expect(JSON.stringify(en)).not.toContain("AI Team");
   });
 
   test("keeps public bot copy free of secrets and private identifiers", () => {

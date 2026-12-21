@@ -268,7 +268,7 @@ const actionCommands = computed<ActionCommand[]>(() => {
       id: "action-bots",
       group: "actions",
       label: t("commandPalette.openBots"),
-      keywords: ["bots", "agents", "architecture", "ai", "assistants"],
+      keywords: ["bots", "agents", "architecture", "team", "my team", "assistants"],
       run: () => navigateTo("/bots"),
     },
   ];

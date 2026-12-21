@@ -176,16 +176,36 @@ export function connectorPath(
   from: { x: number; y: number },
   to: { x: number; y: number },
 ): string {
-  const midY = (from.y + to.y) / 2;
-  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} C ${from.x.toFixed(1)} ${midY.toFixed(1)}, ${to.x.toFixed(1)} ${midY.toFixed(1)}, ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+  const x1 = from.x.toFixed(1);
+  const y1 = from.y.toFixed(1);
+  const x2 = to.x.toFixed(1);
+  const y2 = to.y.toFixed(1);
+  if (Math.abs(from.x - to.x) < 1.5) {
+    return `M ${x1} ${y1} L ${x2} ${y2}`;
+  }
+  const midY = ((from.y + to.y) / 2).toFixed(1);
+  return `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`;
+}
+
+export function busPath(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  busY: number,
+): string {
+  const x1 = from.x.toFixed(1);
+  const y1 = from.y.toFixed(1);
+  const x2 = to.x.toFixed(1);
+  const y2 = to.y.toFixed(1);
+  const yBus = busY.toFixed(1);
+  return `M ${x1} ${y1} L ${x1} ${yBus} L ${x2} ${yBus} L ${x2} ${y2}`;
 }
 
 export function peerRailPath(
   from: { x: number; y: number; left: number },
   to: { x: number; y: number; left: number },
 ): string {
-  const railX = Math.min(from.left, to.left) - 10;
-  return `M ${from.left.toFixed(1)} ${from.y.toFixed(1)} C ${railX.toFixed(1)} ${from.y.toFixed(1)}, ${railX.toFixed(1)} ${to.y.toFixed(1)}, ${to.left.toFixed(1)} ${to.y.toFixed(1)}`;
+  const railX = (Math.min(from.left, to.left) - 14).toFixed(1);
+  return `M ${from.left.toFixed(1)} ${from.y.toFixed(1)} L ${railX} ${from.y.toFixed(1)} L ${railX} ${to.y.toFixed(1)} L ${to.left.toFixed(1)} ${to.y.toFixed(1)}`;
 }
 
 export function parseBotRouteQuery(query: {
