@@ -1,5 +1,6 @@
 import { sponsoredApps } from "~/constants/sponsored-apps";
 import type { Project } from "~/types/projects";
+import { getPayloadCachedData } from "~/utils/payload-cached-data";
 
 const normalizeProjectId = (value: string) =>
   value.toLowerCase().replace(/[\s-_]/g, "");
@@ -11,6 +12,7 @@ export const useProjectsData = () => {
   >("/api/github/repos", {
     key: "home-github-repos",
     lazy: true,
+    getCachedData: getPayloadCachedData,
   });
 
   const sponsoredIds = computed(() => {

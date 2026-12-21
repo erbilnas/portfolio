@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { Ref } from "vue";
 import { ref } from "vue";
+import { getPayloadCachedData } from "~/utils/payload-cached-data";
 
 interface LifetimeStats {
   age: number;
@@ -11,6 +12,7 @@ const sectionRef: Ref<HTMLElement | null> = ref(null);
 const { data: lifetimeStats } = useFetch<LifetimeStats>("/api/lifetime-stats", {
   key: "home-lifetime-stats",
   lazy: true,
+  getCachedData: getPayloadCachedData,
 });
 const age = computed(() => lifetimeStats.value?.age ?? 0);
 
