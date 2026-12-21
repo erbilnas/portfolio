@@ -6,13 +6,14 @@ import type {
   TraktWatchedDetail,
 } from "~/types/current-vibes";
 import type { TerminalVibesSnapshot } from "~/utils/terminal";
+import { getPayloadCachedData } from "~/utils/payload-cached-data";
 
 export const useTerminalVibes = () => {
   const { t } = useI18n();
 
   const { data: musicData, pending: musicPending } = useFetch<MusicPlayer>(
     "/api/music",
-    { key: "vibes-music", lazy: true, server: false },
+    { key: "vibes-music", lazy: true, server: false, getCachedData: getPayloadCachedData },
   );
   const { data: gameData, pending: gamePending } = useFetch<
     GameDetails | { status: number; message: string }
@@ -20,6 +21,7 @@ export const useTerminalVibes = () => {
     key: "vibes-video-games",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: readingData, pending: readingPending } = useFetch<
     GoodreadsBook | { status: number; message: string } | null
@@ -27,6 +29,7 @@ export const useTerminalVibes = () => {
     key: "vibes-goodreads",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: traktData, pending: traktPending } = useFetch<
     TraktWatchedDetail | null
@@ -34,6 +37,7 @@ export const useTerminalVibes = () => {
     key: "vibes-trakt-history",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: githubData, pending: githubPending } = useFetch<
     GitHubStats | { status: number; message: string }
@@ -41,6 +45,7 @@ export const useTerminalVibes = () => {
     key: "vibes-github",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
 
   const pending = computed(
