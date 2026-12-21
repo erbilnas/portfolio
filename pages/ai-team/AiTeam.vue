@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import BotArchitectureBoard from "~/components/bots/BotArchitectureBoard.vue";
-import BotDetailPanel from "~/components/bots/BotDetailPanel.vue";
-import { bots } from "~/constants/bots";
 import type { BotId } from "~/types/bots";
-import { botClusterOf, botNeighbors, getBotById } from "~/utils/bots";
 const { t } = useI18n();
 const reducedMotion = useHydrationSafeReducedMotion();
 
@@ -11,19 +8,6 @@ const sectionRef = ref<HTMLElement | null>(null);
 useObserver("My Agent Team", sectionRef);
 
 const selectedId = ref<BotId>("chief-of-staff");
-const selectedBot = computed(() => getBotById(bots, selectedId.value));
-const neighbors = computed(() =>
-  botNeighbors(selectedId.value).filter((id) => id !== selectedId.value),
-);
-
-const categoryLabel = computed(() => {
-  const bot = selectedBot.value;
-  if (!bot) return "";
-  const cluster = botClusterOf(bot.id);
-  if (cluster) return t(`bots.home.clusters.${cluster}`);
-  if (bot.id === "persistent-bot-memory") return t("bots.home.memory");
-  return t(`bots.filters.${bot.category}`);
-});
 
 const selectBot = (id: BotId) => {
   selectedId.value = id;
@@ -58,16 +42,7 @@ const selectBot = (id: BotId) => {
         <BotArchitectureBoard
           :selected-id="selectedId"
           :reduced-motion="reducedMotion"
-          @select="selectBot"
-        />
-
-        <BotDetailPanel
-          v-if="selectedBot"
-          class="mx-auto w-full max-w-3xl"
-          :bot="selectedBot"
-          :category-label="categoryLabel"
-          :neighbors="neighbors"
-          open-to-architecture
+          show-inspector
           @select="selectBot"
         />
       </div>

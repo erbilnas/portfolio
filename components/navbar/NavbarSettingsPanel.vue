@@ -586,14 +586,19 @@ const onTabKeydown = (event: KeyboardEvent) => {
       </div>
     </section>
 
-    <section aria-labelledby="sources-label">
-      <p
-        id="sources-label"
-        class="mb-2 text-[12px] font-medium text-neutral-700 dark:text-neutral-300"
+    <details class="group border-t border-neutral-950/[0.06] pt-4 dark:border-white/10">
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between gap-3 text-[12px] font-medium text-neutral-700 marker:content-none dark:text-neutral-300 [&::-webkit-details-marker]:hidden"
       >
-        {{ t("settings.sources") }}
-      </p>
-      <ul class="flex flex-col gap-2">
+        <span id="sources-label">{{ t("settings.sources") }}</span>
+        <span
+          class="text-neutral-400 transition-transform duration-150 group-open:rotate-180 dark:text-neutral-500"
+          aria-hidden="true"
+        >
+          ▾
+        </span>
+      </summary>
+      <ul class="mt-3 flex flex-col gap-2" aria-labelledby="sources-label">
         <li
           v-for="{ name, description } in providers"
           :key="name"
@@ -611,6 +616,6 @@ const onTabKeydown = (event: KeyboardEvent) => {
           </span>
         </li>
       </ul>
-    </section>
+    </details>
   </div>
 </template>

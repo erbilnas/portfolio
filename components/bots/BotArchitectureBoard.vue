@@ -26,6 +26,7 @@ import {
   BOT_EDGE_GAP,
   BOT_GRAPH_EDGES,
   BOT_MEMORY_ID,
+  botClusterOf,
   botNeighbors,
   botsInCluster,
   busBranchPath,
@@ -37,10 +38,14 @@ import {
   sideBusPath,
 } from "~/utils/bots";
 
-const props = defineProps<{
-  selectedId: BotId;
-  reducedMotion: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    selectedId: BotId;
+    reducedMotion: boolean;
+    showInspector?: boolean;
+  }>(),
+  { showInspector: false },
+);
 
 const emit = defineEmits<{
   select: [id: BotId];
@@ -400,6 +405,15 @@ watch(
 const owner = getBotById(bots, "owner");
 const chief = getBotById(bots, "chief-of-staff");
 const memory = getBotById(bots, BOT_MEMORY_ID);
+const selectedBot = computed(() => getBotById(bots, props.selectedId));
+const inspectorCategory = computed(() => {
+  const bot = selectedBot.value;
+  if (!bot) return "";
+  const cluster = botClusterOf(bot.id);
+  if (cluster) return t(`bots.home.clusters.${cluster}`);
+  if (bot.id === BOT_MEMORY_ID) return t("bots.home.memory");
+  return t(`bots.filters.${bot.category}`);
+});
 
 const nodeClass = (id: BotId) => {
   const state = nodeState(id);
@@ -620,6 +634,33 @@ const nodeClass = (id: BotId) => {
       </button>
     </div>
   </div>
+    </div>
+
+    <div
+      v-if="showInspector && selectedBot"
+      class="bot-inspector mt-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+      data-bot-inspector
+    >
+      <div class="min-w-0">
+        <p class="text-[13px] text-neutral-500 dark:text-neutral-400">
+          {{ inspectorCategory }}
+        </p>
+        <p class="mt-0.5 text-sm font-medium text-neutral-950 dark:text-white">
+          {{ agentName(selectedBot.id) }}
+          <span class="font-normal text-neutral-500 dark:text-neutral-400">
+            · {{ agentRole(selectedBot.id) }}
+          </span>
+        </p>
+        <p class="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+          {{ t(`bots.agents.${selectedBot.id}.responsibility`) }}
+        </p>
+      </div>
+      <NuxtLink
+        :to="{ path: '/bots', query: { agent: selectedBot.id } }"
+        class="shrink-0 text-sm text-neutral-700 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:text-neutral-300 dark:hover:text-white dark:focus-visible:ring-neutral-500"
+      >
+        {{ t("bots.home.openAgent") }}
+      </NuxtLink>
     </div>
   </div>
 </template>

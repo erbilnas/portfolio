@@ -9,7 +9,6 @@ import {
 } from "@/utils/rounded-rect-progress";
 import { useCommandPalette } from "@/composables/use-command-palette";
 import { Menu, Search, X } from "lucide-vue-next";
-import NavbarVibesDockMark from "./NavbarVibesDockMark.vue";
 import NavbarVibesPreviewBlock from "./NavbarVibesPreviewBlock.vue";
 import type { NavigationItem } from "./navbar.types";
 
@@ -232,7 +231,7 @@ watch(sectionLabel, async () => {
         class="fixed bottom-0 left-0 right-0 z-50 overflow-hidden rounded-t-3xl rounded-b-none bg-white/95 px-3 pb-[max(5.75rem,calc(env(safe-area-inset-bottom)+4.75rem))] backdrop-blur-md dark:bg-neutral-950/95"
         @click.stop
       >
-        <div class="flex justify-center pt-2.5" aria-hidden="true">
+        <div class="flex justify-center px-3 pb-3 pt-3.5" aria-hidden="true">
           <span
             class="h-1 w-9 rounded-full bg-neutral-300 dark:bg-neutral-600"
           />
@@ -267,10 +266,6 @@ watch(sectionLabel, async () => {
                   v-if="item.badge"
                   class="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-neutral-950 dark:bg-white"
                   aria-hidden="true"
-                />
-                <NavbarVibesDockMark
-                  v-else-if="item.id === 'current-vibes' && vibesPreview"
-                  :preview="vibesPreview"
                 />
               </span>
               <span class="flex min-w-0 flex-1 flex-col gap-1">

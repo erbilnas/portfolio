@@ -7,6 +7,7 @@ import ExperienceEntry from "./ExperienceEntry.vue";
 
 interface Props {
   items: TimelineItem[];
+  measureItems?: TimelineItem[];
 }
 
 const props = defineProps<Props>();
@@ -90,6 +91,13 @@ const SETTLE_MS = 320;
 const peekCount = computed(() =>
   Math.min(2, Math.max(0, count.value - activeIndex.value - 1)),
 );
+const sizerItems = computed(() =>
+  props.measureItems?.length ? props.measureItems : props.items,
+);
+const reservedPeekPadding = computed(() => {
+  const reserved = Math.min(2, Math.max(0, sizerItems.value.length - 1));
+  return `${reserved * PEEK_STEP_PX + (reserved ? 4 : 0)}px`;
+});
 
 const swipe = ref<{
   pointerId: number;
@@ -216,62 +224,89 @@ const frontCardClass = computed(() => {
     <div
       class="touch-pan-y"
       aria-live="polite"
-      :style="{
-        paddingBottom: `${peekCount * PEEK_STEP_PX + (peekCount ? 4 : 0)}px`,
-      }"
+      :style="{ paddingBottom: reservedPeekPadding }"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="endSwipe"
       @pointercancel="endSwipe"
     >
       <div class="relative">
-        <!-- Peek shells match the front card; outer padding keeps nav clear. -->
-        <div
-          v-for="n in peekCount"
-          :key="`peek-${n}`"
-          class="pointer-events-none absolute inset-0 origin-top rounded-2xl border border-foreground/20 bg-neutral-100 dark:border-white/20 dark:bg-neutral-900"
-          :class="
-            reducedMotion
-              ? ''
-              : 'transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]'
-          "
-          :style="{
-            transform: `translate3d(0, ${n * PEEK_STEP_PX}px, 0) scale(${1 - n * 0.035})`,
-            zIndex: 10 - n,
-          }"
-          aria-hidden="true"
-        />
-
-        <Transition :name="reducedMotion ? 'stack-static' : slideName">
+        <!-- Invisible copies size the deck to the tallest card so arrows stay put. -->
+        <div class="invisible grid" aria-hidden="true">
           <article
-            v-if="activeItem"
-            :key="itemKey(activeItem, activeIndex)"
-            class="relative z-20 select-none rounded-2xl border border-foreground/15 bg-white p-5 will-change-transform md:p-6 dark:border-white/15 dark:bg-neutral-950"
-            :class="frontCardClass"
-            :style="frontCardStyle"
+            v-for="(item, index) in sizerItems"
+            :key="`sizer-${itemKey(item, index)}`"
+            class="col-start-1 row-start-1 rounded-2xl border border-transparent p-5 md:p-6"
           >
             <header class="mb-4">
-              <p class="text-sm font-medium text-gray-600 dark:text-gray-400">
-                {{ org(activeItem) }}
+              <p class="text-sm font-medium">
+                {{ org(item) }}
               </p>
-              <h3
-                class="mt-1 text-xl font-semibold tracking-tight text-gray-900 md:text-2xl dark:text-white"
-              >
-                {{ title(activeItem) }}
+              <h3 class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
+                {{ title(item) }}
               </h3>
-              <p class="mt-1.5 text-sm text-gray-500 dark:text-gray-500">
-                {{ meta(activeItem) }}
+              <p class="mt-1.5 text-sm">
+                {{ meta(item) }}
               </p>
             </header>
-
             <ExperienceEntry
-              v-if="activeItem.type === 'experience'"
-              :experience="activeItem.data"
+              v-if="item.type === 'experience'"
+              :experience="item.data"
               compact
             />
-            <EducationEntry v-else :education="activeItem.data" compact />
+            <EducationEntry v-else :education="item.data" compact />
           </article>
-        </Transition>
+        </div>
+
+        <div class="absolute inset-0">
+          <!-- Peek shells match the front card; reserved padding keeps nav clear. -->
+          <div
+            v-for="n in peekCount"
+            :key="`peek-${n}`"
+            class="pointer-events-none absolute inset-0 origin-top rounded-2xl border border-foreground/20 bg-neutral-100 dark:border-white/20 dark:bg-neutral-900"
+            :class="
+              reducedMotion
+                ? ''
+                : 'transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]'
+            "
+            :style="{
+              transform: `translate3d(0, ${n * PEEK_STEP_PX}px, 0) scale(${1 - n * 0.035})`,
+              zIndex: 10 - n,
+            }"
+            aria-hidden="true"
+          />
+
+          <Transition :name="reducedMotion ? 'stack-static' : slideName">
+            <article
+              v-if="activeItem"
+              :key="itemKey(activeItem, activeIndex)"
+              class="relative z-20 h-full select-none rounded-2xl border border-foreground/15 bg-white p-5 will-change-transform md:p-6 dark:border-white/15 dark:bg-neutral-950"
+              :class="frontCardClass"
+              :style="frontCardStyle"
+            >
+              <header class="mb-4">
+                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">
+                  {{ org(activeItem) }}
+                </p>
+                <h3
+                  class="mt-1 text-xl font-semibold tracking-tight text-gray-900 md:text-2xl dark:text-white"
+                >
+                  {{ title(activeItem) }}
+                </h3>
+                <p class="mt-1.5 text-sm text-gray-500 dark:text-gray-500">
+                  {{ meta(activeItem) }}
+                </p>
+              </header>
+
+              <ExperienceEntry
+                v-if="activeItem.type === 'experience'"
+                :experience="activeItem.data"
+                compact
+              />
+              <EducationEntry v-else :education="activeItem.data" compact />
+            </article>
+          </Transition>
+        </div>
       </div>
     </div>
 

@@ -324,6 +324,13 @@ describe("public copy", () => {
       expect(copy.seoDescription.length).toBeGreaterThan(0);
       expect(copy.home.title, `${locale} home title`).toBeTruthy();
       expect(copy.home.lead, `${locale} home lead`).toBeTruthy();
+      expect(copy.home.lead.endsWith("."), `${locale} home lead period`).toBe(
+        false,
+      );
+      expect(
+        messages.guestbook.description.endsWith("."),
+        `${locale} guestbook description period`,
+      ).toBe(false);
       expect(copy.home.openAgent, `${locale} home open`).toBeTruthy();
       expect(copy.home.peers, `${locale} home peers`).toBeTruthy();
       expect(messages.nav.aiTeam, `${locale} nav aiTeam`).toBeTruthy();
@@ -362,6 +369,8 @@ describe("public copy", () => {
     expect(en.bots.title).toBe("My Agent Team");
     expect(en.bots.backHome).toBe("Back to Home");
     expect(en.bots.home.diagramLabel).toBe("My Agent Team architecture");
+    expect(en.bots.home.lead).toBe("How my personal AI team is organized");
+    expect(en.guestbook.description).toBe("Leave a quick note before you go");
     expect(en.bots.home.slideToView).toBe("Slide to view");
     expect(tr.bots.home.slideToView).toBeTruthy();
     expect(ja.bots.home.slideToView).toBeTruthy();

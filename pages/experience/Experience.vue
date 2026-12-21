@@ -29,6 +29,14 @@ const tabs = computed(() => [
 ]);
 
 const timelineItems = useTimelineItems(activeTabKey);
+const workTabKey = ref<ExperienceTabKey>("workExperience");
+const educationTabKey = ref<ExperienceTabKey>("education");
+const workItems = useTimelineItems(workTabKey);
+const educationItems = useTimelineItems(educationTabKey);
+const measureItems = computed(() => [
+  ...workItems.value,
+  ...educationItems.value,
+]);
 </script>
 
 <template>
@@ -69,7 +77,10 @@ const timelineItems = useTimelineItems(activeTabKey);
             role="tabpanel"
             :aria-labelledby="`experience-tab-${activeTabKey}`"
           >
-            <ExperienceStack :items="timelineItems" />
+            <ExperienceStack
+              :items="timelineItems"
+              :measure-items="measureItems"
+            />
           </div>
         </Transition>
       </div>
