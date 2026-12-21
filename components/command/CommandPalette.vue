@@ -360,10 +360,10 @@ const flatIndex = (command: ActionCommand) =>
   <Dialog v-model:open="open">
     <DialogPortal>
       <DialogOverlay
-        class="fixed inset-0 z-50 bg-black/40 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 dark:bg-black/60"
+        class="fixed inset-0 z-[100000] bg-black/40 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 dark:bg-black/60"
       />
       <DialogContent
-        class="fixed left-1/2 top-[12vh] z-50 w-[min(36rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-[22px] border-0 bg-transparent p-0 shadow-none outline-none"
+        class="fixed left-1/2 top-[12vh] z-[100001] w-[min(36rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-[22px] border-0 bg-transparent p-0 shadow-none outline-none"
         @open-auto-focus.prevent
       >
       <LiquidGlass
