@@ -156,10 +156,11 @@ watch(motionAllowed, () => {
           <div
             class="mt-10 flex w-full flex-col items-center gap-5 md:mt-14 md:gap-6"
           >
-            <WelcomeActions />
+            <WelcomeActions>
+              <VisitorWave />
+            </WelcomeActions>
             <SocialLinks :magnet-enabled="magnetEnabled" />
             <NowStatusBadge />
-            <VisitorWave />
           </div>
         </div>
       </div>

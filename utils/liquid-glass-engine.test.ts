@@ -127,7 +127,7 @@ describe("liquid glass vue hosts", () => {
       "utf8",
     );
     expect(src).toContain('data-glass-host=""');
-    expect(src).not.toMatch(/layout === 'inline' \? '[^']*relative/);
+    expect(src).toContain("layout === 'inline' ? 'relative inline-flex max-w-full' : ''");
     expect(src).not.toMatch(/: 'relative'/);
   });
 

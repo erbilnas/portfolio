@@ -25,7 +25,7 @@
     v-else
     data-glass-host=""
     :class="[
-      layout === 'inline' ? 'inline-flex max-w-full' : '',
+      layout === 'inline' ? 'relative inline-flex max-w-full' : '',
       containerClass,
     ]"
     :style="{ borderRadius: `${radius}px` }"

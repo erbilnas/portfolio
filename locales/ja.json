@@ -7,7 +7,7 @@
     "projects": "プロジェクト",
     "currentVibes": "現在の活動",
     "guestbook": "芳名録",
-    "aiTeam": "AIチーム",
+    "aiTeam": "マイチーム",
     "vibesLive": "ライブ",
     "resume": "履歴書",
     "settings": "設定",
@@ -15,7 +15,7 @@
     "menu": "メニュー",
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる",
-    "bots": "ボット"
+    "bots": "マイチーム"
   },
   "settings": {
     "title": "設定",
@@ -79,7 +79,8 @@
     "introduction": "私、{name}です。",
     "name": "Erbil",
     "socialMore": "もっと",
-    "actionsLabel": "履歴書とサイト",
+    "actionsLabel": "履歴書と挨拶",
+    "sitesLabel": "SkillsとScripts",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
     "sitesSkillsMark": "AI",
@@ -1090,7 +1091,7 @@
     "emailCopied": "メールをコピーしました",
     "emailCopyFailed": "メールをコピーできませんでした",
     "openTerminal": "ターミナルを開く",
-    "openBots": "ボット"
+    "openBots": "マイチーム"
   },
   "terminal": {
     "title": "ターミナル",
@@ -1142,16 +1143,16 @@
     "alt": "Erbil Nas、シニアソフトウェアエンジニア、erbilnas.com"
   },
   "bots": {
-    "title": "ボット",
-    "seoTitle": "ボット · Erbil Nas",
-    "seoDescription": "単機能の個人向けAIアシスタント群の公開アーキテクチャ。振り分け、独立レビュー、人の承認までを示します。",
+    "title": "マイチーム",
+    "seoTitle": "マイチーム · Erbil Nas",
+    "seoDescription": "単機能の個人向けアシスタントチームの公開アーキテクチャ。振り分け、独立レビュー、人の承認までを示します。",
     "lead": "単機能のアシスタントを参謀役が振り分けます。取り消せない作業は人の承認を待ちます。",
-    "backHome": "ホーム",
-    "openBots": "ボット",
+    "backHome": "ホームに戻る",
+    "openBots": "マイチーム",
     "home": {
-      "title": "AIチーム",
+      "title": "マイチーム",
       "lead": "オーナー、参謀役、四つの担当クラスタ、ひとつの共有メモリ。",
-      "diagramLabel": "AIチームの構成",
+      "diagramLabel": "マイチームの構成",
       "owner": "オーナー",
       "memory": "共有メモリ",
       "peers": "つながり",
