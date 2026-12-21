@@ -380,6 +380,19 @@
   contain-intrinsic-size: auto none auto 28rem;
 }
 
+/* Liquid glass toasts: blur the page behind the toast. Light fill comes from
+   Sonner.vue (`bg-white/90`); the dark fill is overridden below. */
+[data-sonner-toast].liquid-glass-toast {
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.dark [data-sonner-toast].liquid-glass-toast {
+  background: rgb(10 10 10 / 0.9);
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.15);
+}
+
 /* Ensure custom cursor appears above Sonner toasts */
 /* Using global styles outside of @layer to ensure highest priority */
 [data-sonner-toaster],

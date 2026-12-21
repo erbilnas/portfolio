@@ -8,6 +8,8 @@ import {
   useForwardPropsEmits,
 } from "reka-ui"
 import { cn } from "@/lib/utils"
+import GlassLayer from "@/components/ui/liquid-glass/GlassLayer.vue"
+import { useLiquidGlass } from "~/composables/use-liquid-glass"
 
 const props = defineProps<SwitchRootProps & { class?: HTMLAttributes["class"] }>()
 
@@ -16,6 +18,24 @@ const emits = defineEmits<SwitchRootEmits>()
 const delegatedProps = reactiveOmit(props, "class")
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
+
+const { enabled } = useLiquidGlass()
+const swelling = ref(false)
+let swellTimer = 0
+
+watch(
+  () => props.modelValue ?? props.checked,
+  () => {
+    if (!enabled.value) return
+    swelling.value = true
+    window.clearTimeout(swellTimer)
+    swellTimer = window.setTimeout(() => {
+      swelling.value = false
+    }, 280)
+  },
+)
+
+onUnmounted(() => window.clearTimeout(swellTimer))
 </script>
 
 <template>
@@ -27,8 +47,23 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     )"
   >
     <SwitchThumb
-      :class="cn('pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5')"
+      data-glass-host=""
+      :class="cn(
+        'pointer-events-none relative isolate block h-5 w-5 rounded-full bg-background ring-0',
+        enabled
+          ? 'shadow-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+          : 'shadow-lg transition-transform',
+        swelling && enabled ? 'scale-110' : '',
+        'data-[state=checked]:translate-x-5',
+      )"
     >
+      <GlassLayer
+        v-if="enabled"
+        material="tinted"
+        :swell="true"
+        :pull="false"
+        trigger="[role='switch']"
+      />
       <slot name="thumb" />
     </SwitchThumb>
   </SwitchRoot>

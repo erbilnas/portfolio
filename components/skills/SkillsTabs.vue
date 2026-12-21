@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
+import GlassLens from "@/components/ui/liquid-glass/GlassLens.vue";
+import { useLiquidGlass } from "~/composables/use-liquid-glass";
 
 interface Props {
   tabs: string[];
@@ -12,6 +14,7 @@ interface Emits {
 
 defineProps<Props>();
 const emit = defineEmits<Emits>();
+const { enabled } = useLiquidGlass();
 </script>
 
 <template>
@@ -26,10 +29,15 @@ const emit = defineEmits<Emits>();
     class="max-w-full"
   >
     <div
-      class="inline-flex max-w-full items-center gap-0.5 overflow-x-auto p-1.5 scrollbar-hide"
+      class="relative isolate inline-flex max-w-full items-center gap-0.5 overflow-x-auto p-1.5 scrollbar-hide"
       role="tablist"
+      data-glass-host=""
       :aria-label="$t('skills.title')"
     >
+      <GlassLens
+        v-if="enabled"
+        :value="activeTab"
+      />
       <button
         v-for="tab in tabs"
         :id="`skills-tab-${tab}`"
@@ -38,15 +46,21 @@ const emit = defineEmits<Emits>();
         role="tab"
         :aria-selected="activeTab === tab"
         :aria-controls="`skills-panel-${tab}`"
-        class="shrink-0 rounded-[12px] px-3.5 py-2 text-[13px] transition-[background-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black md:px-4"
+        class="relative shrink-0 rounded-[12px] px-3.5 py-2 text-[13px] transition-[background-color,color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black md:px-4 [[data-glass-moving]_&]:transition-none"
         :class="
           activeTab === tab
-            ? 'bg-neutral-950/[0.08] font-medium text-neutral-950 dark:bg-white/[0.12] dark:text-white'
+            ? 'font-medium text-neutral-950 dark:text-white'
             : 'font-normal text-neutral-500 hover:bg-neutral-950/[0.04] hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-white/[0.06] dark:hover:text-neutral-100'
         "
         @click="emit('update:activeTab', tab)"
       >
-        {{ tab }}
+        <span
+          v-if="activeTab === tab"
+          aria-hidden="true"
+          data-glass-highlight=""
+          class="absolute inset-0 rounded-[12px] bg-neutral-950/[0.08] dark:bg-white/[0.12] [[data-glass-moving]_&]:opacity-0"
+        />
+        <span class="relative z-20">{{ tab }}</span>
       </button>
     </div>
   </LiquidGlass>
