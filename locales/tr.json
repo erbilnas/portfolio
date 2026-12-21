@@ -46,8 +46,6 @@
     "highContrastDescription": "Daha güçlü metin kontrastı",
     "newYearTheme": "Yılbaşı teması",
     "newYearThemeDescription": "Sıcak ışıklar ve kar",
-    "persona": "Görünüm",
-    "personaDescription": "Mühendis, İşe alım veya Oyuncu",
     "uiSounds": "Arayüz sesleri",
     "uiSoundsDescription": "Yumuşak tıklar ve kısa ezgiler",
     "retroCrtTheme": "Retro CRT teması",
@@ -94,22 +92,6 @@
       "hâlâ öğrenen, hâlâ meraklı"
     ],
     "letsStart": "Haydi"
-  },
-  "persona": {
-    "label": "Görünüm",
-    "engineer": "Mühendis",
-    "recruiter": "İşe alım",
-    "player": "Oyuncu",
-    "recruiterSummary": {
-      "title": "Kariyer özeti",
-      "contact": "İletişim",
-      "impactDelivery": "Yüksek performanslı teslimat platformu çözümleri",
-      "impactPlatforms": "Çapraz platform mobil ve web geliştirme",
-      "impactArchitecture": "Servis sınırları arasında mikro frontend mimarisi"
-    },
-    "playerSummary": {
-      "title": "Oyunlar ve yan projeler"
-    }
   },
   "aboutMe": {
     "description": "Geleceğini sıfırlar ve birlerle inşa etmeye tutkulu, sürekli öğrenmeye meraklı bir yazılım mühendisiyim. Şu anda {age} yaşındayım, Türkiye'de doğdum ve büyüdüm.",
@@ -1089,11 +1071,6 @@
     },
     "toggleTheme": "Temayı değiştir",
     "toggleNewYearTheme": "Yılbaşı temasını değiştir",
-    "viewAs": {
-      "engineer": "Mühendis görünümü",
-      "recruiter": "İşe alım görünümü",
-      "player": "Oyuncu görünümü"
-    },
     "toggleUiSounds": "Arayüz seslerini değiştir",
     "toggleRetroCrt": "Retro CRT temasını değiştir",
     "terminalHint": "İpucu: ` tuşuna basın veya terminal yazın",

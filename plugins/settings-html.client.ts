@@ -34,8 +34,6 @@ export default defineNuxtPlugin((nuxtApp) => {
       html.removeAttribute("data-seasonal-theme");
     }
 
-    html.setAttribute("data-persona", settings.persona.value);
-
     if (settings.retroCrtEnabled.value) {
       html.setAttribute("data-secret-theme", "retro-crt");
     } else {
@@ -54,7 +52,6 @@ export default defineNuxtPlugin((nuxtApp) => {
       settings.highContrast,
       settings.reducedMotion,
       settings.newYearThemeEnabled,
-      settings.persona,
       settings.retroCrtEnabled,
     ],
     applyHtmlClasses,
@@ -67,12 +64,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     settings.hydrateUiSounds();
     settings.hydrateRetroCrt();
     settings.hydrateLiveSky();
-    applyHtmlClasses();
-  });
-
-  // Wait until Nuxt is ready so stored persona cannot change the tree mid-hydration.
-  onNuxtReady(() => {
-    settings.hydratePersona();
     applyHtmlClasses();
   });
 });

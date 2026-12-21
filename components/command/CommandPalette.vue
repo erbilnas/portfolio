@@ -18,7 +18,6 @@ import { useI18nLocale } from "~/composables/use-i18n-locale";
 import { useProjectsData } from "~/composables/use-projects-data";
 import { useResumeDrawer } from "~/composables/use-resume-drawer";
 import { useSettings } from "~/composables/settings";
-import { PERSONAS } from "~/utils/persona";
 import { useTerminalDrawer } from "~/composables/use-terminal-drawer";
 import type { MediumPost } from "~/types/current-vibes";
 import type { Locale } from "~/types/i18n";
@@ -183,25 +182,6 @@ const actionCommands = computed<ActionCommand[]>(() => {
         sounds.playTheme();
       },
     },
-    ...PERSONAS.map((persona) => ({
-      id: `action-persona-${persona}`,
-      group: "actions" as const,
-      label: t(`commandPalette.viewAs.${persona}`),
-      keywords: [
-        "persona",
-        "mode",
-        "view",
-        persona,
-        persona === "engineer" ? "engineering architecture" : "",
-        persona === "recruiter" ? "career resume hiring" : "",
-        persona === "player" ? "games books vibes" : "",
-      ],
-      hint:
-        settings.persona.value === persona
-          ? t("commandPalette.current")
-          : undefined,
-      run: () => settings.setPersona(persona),
-    })),
     {
       id: "action-new-year-theme",
       group: "actions",
