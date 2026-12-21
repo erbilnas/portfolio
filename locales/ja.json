@@ -66,7 +66,13 @@
     "about": "について",
     "builtWith": "Vue、Nuxt、Tailwind CSSで構築",
     "version": "バージョン",
-    "sources": "ソース"
+    "sources": "ソース",
+    "tabAppearance": "外観",
+    "tabAtmosphere": "雰囲気",
+    "tabAccessibility": "アクセシビリティ",
+    "tabAppearanceHint": "外観",
+    "tabAtmosphereHint": "雰囲気とサウンド",
+    "tabAccessibilityHint": "アクセシビリティと操作性"
   },
   "welcome": {
     "hello": "こんにちは",
