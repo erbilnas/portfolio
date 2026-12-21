@@ -1,3 +1,17 @@
+# [6.14.0-preview.20](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.19...v6.14.0-preview.20) (2026-12-21)
+
+
+### Bug Fixes
+
+* **bots:** clarify architecture connectors and My Team labels ([6ff3d30](https://github.com/erbilnas/portfolio/commit/6ff3d306165cc0791d0fa6d18d77eb1d139cf0b8))
+* **ui:** keep glass host positioning explicit ([bb28fb0](https://github.com/erbilnas/portfolio/commit/bb28fb0393fad6e8c240e4a8196aa0a46f9e7cde))
+* **ui:** restore top navbar and polish glass controls ([c954f03](https://github.com/erbilnas/portfolio/commit/c954f03c15eee627967b3aea7e55b507cba7b834))
+
+
+### Features
+
+* **bots:** rename AI Team to My Team and restyle chart ([bf0b460](https://github.com/erbilnas/portfolio/commit/bf0b46051219a91c2a4f4e8cdd0c1d3c18108db7))
+
 # [6.14.0-preview.19](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.18...v6.14.0-preview.19) (2026-12-21)
 
 
