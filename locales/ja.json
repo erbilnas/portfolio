@@ -996,6 +996,7 @@
       "lastPlayed": "前回の再生"
     },
     "skyLine": "{phase} · {weather}",
+    "skyLineAt": "{phase} · {weather} · {location}",
     "sky": {
       "dawn": "夜明け",
       "day": "昼",
@@ -1153,6 +1154,7 @@
       "title": "マイエージェントチーム",
       "lead": "オーナー、参謀役、四つの担当クラスタ、ひとつの共有メモリ。",
       "diagramLabel": "マイエージェントチームの構成",
+      "slideToView": "スライドして表示",
       "owner": "オーナー",
       "memory": "共有メモリ",
       "peers": "つながり",

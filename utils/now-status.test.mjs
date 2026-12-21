@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  githubAvatarUrl,
   githubNowActivity,
+  githubRepoOpenGraphUrl,
   httpHref,
   isApiError,
   pickLiveStatus,
@@ -150,10 +152,21 @@ test("githubNowActivity uses real repo and month data only", () => {
     {
       repo: "portfolio",
       repoUrl: "https://github.com/erbilnas/portfolio",
+      username: "erbilnas",
       monthLabel: "Dec 2026",
       monthCount: 12,
       commits: 9,
       year: 2026,
     },
   );
+});
+
+test("github image helpers build OpenGraph and avatar URLs", () => {
+  assert.equal(
+    githubRepoOpenGraphUrl("https://github.com/erbilnas/portfolio"),
+    "https://opengraph.githubassets.com/1/erbilnas/portfolio",
+  );
+  assert.equal(githubRepoOpenGraphUrl("https://example.com/repo"), undefined);
+  assert.equal(githubAvatarUrl("erbilnas"), "https://github.com/erbilnas.png");
+  assert.equal(githubAvatarUrl("../etc"), undefined);
 });

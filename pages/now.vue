@@ -6,7 +6,9 @@ import NowFeedCard, {
 import { useCurrentVibesData } from "~/composables/current-vibes";
 import { useIstanbulClock } from "~/composables/use-istanbul-clock";
 import {
+  githubAvatarUrl,
   githubNowActivity,
+  githubRepoOpenGraphUrl,
   httpHref,
   pickLiveStatus,
   validBlogPost,
@@ -181,6 +183,7 @@ const cards = computed<NowFeedCardModel[]>(() => {
       category: t("currentVibes.cards.blog.latestPost"),
       title: post.title,
       href: httpHref(post.link),
+      image: coverUrl(post.cover),
     });
   }
 
@@ -205,6 +208,12 @@ const cards = computed<NowFeedCardModel[]>(() => {
       title,
       detail,
       href: httpHref(activity.repoUrl),
+      image:
+        githubRepoOpenGraphUrl(activity.repoUrl) ||
+        githubAvatarUrl(activity.username || github.value?.username),
+      imageFallback: githubAvatarUrl(
+        activity.username || github.value?.username,
+      ),
       bars: monthActivityBars(github.value?.contributionsByMonth),
     });
   }

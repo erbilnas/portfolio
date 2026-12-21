@@ -107,6 +107,12 @@ onMounted(() => {
       "
       @click="sendWave"
     >
+      <Icon
+        name="ph:hand-waving"
+        :size="18"
+        class="shrink-0"
+        aria-hidden="true"
+      />
       <span>{{ waved ? t("wave.sent") : t("wave.action") }}</span>
       <span
         v-if="countLabel"

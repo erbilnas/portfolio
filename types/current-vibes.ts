@@ -25,6 +25,7 @@ export interface MediumPost {
   readTime?: number;
   source?: WritingSource;
   originalSource?: WritingSource;
+  cover?: string;
   stats?: MediumWritingStats;
   recent?: MediumRecentPost[];
 }

@@ -362,6 +362,9 @@ describe("public copy", () => {
     expect(en.bots.title).toBe("My Agent Team");
     expect(en.bots.backHome).toBe("Back to Home");
     expect(en.bots.home.diagramLabel).toBe("My Agent Team architecture");
+    expect(en.bots.home.slideToView).toBe("Slide to view");
+    expect(tr.bots.home.slideToView).toBeTruthy();
+    expect(ja.bots.home.slideToView).toBeTruthy();
     expect(en.commandPalette.title).toBe("Command Palette");
     expect(en.commandPalette.open).toBe("Command Palette");
     expect(en.projects.caseStudy.visit).toBe("Visit");
