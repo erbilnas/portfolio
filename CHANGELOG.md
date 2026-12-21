@@ -1,3 +1,10 @@
+# [6.14.0-preview.26](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.25...v6.14.0-preview.26) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** add explicit typescript devDependency for shadcn-nuxt 2.x ([bd4efbd](https://github.com/erbilnas/portfolio/commit/bd4efbdf11054719f9323fa6881aaca964cd55c7))
+
 # [6.14.0-preview.25](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.24...v6.14.0-preview.25) (2026-12-21)
 
 
