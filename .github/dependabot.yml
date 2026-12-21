@@ -16,6 +16,13 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Keep semantic-release toolchain aligned on Node 24 and semantic-release v23;
+      # newer plugin majors require Node >= 26.13 and @semantic-release/core and must be upgraded together.
+      - dependency-name: "semantic-release"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@semantic-release/*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
