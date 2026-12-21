@@ -6,6 +6,7 @@ export const DEFAULT_VISITOR_LONGITUDE = 30.39;
 export const DEFAULT_VISITOR_LOCATION = "Sakarya";
 export const DEFAULT_VISITOR_TIMEZONE = "Europe/Istanbul";
 export const IP_GEO_TIMEOUT_MS = 1500;
+export const QUERY_PLACE_MAX_DELTA_DEG = 1.5;
 
 export type VisitorPlaceSource = "query" | "cdn" | "ip" | "default";
 
@@ -57,6 +58,19 @@ export function parseLatLon(
 
 export function atmosphereCacheKey(latitude: number, longitude: number): string {
   return `${roundCoord(latitude).toFixed(PLACE_COORD_DECIMALS)}:${roundCoord(longitude).toFixed(PLACE_COORD_DECIMALS)}`;
+}
+
+export function coordsNear(
+  left: { latitude: number; longitude: number },
+  right: { latitude: number; longitude: number },
+  maxDelta = QUERY_PLACE_MAX_DELTA_DEG,
+): boolean {
+  const lonDelta = Math.abs(left.longitude - right.longitude);
+  const wrappedLon = Math.min(lonDelta, 360 - lonDelta);
+  return (
+    Math.abs(left.latitude - right.latitude) <= maxDelta &&
+    wrappedLon <= maxDelta
+  );
 }
 
 export function sanitizeLocationName(value: unknown): string | undefined {

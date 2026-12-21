@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   atmosphereCacheKey,
+  coordsNear,
   isPrivateIp,
   parseLatLon,
   placeFromIpWhois,
@@ -28,6 +29,23 @@ describe("atmosphereCacheKey", () => {
   test("uses the rounded coordinate bucket", () => {
     expect(atmosphereCacheKey(38.895, -77.036)).toBe("38.90:-77.04");
     expect(atmosphereCacheKey(38.9, -77.04)).toBe("38.90:-77.04");
+  });
+});
+
+describe("coordsNear", () => {
+  test("accepts a nearby refinement and rejects a distant spoof", () => {
+    expect(
+      coordsNear(
+        { latitude: 38.9, longitude: -77.04 },
+        { latitude: 38.91, longitude: -77.02 },
+      ),
+    ).toBe(true);
+    expect(
+      coordsNear(
+        { latitude: 35.68, longitude: 139.69 },
+        { latitude: 40.76, longitude: 30.39 },
+      ),
+    ).toBe(false);
   });
 });
 

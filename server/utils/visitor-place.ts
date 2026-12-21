@@ -1,5 +1,6 @@
 import { clientIpFromProxyHeaders } from "./guestbook-sanitize.mjs";
 import {
+  coordsNear,
   DEFAULT_VISITOR_PLACE,
   IP_GEO_TIMEOUT_MS,
   isPrivateIp,
@@ -12,6 +13,15 @@ import {
 
 const ipPlaceCache = new Map<string, { expiresAt: number; place: VisitorPlace }>();
 const IP_PLACE_TTL_MS = 15 * 60 * 1000;
+const IP_PLACE_CACHE_MAX = 500;
+
+function rememberIpPlace(ip: string, place: VisitorPlace) {
+  if (ipPlaceCache.size >= IP_PLACE_CACHE_MAX) {
+    const oldest = ipPlaceCache.keys().next().value;
+    if (oldest) ipPlaceCache.delete(oldest);
+  }
+  ipPlaceCache.set(ip, { expiresAt: Date.now() + IP_PLACE_TTL_MS, place });
+}
 
 function visitorIp(event: Parameters<typeof getHeader>[0]): string {
   return clientIpFromProxyHeaders({
@@ -24,6 +34,7 @@ function visitorIp(event: Parameters<typeof getHeader>[0]): string {
 async function lookupIpPlace(ip: string): Promise<VisitorPlace | null> {
   const cached = ipPlaceCache.get(ip);
   if (cached && cached.expiresAt > Date.now()) return cached.place;
+  if (cached) ipPlaceCache.delete(ip);
 
   try {
     const response = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}`, {
@@ -33,29 +44,16 @@ async function lookupIpPlace(ip: string): Promise<VisitorPlace | null> {
     if (!response.ok) return null;
     const place = placeFromIpWhois(await response.json());
     if (!place) return null;
-    ipPlaceCache.set(ip, { expiresAt: Date.now() + IP_PLACE_TTL_MS, place });
+    rememberIpPlace(ip, place);
     return place;
   } catch {
     return null;
   }
 }
 
-export async function resolveVisitorPlace(
+async function detectVisitorPlace(
   event: Parameters<typeof getHeader>[0],
 ): Promise<VisitorPlace> {
-  const query = getQuery(event);
-  const queryCoords = parseLatLon(query.lat, query.lon);
-  if (queryCoords) {
-    return {
-      ...queryCoords,
-      location: sanitizeLocationName(getHeader(event, "cf-ipcity")) ?? "",
-      timezone:
-        sanitizeTimeZone(getHeader(event, "cf-timezone")) ??
-        DEFAULT_VISITOR_PLACE.timezone,
-      source: "query",
-    };
-  }
-
   const cdnCoords = parseLatLon(
     getHeader(event, "cf-iplatitude"),
     getHeader(event, "cf-iplongitude"),
@@ -80,4 +78,21 @@ export async function resolveVisitorPlace(
   }
 
   return DEFAULT_VISITOR_PLACE;
+}
+
+export async function resolveVisitorPlace(
+  event: Parameters<typeof getHeader>[0],
+): Promise<VisitorPlace> {
+  const detected = await detectVisitorPlace(event);
+  const query = getQuery(event);
+  const queryCoords = parseLatLon(query.lat, query.lon);
+  if (queryCoords && coordsNear(queryCoords, detected)) {
+    return {
+      ...queryCoords,
+      location: "",
+      timezone: detected.timezone,
+      source: "query",
+    };
+  }
+  return detected;
 }
