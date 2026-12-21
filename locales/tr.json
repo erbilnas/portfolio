@@ -7,7 +7,7 @@
     "projects": "Projeler",
     "currentVibes": "Güncel Vibe'lar",
     "guestbook": "Ziyaret defteri",
-    "aiTeam": "Ajan Ekibim",
+    "aiTeam": "Ekip",
     "vibesLive": "Canlı",
     "resume": "Özgeçmiş",
     "settings": "Ayarlar",
@@ -15,7 +15,7 @@
     "menu": "Menü",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "bots": "Ajan Ekibim"
+    "bots": "Ekip"
   },
   "settings": {
     "title": "Ayarlar",
@@ -1092,7 +1092,7 @@
     "emailCopied": "E-posta kopyalandı",
     "emailCopyFailed": "E-posta kopyalanamadı",
     "openTerminal": "Terminali aç",
-    "openBots": "Ajan Ekibim"
+    "openBots": "Ekip"
   },
   "terminal": {
     "title": "Terminal",
@@ -1144,16 +1144,16 @@
     "alt": "Erbil Nas, Kıdemli Yazılım Mühendisi, erbilnas.com"
   },
   "bots": {
-    "title": "Ajan Ekibim",
-    "seoTitle": "Ajan Ekibim · Erbil Nas",
+    "title": "Ekip",
+    "seoTitle": "Ekip · Erbil Nas",
     "seoDescription": "Tek işe odaklı kişisel asistan ekibinin kamuya açık mimarisi: yönlendirme, bağımsız inceleme ve insan onayı.",
     "lead": "Tek işe odaklı asistanlar, bir genelkurmay tarafından yönlendirilir. Geri alınamaz işler insan onayını bekler.",
     "backHome": "Ana sayfaya dön",
-    "openBots": "Ajan Ekibim",
+    "openBots": "Ekip",
     "home": {
-      "title": "Ajan Ekibim",
+      "title": "Ekip",
       "lead": "Kişisel ajan ekibimin nasıl düzenlendiği",
-      "diagramLabel": "Ajan Ekibim mimarisi",
+      "diagramLabel": "Ekip mimarisi",
       "slideToView": "Görmek için kaydır",
       "owner": "Sahip",
       "memory": "Ortak bellek",

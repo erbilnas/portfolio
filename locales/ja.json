@@ -7,7 +7,7 @@
     "projects": "プロジェクト",
     "currentVibes": "現在の活動",
     "guestbook": "芳名録",
-    "aiTeam": "マイエージェントチーム",
+    "aiTeam": "チーム",
     "vibesLive": "ライブ",
     "resume": "履歴書",
     "settings": "設定",
@@ -15,7 +15,7 @@
     "menu": "メニュー",
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる",
-    "bots": "マイエージェントチーム"
+    "bots": "チーム"
   },
   "settings": {
     "title": "設定",
@@ -1092,7 +1092,7 @@
     "emailCopied": "メールをコピーしました",
     "emailCopyFailed": "メールをコピーできませんでした",
     "openTerminal": "ターミナルを開く",
-    "openBots": "マイエージェントチーム"
+    "openBots": "チーム"
   },
   "terminal": {
     "title": "ターミナル",
@@ -1144,16 +1144,16 @@
     "alt": "Erbil Nas、シニアソフトウェアエンジニア、erbilnas.com"
   },
   "bots": {
-    "title": "マイエージェントチーム",
-    "seoTitle": "マイエージェントチーム · Erbil Nas",
+    "title": "チーム",
+    "seoTitle": "チーム · Erbil Nas",
     "seoDescription": "単機能の個人向けアシスタントチームの公開アーキテクチャ。振り分け、独立レビュー、人の承認までを示します。",
     "lead": "単機能のアシスタントを参謀役が振り分けます。取り消せない作業は人の承認を待ちます。",
     "backHome": "ホームに戻る",
-    "openBots": "マイエージェントチーム",
+    "openBots": "チーム",
     "home": {
-      "title": "マイエージェントチーム",
+      "title": "チーム",
       "lead": "個人のAIチームの構成",
-      "diagramLabel": "マイエージェントチームの構成",
+      "diagramLabel": "チームの構成",
       "slideToView": "スライドして表示",
       "owner": "オーナー",
       "memory": "共有メモリ",
