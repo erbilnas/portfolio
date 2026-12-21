@@ -70,12 +70,47 @@ function getCookie(key: string): string | null {
   return null;
 }
 
-// Simple localStorage implementation to avoid VueUse import on server
-function useLocalStorage<T>(key: string, defaultValue: T) {
+// Simple localStorage implementation to avoid VueUse import on server.
+// Reads stay deferred until after hydration so SSR markup and the first
+// client render both use the same defaults.
+function useLocalStorage<T>(
+  key: string,
+  defaultValue: T,
+  hydrators: Array<() => void>,
+) {
   const storedValue = ref<T>(defaultValue);
+  let hydrated = false;
+  let hydrating = false;
 
-  // Only access localStorage on client side
-  if (process.client && typeof window !== "undefined" && window.localStorage) {
+  const persist = (newValue: T) => {
+    if (!process.client || typeof window === "undefined" || !window.localStorage) {
+      return;
+    }
+    try {
+      const stringValue = JSON.stringify(newValue);
+      window.localStorage.setItem(key, stringValue);
+
+      // Also sync language preference to cookie for SSR
+      if (key === "settings-language") {
+        setCookie("settings-language", stringValue);
+        // Also set i18n cookie for @nuxtjs/i18n module
+        if (typeof newValue === "string") {
+          setCookie("i18n_redirected", newValue);
+        }
+      }
+    } catch (error) {
+      console.warn(`Error writing localStorage key "${key}":`, error);
+    }
+  };
+
+  const hydrate = () => {
+    if (hydrated) return;
+    hydrated = true;
+    if (!process.client || typeof window === "undefined" || !window.localStorage) {
+      return;
+    }
+
+    hydrating = true;
     try {
       // Try to read from cookie first (for language preference)
       if (key === "settings-language") {
@@ -108,29 +143,21 @@ function useLocalStorage<T>(key: string, defaultValue: T) {
       }
     } catch (error) {
       console.warn(`Error reading localStorage key "${key}":`, error);
+    } finally {
+      hydrating = false;
     }
+  };
 
-    // Watch for changes and sync to localStorage and cookies
+  hydrators.push(hydrate);
+
+  if (process.client && typeof window !== "undefined" && window.localStorage) {
     watch(
       storedValue,
       (newValue) => {
-        try {
-          const stringValue = JSON.stringify(newValue);
-          window.localStorage.setItem(key, stringValue);
-          
-          // Also sync language preference to cookie for SSR
-          if (key === "settings-language") {
-            setCookie("settings-language", stringValue);
-            // Also set i18n cookie for @nuxtjs/i18n module
-            if (typeof newValue === "string") {
-              setCookie("i18n_redirected", newValue);
-            }
-          }
-        } catch (error) {
-          console.warn(`Error writing localStorage key "${key}":`, error);
-        }
+        if (hydrating) return;
+        persist(newValue);
       },
-      { deep: true }
+      { deep: true, flush: "sync" },
     );
   }
 
@@ -142,16 +169,45 @@ let settingsInstance: ReturnType<typeof createSettings> | null = null;
 
 function createSettings() {
   const colorMode = useColorMode();
-  const cursorDisabled = useLocalStorage("settings-cursor-disabled", DEFAULT_CURSOR_DISABLED);
-  const language = useLocalStorage<Locale>("settings-language", DEFAULT_LANGUAGE);
-  const reducedMotion = useLocalStorage("settings-reduced-motion", DEFAULT_REDUCED_MOTION);
-  const fontSize = useLocalStorage<FontSize>("settings-font-size", DEFAULT_FONT_SIZE);
-  const fontFamily = useLocalStorage<FontFamily>("settings-font-family", DEFAULT_FONT_FAMILY);
-  const highContrast = useLocalStorage("settings-high-contrast", DEFAULT_HIGH_CONTRAST);
+  const prefHydrators: Array<() => void> = [];
+  const cursorDisabled = useLocalStorage(
+    "settings-cursor-disabled",
+    DEFAULT_CURSOR_DISABLED,
+    prefHydrators,
+  );
+  const language = useLocalStorage<Locale>(
+    "settings-language",
+    DEFAULT_LANGUAGE,
+    prefHydrators,
+  );
+  const reducedMotion = useLocalStorage(
+    "settings-reduced-motion",
+    DEFAULT_REDUCED_MOTION,
+    prefHydrators,
+  );
+  const fontSize = useLocalStorage<FontSize>(
+    "settings-font-size",
+    DEFAULT_FONT_SIZE,
+    prefHydrators,
+  );
+  const fontFamily = useLocalStorage<FontFamily>(
+    "settings-font-family",
+    DEFAULT_FONT_FAMILY,
+    prefHydrators,
+  );
+  const highContrast = useLocalStorage(
+    "settings-high-contrast",
+    DEFAULT_HIGH_CONTRAST,
+    prefHydrators,
+  );
   const languageSwitchToastEnabled = useLocalStorage(
     "settings-language-switch-toast-enabled",
-    DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED
+    DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED,
+    prefHydrators,
   );
+  const hydrateClientPreferences = () => {
+    for (const hydrate of prefHydrators) hydrate();
+  };
   // Stay on the default until client mount so SSR and hydration match.
   const newYearThemeOverride = ref<NewYearThemeOverride>(DEFAULT_NEW_YEAR_THEME);
   const newYearThemeReady = ref(false);
@@ -164,6 +220,7 @@ function createSettings() {
   const liveSkyReady = ref(false);
 
   const toggleCursor = () => {
+    hydrateClientPreferences();
     cursorDisabled.value = !cursorDisabled.value;
   };
 
@@ -172,26 +229,32 @@ function createSettings() {
   };
 
   const setLanguage = (lang: Locale) => {
+    hydrateClientPreferences();
     language.value = lang;
   };
 
   const toggleReducedMotion = () => {
+    hydrateClientPreferences();
     reducedMotion.value = !reducedMotion.value;
   };
 
   const setFontSize = (size: FontSize) => {
+    hydrateClientPreferences();
     fontSize.value = size;
   };
 
   const setFontFamily = (family: FontFamily) => {
+    hydrateClientPreferences();
     fontFamily.value = family;
   };
 
   const toggleHighContrast = () => {
+    hydrateClientPreferences();
     highContrast.value = !highContrast.value;
   };
 
   const toggleLanguageSwitchToast = () => {
+    hydrateClientPreferences();
     languageSwitchToastEnabled.value = !languageSwitchToastEnabled.value;
   };
 
@@ -339,6 +402,7 @@ function createSettings() {
   };
 
   const resetToDefaults = () => {
+    hydrateClientPreferences();
     cursorDisabled.value = DEFAULT_CURSOR_DISABLED;
     languageSwitchToastEnabled.value = DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED;
     newYearThemeOverride.value = DEFAULT_NEW_YEAR_THEME;
@@ -415,6 +479,7 @@ function createSettings() {
     ),
     hydrateLiveSky,
     toggleLiveSky,
+    hydrateClientPreferences,
     resetToDefaults,
   };
 }

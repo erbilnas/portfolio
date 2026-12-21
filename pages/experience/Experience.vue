@@ -6,7 +6,6 @@ import {
   ExperienceTabs,
 } from "~/components/experience";
 import { useTimelineItems } from "~/composables/experience";
-import { useSettings } from "~/composables/settings";
 import type { ExperienceTabKey } from "~/types/experience";
 
 const sectionRef = ref<HTMLElement | null>(null);
@@ -14,7 +13,7 @@ const sectionRef = ref<HTMLElement | null>(null);
 useObserver("Experience", sectionRef);
 
 const { t } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const activeTabKey = ref<ExperienceTabKey>("workExperience");
 

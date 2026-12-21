@@ -18,6 +18,7 @@ import { useI18nLocale } from "~/composables/use-i18n-locale";
 import { useProjectsData } from "~/composables/use-projects-data";
 import { useResumeDrawer } from "~/composables/use-resume-drawer";
 import { useSettings } from "~/composables/settings";
+import { getPayloadCachedData } from "~/utils/payload-cached-data";
 import { useTerminalDrawer } from "~/composables/use-terminal-drawer";
 import type { MediumPost } from "~/types/current-vibes";
 import type { Locale } from "~/types/i18n";
@@ -60,6 +61,7 @@ const { data: writingData } = useFetch<
   key: "vibes-blog",
   lazy: true,
   server: false,
+  getCachedData: getPayloadCachedData,
 });
 
 const query = ref("");

@@ -2,7 +2,6 @@
 import { useActiveNavSection, useI18n } from "#imports";
 import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
 import { useNavbarVibesPreview } from "@/composables/navbar";
-import { useSettings } from "@/composables/settings";
 import {
   roundedRectPerimeter,
   roundedRectProgressPath,
@@ -35,7 +34,7 @@ const { t } = useI18n();
 const route = useRoute();
 const { openCommandPalette } = useCommandPalette();
 const { preview: vibesPreview } = useNavbarVibesPreview();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 const activeNavSection = useActiveNavSection();
 
 const pillRef = ref<HTMLElement | null>(null);

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useCalculateYears } from "~/composables/experience/duration-calculation";
 import { useCalculateYearsFromYear } from "~/composables/experience/duration-calculation";
-import { useSettings } from "~/composables/settings";
 import type { TimelineItem } from "~/types/experience";
 import EducationEntry from "./EducationEntry.vue";
 import ExperienceEntry from "./ExperienceEntry.vue";
@@ -12,7 +11,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 const activeIndex = ref(0);
 const slideDirection = ref<"next" | "prev">("next");
 const calculateYears = useCalculateYears();

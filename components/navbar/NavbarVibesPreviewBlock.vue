@@ -4,8 +4,6 @@
  * Cover + category + title; motion gated by reducedMotion and live state.
  */
 import type { NavbarVibesPreview } from "~/composables/navbar";
-import { useSettings } from "~/composables/settings";
-
 const props = withDefaults(
   defineProps<{
     preview: NavbarVibesPreview;
@@ -15,7 +13,7 @@ const props = withDefaults(
 );
 
 const { t } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 
 const coverClass = computed(() => {
   const base = props.compact ? "h-8 w-8" : "h-10 w-10";

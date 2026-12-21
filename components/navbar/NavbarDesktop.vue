@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/tooltip";
 import { useNavbarVibesPreview } from "@/composables/navbar";
 import { useCommandPalette } from "@/composables/use-command-palette";
-import { useSettings } from "@/composables/settings";
 import { cn } from "@/lib/utils";
 import { Search } from "lucide-vue-next";
 import NavbarVibesDockMark from "./NavbarVibesDockMark.vue";
@@ -23,7 +22,7 @@ interface Props {
 const props = defineProps<Props>();
 
 const { preview: vibesPreview } = useNavbarVibesPreview();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 const { openCommandPalette } = useCommandPalette();
 const { t } = useI18n();
 const activeNavSection = useActiveNavSection();

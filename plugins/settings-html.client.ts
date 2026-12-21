@@ -1,4 +1,4 @@
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(() => {
   const settings = useSettings();
 
   const applyHtmlClasses = () => {
@@ -58,8 +58,10 @@ export default defineNuxtPlugin((nuxtApp) => {
     { deep: true }
   );
 
-  // Hydrate after mount so SSR markup and the first client render stay aligned.
-  nuxtApp.hook("app:mounted", () => {
+  // Wait until Nuxt is ready so stored prefs cannot change the tree mid-hydration.
+  // app:mounted can fire before page setup in Nuxt 4.
+  onNuxtReady(() => {
+    settings.hydrateClientPreferences();
     settings.hydrateNewYearTheme();
     settings.hydrateUiSounds();
     settings.hydrateRetroCrt();

@@ -4,6 +4,7 @@ import type {
   MusicPlayer,
   TraktWatchedDetail,
 } from "~/types/current-vibes";
+import { getPayloadCachedData } from "~/utils/payload-cached-data";
 import { proxiedMediaUrl } from "~/utils/proxied-media-url";
 
 export type NavbarVibesKind = "music" | "game" | "trakt" | "reading";
@@ -23,6 +24,7 @@ export const useNavbarVibesPreview = () => {
     key: "vibes-music",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: gameData } = useFetch<
     GameDetails | { status: number; message: string }
@@ -30,6 +32,7 @@ export const useNavbarVibesPreview = () => {
     key: "vibes-video-games",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: readingData } = useFetch<
     GoodreadsBook | { status: number; message: string } | null
@@ -37,6 +40,7 @@ export const useNavbarVibesPreview = () => {
     key: "vibes-goodreads",
     lazy: true,
     server: false,
+    getCachedData: getPayloadCachedData,
   });
   const { data: traktData } = useFetch<TraktWatchedDetail | null>(
     "/api/trakt/history",
@@ -44,6 +48,7 @@ export const useNavbarVibesPreview = () => {
       key: "vibes-trakt-history",
       lazy: true,
       server: false,
+      getCachedData: getPayloadCachedData,
     },
   );
 

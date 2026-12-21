@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import SkillsCarouselNavigation from "~/components/skills/SkillsCarouselNavigation.vue";
 import { Button } from "~/components/ui/button";
-import { useSettings } from "~/composables/settings";
 import { useProjectCaseStudy } from "~/composables/use-project-case-study";
 import type { SponsoredApp } from "~/types/sponsored-app";
 import { isInteractiveEventTarget } from "~/utils/project-case-study";
@@ -12,7 +11,7 @@ const props = defineProps<{
 }>();
 
 const { t, te } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 const { openAppCaseStudy } = useProjectCaseStudy();
 
 const activeId = ref(props.items[0]?.id ?? "");

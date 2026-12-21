@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { Marquee } from "~/components/ui/marquee";
 import { useProjectCaseStudy } from "~/composables/use-project-case-study";
-import { useSettings } from "~/composables/settings";
 import type { Project } from "~/types/projects";
 
 defineProps<{
@@ -9,7 +8,7 @@ defineProps<{
 }>();
 
 const { t } = useI18n();
-const { reducedMotion } = useSettings();
+const reducedMotion = useHydrationSafeReducedMotion();
 const { openRepoCaseStudy } = useProjectCaseStudy();
 </script>
 

@@ -7,12 +7,12 @@ import { useProjectsData } from "~/composables/use-projects-data";
 
 const { t } = useI18n();
 const sectionRef = ref<HTMLElement | null>(null);
-const { projects, pending, error } = useProjectsData();
+const { projects, error } = useProjectsData();
 
 useObserver("Projects", sectionRef);
 
 const showRepoStrip = computed(
-  () => !pending.value && !error.value && projects.value.length > 0,
+  () => !error.value && projects.value.length > 0,
 );
 </script>
 
