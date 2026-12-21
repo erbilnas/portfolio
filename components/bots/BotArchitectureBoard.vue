@@ -23,6 +23,7 @@ import {
   type BotId,
 } from "~/types/bots";
 import {
+  BOT_EDGE_GAP,
   BOT_GRAPH_EDGES,
   BOT_MEMORY_ID,
   botNeighbors,
@@ -32,7 +33,7 @@ import {
   edgeTouchesBot,
   getBotById,
   peerRailPath,
-  sideBranchPath,
+  sideApproachPath,
   sideBusPath,
 } from "~/utils/bots";
 
@@ -132,8 +133,8 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
     edges.push({
       id: "command:owner->chief-of-staff",
       d: connectorPath(
-        { x: owner.x, y: owner.bottom },
-        { x: chief.x, y: chief.top },
+        { x: owner.x, y: owner.bottom + BOT_EDGE_GAP },
+        { x: chief.x, y: chief.top - BOT_EDGE_GAP },
       ),
       kind: "command",
       active: touchesFocus(["owner", "chief-of-staff"]),
@@ -165,7 +166,7 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
     edges.push({
       id: "command:chief-of-staff->clusters",
       d: connectorPath(
-        { x: chief.x, y: chief.bottom },
+        { x: chief.x, y: chief.bottom + BOT_EDGE_GAP },
         { x: chief.x, y: busY },
       ),
       kind: "command",
@@ -179,14 +180,14 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
         id: `command:chief-of-staff->${cluster}`,
         d:
           multiRow && !onFirstRow
-            ? sideBranchPath(
+            ? sideApproachPath(
                 { x: chief.x, y: busY },
-                { x: hub.x, y: hub.top },
+                { x: hub.x, y: hub.top - BOT_EDGE_GAP },
                 commandRailX,
               )
             : busBranchPath(
                 { x: chief.x, y: busY },
-                { x: hub.x, y: hub.top },
+                { x: hub.x, y: hub.top - BOT_EDGE_GAP },
               ),
         kind: "command",
         active: branchActive(cluster),
@@ -205,8 +206,8 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
       edges.push({
         id: `command:${cluster}->${member}`,
         d: connectorPath(
-          { x: previous.x, y: previous.bottom },
-          { x: node.x, y: node.top },
+          { x: previous.x, y: previous.bottom + BOT_EDGE_GAP },
+          { x: node.x, y: node.top - BOT_EDGE_GAP },
         ),
         kind: "command",
         active:
@@ -226,7 +227,12 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
     if (!from || !to) continue;
     edges.push({
       id: edge.id,
-      d: peerRailPath(from, to, boardSize.value.width < 640 ? "right" : "left"),
+      d: peerRailPath(
+        from,
+        to,
+        boardSize.value.width < 640 ? "right" : "left",
+        BOT_EDGE_GAP,
+      ),
       kind: "peer",
       active: edgeTouchesBot(edge, focusId.value),
       marker: true,
@@ -267,13 +273,13 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
           id: `memory:${cluster}->${BOT_MEMORY_ID}`,
           d: needsSideDrop
             ? sideBusPath(
-                { x: last.x, y: last.bottom },
-                { x: memory.x, y: memory.top },
+                { x: last.x, y: last.bottom + BOT_EDGE_GAP },
+                { x: memory.x, y: memory.top - BOT_EDGE_GAP },
                 memoryRailX,
                 busY,
               )
             : connectorPath(
-                { x: last.x, y: last.bottom },
+                { x: last.x, y: last.bottom + BOT_EDGE_GAP },
                 { x: last.x, y: busY },
               ),
           kind: "memory",
@@ -295,7 +301,7 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
           id: "memory:stem",
           d: connectorPath(
             { x: memory.x, y: busY },
-            { x: memory.x, y: memory.top },
+            { x: memory.x, y: memory.top - BOT_EDGE_GAP },
           ),
           kind: "memory",
           active: sharedMemoryActive,
@@ -389,29 +395,29 @@ const nodeClass = (id: BotId) => {
       <defs>
         <marker
           :id="`${markerId}-arrow`"
-          markerWidth="8"
-          markerHeight="8"
-          refX="6.2"
-          refY="4"
+          markerWidth="6"
+          markerHeight="6"
+          refX="5.4"
+          refY="3"
           orient="auto"
-          markerUnits="strokeWidth"
+          markerUnits="userSpaceOnUse"
         >
           <path
-            d="M 0.4 0.6 L 7.2 4 L 0.4 7.4 Z"
+            d="M 0.5 0.55 L 5.5 3 L 0.5 5.45 Z"
             class="fill-neutral-900 dark:fill-neutral-100"
           />
         </marker>
         <marker
           :id="`${markerId}-arrow-active`"
-          markerWidth="8"
-          markerHeight="8"
-          refX="6.2"
-          refY="4"
+          markerWidth="6"
+          markerHeight="6"
+          refX="5.4"
+          refY="3"
           orient="auto"
-          markerUnits="strokeWidth"
+          markerUnits="userSpaceOnUse"
         >
           <path
-            d="M 0.4 0.6 L 7.2 4 L 0.4 7.4 Z"
+            d="M 0.5 0.55 L 5.5 3 L 0.5 5.45 Z"
             class="fill-neutral-950 dark:fill-white"
           />
         </marker>
@@ -497,7 +503,7 @@ const nodeClass = (id: BotId) => {
         </span>
       </button>
 
-      <div class="bot-clusters grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+      <div class="bot-clusters grid w-full grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 lg:gap-10">
         <div
           v-for="cluster in BOT_CLUSTER_IDS"
           :key="cluster"
@@ -510,7 +516,7 @@ const nodeClass = (id: BotId) => {
           >
             {{ t(`bots.home.clusters.${cluster}`) }}
           </p>
-          <ul class="mt-4 flex w-full flex-col items-stretch gap-2.5">
+          <ul class="mt-7 flex w-full flex-col items-stretch gap-6">
             <li
               v-for="member in botsInCluster(cluster)"
               :key="member"

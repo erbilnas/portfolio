@@ -380,7 +380,7 @@ onUnmounted(() => {
                 :tabindex="item.id === activeId ? undefined : -1"
                 @click.stop
               >
-                {{ t("projects.caseStudy.liveDemo") }}
+                {{ t("projects.caseStudy.visit") }}
               </Button>
               <Button
                 type="button"

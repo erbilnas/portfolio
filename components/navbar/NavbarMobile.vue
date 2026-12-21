@@ -230,7 +230,7 @@ watch(sectionLabel, async () => {
       <div
         v-if="mobileMenuOpen"
         id="mobile-nav-menu"
-        class="fixed bottom-0 left-0 right-0 z-50 overflow-hidden rounded-t-3xl rounded-b-none bg-white/95 pb-[max(5.75rem,calc(env(safe-area-inset-bottom)+4.75rem))] backdrop-blur-md dark:bg-neutral-950/95"
+        class="fixed bottom-0 left-0 right-0 z-50 overflow-hidden rounded-t-3xl rounded-b-none bg-white/95 px-3 pb-[max(5.75rem,calc(env(safe-area-inset-bottom)+4.75rem))] backdrop-blur-md dark:bg-neutral-950/95"
         @click.stop
       >
         <div class="flex justify-center pt-2.5" aria-hidden="true">
@@ -242,9 +242,11 @@ watch(sectionLabel, async () => {
           layout="inline"
           :radius="24"
           :frost="0.92"
+          container-class="!flex w-full"
+          class="w-full"
         >
           <nav
-            class="flex max-h-[min(32rem,calc(100dvh-8rem))] flex-col gap-0.5 overflow-y-auto px-2 pb-2 pt-1"
+            class="flex max-h-[min(32rem,calc(100dvh-8rem))] w-full flex-col gap-0.5 overflow-y-auto px-2 pb-2 pt-1"
             :aria-label="t('nav.menu')"
           >
             <button

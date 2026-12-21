@@ -116,7 +116,7 @@
     "openSource": "オープンソース",
     "visit": "訪問",
     "viewSource": "ソースを表示",
-    "visitTitle": "{name} - ライブデモを訪問",
+    "visitTitle": "{name}のサイトを開く",
     "githubTitle": "GitHubで{name}のソースコードを表示",
     "caseStudy": {
       "title": "ケーススタディ",
@@ -135,7 +135,7 @@
       "forks": "フォーク",
       "updated": "更新",
       "viewGithub": "GitHubで見る",
-      "liveDemo": "ライブデモ",
+      "visit": "サイトを開く",
       "noDescription": "説明はありません。"
     },
     "apps": {

@@ -13,6 +13,9 @@ import {
 
 export const BOT_MEMORY_ID = "persistent-bot-memory" as const satisfies BotId;
 
+/** Gap between a connector tip and the pill/card it points at. */
+export const BOT_EDGE_GAP = 6;
+
 export const BOT_CLUSTER_MEMBERS: Record<BotClusterId, readonly BotId[]> = {
   management: ["bot-advisor", "usage-optimizer"],
   technology: [
@@ -215,6 +218,17 @@ export function sideBranchPath(
   return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${to.y.toFixed(1)} L ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
 }
 
+/** Side rail that finishes with a short vertical drop onto the target top. */
+export function sideApproachPath(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  sideX: number,
+  elbow = 12,
+): string {
+  const approachY = to.y - elbow;
+  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${approachY.toFixed(1)} L ${to.x.toFixed(1)} ${approachY.toFixed(1)} L ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+}
+
 export function sideDropPath(
   from: { x: number; y: number },
   to: { x: number; y: number },
@@ -237,15 +251,18 @@ export function peerRailPath(
   from: { x: number; y: number; left: number; right?: number },
   to: { x: number; y: number; left: number; right?: number },
   side: "left" | "right" = "left",
+  gap = 0,
 ): string {
   if (side === "right") {
-    const fromRight = from.right ?? from.x;
-    const toRight = to.right ?? to.x;
-    const railX = (Math.max(fromRight, toRight) + 14).toFixed(1);
+    const fromRight = (from.right ?? from.x) + gap;
+    const toRight = (to.right ?? to.x) + gap;
+    const railX = (Math.max(fromRight, toRight) + 12).toFixed(1);
     return `M ${fromRight.toFixed(1)} ${from.y.toFixed(1)} L ${railX} ${from.y.toFixed(1)} L ${railX} ${to.y.toFixed(1)} L ${toRight.toFixed(1)} ${to.y.toFixed(1)}`;
   }
-  const railX = (Math.min(from.left, to.left) - 14).toFixed(1);
-  return `M ${from.left.toFixed(1)} ${from.y.toFixed(1)} L ${railX} ${from.y.toFixed(1)} L ${railX} ${to.y.toFixed(1)} L ${to.left.toFixed(1)} ${to.y.toFixed(1)}`;
+  const fromLeft = from.left - gap;
+  const toLeft = to.left - gap;
+  const railX = (Math.min(fromLeft, toLeft) - 12).toFixed(1);
+  return `M ${fromLeft.toFixed(1)} ${from.y.toFixed(1)} L ${railX} ${from.y.toFixed(1)} L ${railX} ${to.y.toFixed(1)} L ${toLeft.toFixed(1)} ${to.y.toFixed(1)}`;
 }
 
 export function parseBotRouteQuery(query: {
