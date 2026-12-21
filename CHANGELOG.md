@@ -1,3 +1,10 @@
+# [6.14.0-preview.22](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.21...v6.14.0-preview.22) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ui:** repair mobile navbar, resume, chart, and Visit labels ([515a23c](https://github.com/erbilnas/portfolio/commit/515a23c0ca1577ba8cc03fdfc6dd65b0360de77c))
+
 # [6.14.0-preview.21](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.20...v6.14.0-preview.21) (2026-12-21)
 
 
