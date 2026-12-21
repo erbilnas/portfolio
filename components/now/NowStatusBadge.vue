@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import WebglLiquidGlass from "@/components/ui/liquid-glass/WebglLiquidGlass.vue";
+import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
 import { useCurrentVibesData } from "~/composables/current-vibes";
 import { useIstanbulClock } from "~/composables/use-istanbul-clock";
 import {
@@ -60,15 +60,12 @@ const ariaLabel = computed(() => {
     class="inline-flex max-w-full"
     :aria-label="ariaLabel"
   >
-    <WebglLiquidGlass
+    <LiquidGlass
       layout="inline"
       :radius="18"
       :frost="0.12"
       :border="0.05"
       :blur="8"
-      material="clear"
-      :tint="0.58"
-      :glass-blur="8"
       container-class="max-w-full"
       class="max-w-full"
     >
@@ -94,6 +91,6 @@ const ariaLabel = computed(() => {
           </template>
         </span>
       </span>
-    </WebglLiquidGlass>
+    </LiquidGlass>
   </NuxtLink>
 </template>

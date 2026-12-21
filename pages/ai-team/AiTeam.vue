@@ -10,7 +10,7 @@ const { t } = useI18n();
 const { reducedMotion } = useSettings();
 
 const sectionRef = ref<HTMLElement | null>(null);
-useObserver("My Team", sectionRef);
+useObserver("My Agent Team", sectionRef);
 
 const selectedId = ref<BotId>("chief-of-staff");
 const selectedBot = computed(() => getBotById(bots, selectedId.value));

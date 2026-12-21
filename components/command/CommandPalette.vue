@@ -9,7 +9,7 @@ import {
   DialogOverlay,
   DialogPortal,
 } from "radix-vue";
-import WebglLiquidGlass from "@/components/ui/liquid-glass/WebglLiquidGlass.vue";
+import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
 import { CONTACT_EMAIL } from "~/constants/contact";
 import { sponsoredApps } from "~/constants/sponsored-apps";
 import { useNavbarNavigation } from "~/composables/navbar";
@@ -268,7 +268,7 @@ const actionCommands = computed<ActionCommand[]>(() => {
       id: "action-bots",
       group: "actions",
       label: t("commandPalette.openBots"),
-      keywords: ["bots", "agents", "architecture", "team", "my team", "assistants"],
+      keywords: ["bots", "agents", "architecture", "team", "my team", "my agent team", "assistants"],
       run: () => navigateTo("/bots"),
     },
   ];
@@ -364,18 +364,15 @@ const flatIndex = (command: ActionCommand) =>
         class="fixed left-1/2 top-[12vh] z-50 w-[min(36rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-[22px] border-0 bg-transparent p-0 shadow-none outline-none"
         @open-auto-focus.prevent
       >
-      <WebglLiquidGlass
+      <LiquidGlass
         layout="inline"
         container-class="w-full"
         :radius="22"
         :frost="0.16"
         :border="0.05"
-        material="clear"
-        :tint="0.62"
-        :glass-blur="12"
         class="w-full"
       >
-        <div class="flex w-full flex-col bg-white/80 dark:bg-neutral-950/80">
+        <div class="flex w-full flex-col bg-white dark:bg-neutral-950">
           <DialogTitle class="sr-only">
             {{ t("commandPalette.title") }}
           </DialogTitle>
@@ -464,7 +461,7 @@ const flatIndex = (command: ActionCommand) =>
             {{ t("commandPalette.terminalHint") }}
           </p>
         </div>
-      </WebglLiquidGlass>
+      </LiquidGlass>
       </DialogContent>
     </DialogPortal>
   </Dialog>

@@ -273,6 +273,31 @@ describe("welcome teaser", () => {
   });
 });
 
+describe("navbar team entry", () => {
+  test("keeps one home jump with the robot icon and no /bots navbar item", () => {
+    const navigation = readFileSync(
+      new URL("../composables/navbar/use-navbar-navigation.ts", import.meta.url),
+      "utf8",
+    );
+    const mobile = readFileSync(
+      new URL("../components/navbar/NavbarMobile.vue", import.meta.url),
+      "utf8",
+    );
+    const desktop = readFileSync(
+      new URL("../components/navbar/NavbarDesktop.vue", import.meta.url),
+      "utf8",
+    );
+
+    expect(navigation).toContain("m.Bot");
+    expect(navigation).not.toContain("m.Network");
+    expect(navigation).toContain('id: "ai-team"');
+    expect(mobile).not.toContain("navigateTo('/bots')");
+    expect(mobile).not.toContain('to="/bots"');
+    expect(desktop).toContain("bottom-[max(1.25rem,env(safe-area-inset-bottom))]");
+    expect(mobile).toContain("bottom-[max(1.25rem,env(safe-area-inset-bottom))]");
+  });
+});
+
 describe("public copy", () => {
   test("localizes every bot, step, and guardrail in en, tr, and ja", () => {
     for (const [locale, messages] of Object.entries(locales)) {
@@ -311,15 +336,16 @@ describe("public copy", () => {
     }
   });
 
-  test("renames the public team labels to My Team in English", () => {
-    expect(en.nav.aiTeam).toBe("My Team");
-    expect(en.nav.bots).toBe("My Team");
-    expect(en.commandPalette.openBots).toBe("My Team");
-    expect(en.bots.home.title).toBe("My Team");
-    expect(en.bots.title).toBe("My Team");
+  test("renames the public team labels to My Agent Team in English", () => {
+    expect(en.nav.aiTeam).toBe("My Agent Team");
+    expect(en.nav.bots).toBe("My Agent Team");
+    expect(en.commandPalette.openBots).toBe("My Agent Team");
+    expect(en.bots.home.title).toBe("My Agent Team");
+    expect(en.bots.title).toBe("My Agent Team");
     expect(en.bots.backHome).toBe("Back to Home");
-    expect(en.bots.home.diagramLabel).toBe("My Team architecture");
+    expect(en.bots.home.diagramLabel).toBe("My Agent Team architecture");
     expect(JSON.stringify(en)).not.toContain("AI Team");
+    expect(JSON.stringify(en)).not.toContain('"My Team"');
   });
 
   test("keeps public bot copy free of secrets and private identifiers", () => {

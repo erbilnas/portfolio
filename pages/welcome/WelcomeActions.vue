@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
-import GlassLayer from "@/components/ui/liquid-glass/GlassLayer.vue";
-import { useLiquidGlass } from "~/composables/use-liquid-glass";
 import { useResumeDrawer } from "~/composables/use-resume-drawer";
 
 const { t } = useI18n();
 const { openResumeDrawer } = useResumeDrawer();
-const { enabled } = useLiquidGlass();
 
 const sites = [
   {
@@ -39,24 +36,15 @@ const segmentClass =
       class="max-w-full p-1"
     >
       <div
-        class="relative isolate inline-flex max-w-full items-center"
-        data-glass-host=""
+        class="inline-flex max-w-full items-center"
         role="group"
         :aria-label="t('welcome.actionsLabel')"
       >
-        <GlassLayer
-          v-if="enabled"
-          material="clear"
-          :tint="0.55"
-          :blur="8"
-          :swell="true"
-          :pull="false"
-        />
         <button
           type="button"
           :class="[
             segmentClass,
-            'relative z-10 px-4 font-medium text-neutral-950 hover:bg-neutral-950/[0.06] active:bg-neutral-950/[0.1]',
+            'px-4 font-medium text-neutral-950 hover:bg-neutral-950/[0.06] active:bg-neutral-950/[0.1]',
             'dark:text-white dark:hover:bg-white/[0.1] dark:active:bg-white/[0.14]',
           ]"
           @click="openResumeDrawer"
@@ -64,21 +52,19 @@ const segmentClass =
           <Icon
             name="ph:read-cv-logo"
             :size="18"
-            class="relative z-10 shrink-0"
+            class="shrink-0"
             aria-hidden="true"
           />
-          <span class="relative z-10">{{ t("common.showResume") }}</span>
+          <span>{{ t("common.showResume") }}</span>
         </button>
 
         <span
-          class="relative z-10 mx-0.5 h-5 w-px shrink-0 bg-neutral-950/15 dark:bg-white/20"
+          class="mx-0.5 h-5 w-px shrink-0 bg-neutral-950/15 dark:bg-white/20"
           role="separator"
           aria-orientation="vertical"
         />
 
-        <div class="relative z-10">
-          <slot />
-        </div>
+        <slot />
       </div>
     </LiquidGlass>
 

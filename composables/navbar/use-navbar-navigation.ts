@@ -215,7 +215,7 @@ export const useNavbarNavigation = () => {
     {
       id: "ai-team",
       icon: defineAsyncComponent(() =>
-        import("lucide-vue-next").then((m) => m.Network),
+        import("lucide-vue-next").then((m) => m.Bot),
       ),
       label: t("nav.aiTeam"),
       action: () => scrollToSection("ai-team"),
