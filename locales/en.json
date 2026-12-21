@@ -956,7 +956,7 @@
   },
   "guestbook": {
     "title": "Guestbook",
-    "description": "A short note, your name, then I publish it. No threads.",
+    "description": "Leave a quick note before you go",
     "notes": "Signed",
     "sign": "Sign",
     "empty": "No notes yet. Yours can be the first.",
@@ -1152,7 +1152,7 @@
     "openBots": "My Agent Team",
     "home": {
       "title": "My Agent Team",
-      "lead": "Owner, chief of staff, four specialist clusters, and one shared memory.",
+      "lead": "How my personal AI team is organized",
       "diagramLabel": "My Agent Team architecture",
       "slideToView": "Slide to view",
       "owner": "Owner",

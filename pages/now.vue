@@ -81,7 +81,7 @@ const statusLabel = computed(() => {
     case "lastPlayed":
       return t("now.status.lastPlayed");
     case "idle":
-      return t("now.location");
+      return "";
     default: {
       const exhaustive: never = status.value.kind;
       return exhaustive;
@@ -239,7 +239,7 @@ const statusIsLive = computed(
       class="mx-auto flex w-full max-w-5xl flex-col px-5 pb-40 pt-20 md:px-8 md:pt-12"
     >
       <header
-        class="flex flex-col items-start gap-3 border-b border-neutral-200 pb-5 dark:border-neutral-800 sm:flex-row sm:items-center sm:justify-between"
+        class="flex flex-col items-start gap-3 border-b border-neutral-200 pb-5 dark:border-neutral-800 sm:flex-row sm:items-center"
       >
         <NuxtLink
           to="/"
@@ -247,27 +247,6 @@ const statusIsLive = computed(
         >
           {{ t("now.backToHome") }}
         </NuxtLink>
-        <p class="inline-flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-200">
-          <svg
-            class="size-3.5 shrink-0"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M8 14s4.5-3.4 4.5-7A4.5 4.5 0 0 0 3.5 7C3.5 10.6 8 14 8 14Z"
-              stroke="currentColor"
-              stroke-width="1.4"
-            />
-            <circle
-              cx="8"
-              cy="7"
-              r="1.4"
-              fill="currentColor"
-            />
-          </svg>
-          {{ t("now.location") }}
-        </p>
       </header>
 
       <section class="grid gap-8 pt-10 md:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] md:items-end md:gap-12 md:pt-14">
@@ -304,12 +283,6 @@ const statusIsLive = computed(
               {{ " " }}{{ status.title }}
             </p>
           </div>
-          <p
-            v-else
-            class="text-base text-neutral-700 dark:text-neutral-200"
-          >
-            {{ t("now.location") }}
-          </p>
         </div>
       </section>
 

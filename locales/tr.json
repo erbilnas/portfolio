@@ -956,7 +956,7 @@
   },
   "guestbook": {
     "title": "Ziyaret defteri",
-    "description": "Kısa bir not, adın, sonra yayımlarım. Konu yok.",
+    "description": "Gitmeden önce kısa bir not bırak",
     "notes": "İmzalar",
     "sign": "İmzala",
     "empty": "Henüz not yok. İlki senin olabilir.",
@@ -1152,7 +1152,7 @@
     "openBots": "Ajan Ekibim",
     "home": {
       "title": "Ajan Ekibim",
-      "lead": "Sahip, genelkurmay, dört uzman kümesi ve tek ortak bellek.",
+      "lead": "Kişisel ajan ekibimin nasıl düzenlendiği",
       "diagramLabel": "Ajan Ekibim mimarisi",
       "slideToView": "Görmek için kaydır",
       "owner": "Sahip",

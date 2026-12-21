@@ -47,9 +47,9 @@ const socialLinks: SocialLink[] = [
     primary: true,
   },
   {
-    icon: "ph:spotify-logo",
-    href: appConfig.socialLinks.spotify,
-    label: "Spotify",
+    icon: "ph:steam-logo",
+    href: appConfig.socialLinks.steam,
+    label: "Steam",
     primary: true,
   },
   {
@@ -69,9 +69,9 @@ const socialLinks: SocialLink[] = [
     label: "Medium",
   },
   {
-    icon: "ph:steam-logo",
-    href: appConfig.socialLinks.steam,
-    label: "Steam",
+    icon: "ph:spotify-logo",
+    href: appConfig.socialLinks.spotify,
+    label: "Spotify",
   },
   {
     icon: "ph:twitch-logo",
