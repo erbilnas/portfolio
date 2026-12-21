@@ -57,8 +57,13 @@ describe("retro CRT css", () => {
   });
 
   test("does not remap solid button fills twice", () => {
-    const progressBlock = css.slice(css.indexOf("Progress tracks and fills"));
-    expect(progressBlock).not.toContain(".bg-neutral-900");
-    expect(progressBlock).not.toContain(".dark\\:bg-white");
+    const start = css.indexOf("/* Progress tracks and fills");
+    expect(start).toBeGreaterThanOrEqual(0);
+    const progressSelectors = collectRuleSelectors(css.slice(start));
+    expect(progressSelectors.length).toBeGreaterThan(0);
+    for (const selector of progressSelectors) {
+      expect(selector).not.toContain(".bg-neutral-900");
+      expect(selector).not.toContain(".dark\\:bg-white");
+    }
   });
 });
