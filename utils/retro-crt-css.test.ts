@@ -11,12 +11,24 @@ const tokens = readFileSync(
   "utf8",
 );
 
+function collectRuleSelectors(source: string): string[] {
+  const withoutComments = source.replace(/\/\*[\s\S]*?\*\//g, "");
+  const selectors: string[] = [];
+  const ruleStart = /([^{}]+)\{/g;
+  let match: RegExpExecArray | null;
+  while ((match = ruleStart.exec(withoutComments))) {
+    const selector = match[1]?.trim() ?? "";
+    if (!selector || selector.startsWith("@")) continue;
+    selectors.push(selector);
+  }
+  return selectors;
+}
+
 describe("retro CRT css", () => {
   test("gates every polish rule on the secret theme attribute", () => {
-    const selectors = css
-      .split("}")
-      .map((block) => block.split("{")[0] ?? "")
-      .filter((selector) => selector.includes("html"));
+    const selectors = collectRuleSelectors(css).filter((selector) =>
+      selector.includes("html"),
+    );
     expect(selectors.length).toBeGreaterThan(10);
     for (const selector of selectors) {
       expect(selector).toContain('data-secret-theme="retro-crt"');
@@ -26,7 +38,14 @@ describe("retro CRT css", () => {
   test("keeps scanlines from blocking clicks and eases them under reduced motion", () => {
     expect(css).toContain("pointer-events: none");
     expect(css).toContain("prefers-reduced-motion: reduce");
-    expect(css).toContain("html.reduce-motion[data-secret-theme=\"retro-crt\"]");
+    expect(css).toContain('html.reduce-motion[data-secret-theme="retro-crt"]');
+    const mediaSelectors = collectRuleSelectors(css).filter((selector) =>
+      selector.includes("body::after"),
+    );
+    expect(mediaSelectors.length).toBeGreaterThan(0);
+    for (const selector of mediaSelectors) {
+      expect(selector).toContain('data-secret-theme="retro-crt"');
+    }
   });
 
   test("redefines CRT tokens and remaps hardcoded section fills", () => {
@@ -35,5 +54,11 @@ describe("retro CRT css", () => {
     expect(css).toContain(".bg-white");
     expect(css).toContain(".dark\\:bg-black");
     expect(css).toContain(".bg-neutral-950");
+  });
+
+  test("does not remap solid button fills twice", () => {
+    const progressBlock = css.slice(css.indexOf("Progress tracks and fills"));
+    expect(progressBlock).not.toContain(".bg-neutral-900");
+    expect(progressBlock).not.toContain(".dark\\:bg-white");
   });
 });

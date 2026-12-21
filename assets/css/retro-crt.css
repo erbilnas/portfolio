@@ -116,8 +116,7 @@ html[data-secret-theme="retro-crt"] .bg-neutral-800 {
 }
 
 html.dark[data-secret-theme="retro-crt"] .dark\:bg-white,
-html.dark[data-secret-theme="retro-crt"] .dark\:bg-neutral-200,
-html.dark[data-secret-theme="retro-crt"] .dark\:bg-neutral-300 {
+html.dark[data-secret-theme="retro-crt"] .dark\:bg-neutral-200 {
   background-color: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
 }
@@ -343,15 +342,15 @@ html.dark[data-secret-theme="retro-crt"]
   color: hsl(var(--muted-foreground));
 }
 
-/* Progress tracks and fills used in Current Vibes. */
+/* Progress tracks and fills used in Current Vibes. Do not remap solid
+   button fills here: those keep the --primary / --primary-foreground pair. */
 html[data-secret-theme="retro-crt"]
-  :is(.bg-neutral-400, .bg-neutral-500, .bg-neutral-700, .bg-neutral-900) {
+  :is(.bg-neutral-400, .bg-neutral-500, .bg-neutral-700) {
   background-color: hsl(var(--crt-phosphor));
 }
 
 html.dark[data-secret-theme="retro-crt"]
   :is(
-    .dark\:bg-white,
     .dark\:bg-neutral-300,
     .dark\:bg-neutral-500,
     .dark\:bg-neutral-600,
