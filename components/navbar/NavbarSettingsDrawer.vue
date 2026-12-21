@@ -11,6 +11,7 @@ import { RotateCcw } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 import type { Locale } from "~/types/i18n";
 import { useSettings } from "@/composables/settings";
+import { isSettingsAtDefaults } from "@/utils/settings-defaults";
 import NavbarSettingsPanel from "./NavbarSettingsPanel.vue";
 
 interface Props {
@@ -62,29 +63,36 @@ const isOpen = computed({
 const appConfig = useAppConfig();
 const version = (appConfig as { version?: string }).version ?? "Unknown";
 
-const prefersReducedMotion = () => {
-  if (!import.meta.client || typeof window === "undefined" || !window.matchMedia) {
-    return false;
-  }
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-};
+// Stay false through SSR and the first client render so Reset styling hydrates cleanly.
+const reducedMotionDefault = ref(false);
 
-const isAtDefaults = computed(() => {
-  return (
-    !props.cursorDisabled &&
-    props.theme === "system" &&
-    props.reducedMotion === prefersReducedMotion() &&
-    props.fontSize === "default" &&
-    props.fontFamily === "sans" &&
-    !props.highContrast &&
-    props.languageSwitchToastEnabled &&
-    settings.newYearThemeOverride.value === "auto" &&
-    !props.uiSounds &&
-    !props.retroCrtEnabled &&
-    props.liveSkyEnabled &&
-    locale.value === "en"
-  );
+onMounted(() => {
+  if (typeof window !== "undefined" && window.matchMedia) {
+    reducedMotionDefault.value = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+  }
 });
+
+const isAtDefaults = computed(() =>
+  isSettingsAtDefaults(
+    {
+      cursorDisabled: props.cursorDisabled,
+      theme: props.theme,
+      reducedMotion: props.reducedMotion,
+      fontSize: props.fontSize,
+      fontFamily: props.fontFamily,
+      highContrast: props.highContrast,
+      languageSwitchToastEnabled: props.languageSwitchToastEnabled,
+      newYearThemeOverride: settings.newYearThemeOverride.value,
+      uiSounds: props.uiSounds,
+      retroCrtEnabled: props.retroCrtEnabled,
+      liveSkyEnabled: props.liveSkyEnabled,
+      locale: locale.value,
+    },
+    reducedMotionDefault.value,
+  ),
+);
 
 const themeLabel = computed(() => {
   switch (props.theme) {
