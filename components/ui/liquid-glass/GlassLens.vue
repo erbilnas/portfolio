@@ -3,7 +3,7 @@
     ref="canvasRef"
     aria-hidden="true"
     class="pointer-events-none absolute max-w-none"
-    style="z-index: 30; width: 0; height: 0"
+    style="z-index: 0; width: 0; height: 0"
   />
 </template>
 
