@@ -1,18 +1,28 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import { bots } from "../constants/bots";
 import en from "../locales/en.json";
 import ja from "../locales/ja.json";
 import tr from "../locales/tr.json";
 import {
   BOT_CATEGORY_IDS,
+  BOT_CLUSTER_IDS,
   BOT_IDS,
   GUARDRAIL_IDS,
   HANDOFF_STEP_IDS,
 } from "../types/bots";
 import {
+  BOT_GRAPH_EDGES,
+  BOT_MEMORY_ID,
+  botClusterOf,
+  botNeighbors,
   botsInCategory,
+  botsInCluster,
+  connectorPath,
+  edgeTouchesBot,
   filterBots,
   getBotById,
+  isBotClusterId,
   isBotFilterId,
   isBotId,
   parseBotRouteQuery,
@@ -133,12 +143,117 @@ describe("botsInCategory", () => {
   });
 });
 
+describe("bot architecture graph", () => {
+  test("places every specialist in exactly one home cluster", () => {
+    const clustered = BOT_CLUSTER_IDS.flatMap((cluster) => botsInCluster(cluster));
+    expect(new Set(clustered).size).toBe(clustered.length);
+    expect(clustered).not.toContain("owner");
+    expect(clustered).not.toContain("chief-of-staff");
+    expect(clustered).not.toContain(BOT_MEMORY_ID);
+
+    for (const id of BOT_IDS) {
+      if (id === "owner" || id === "chief-of-staff" || id === BOT_MEMORY_ID) {
+        expect(botClusterOf(id)).toBeNull();
+        continue;
+      }
+      expect(botClusterOf(id)).not.toBeNull();
+    }
+  });
+
+  test("routes owner to chief of staff, then into the four clusters", () => {
+    expect(
+      BOT_GRAPH_EDGES.some(
+        (edge) =>
+          edge.kind === "command" &&
+          edge.from === "owner" &&
+          edge.to === "chief-of-staff",
+      ),
+    ).toBe(true);
+
+    for (const cluster of BOT_CLUSTER_IDS) {
+      for (const member of botsInCluster(cluster)) {
+        expect(
+          BOT_GRAPH_EDGES.some(
+            (edge) =>
+              edge.kind === "command" &&
+              edge.from === "chief-of-staff" &&
+              edge.to === member,
+          ),
+        ).toBe(true);
+      }
+    }
+  });
+
+  test("keeps the technology peer chain and shared memory links", () => {
+    expect(botNeighbors("software-engineer")).toEqual(
+      expect.arrayContaining([
+        "chief-of-staff",
+        "site-reliability-engineer",
+        "code-reviewer",
+        BOT_MEMORY_ID,
+      ]),
+    );
+    expect(botNeighbors("site-reliability-engineer")).toContain(
+      "software-engineer",
+    );
+    expect(botNeighbors("code-reviewer")).toContain("software-engineer");
+
+    for (const id of BOT_IDS) {
+      if (id === BOT_MEMORY_ID) continue;
+      expect(botNeighbors(id)).toContain(BOT_MEMORY_ID);
+    }
+  });
+
+  test("highlights only edges that touch the selected bot", () => {
+    const selected = BOT_GRAPH_EDGES.filter((edge) =>
+      edgeTouchesBot(edge, "code-reviewer"),
+    );
+    expect(selected.length).toBeGreaterThan(0);
+    expect(selected.every((edge) => edgeTouchesBot(edge, "code-reviewer"))).toBe(
+      true,
+    );
+    expect(edgeTouchesBot(selected[0]!, null)).toBe(false);
+  });
+
+  test("builds a cubic connector path between two points", () => {
+    expect(connectorPath({ x: 10, y: 20 }, { x: 40, y: 80 })).toBe(
+      "M 10.0 20.0 C 10.0 50.0, 40.0 50.0, 40.0 80.0",
+    );
+    expect(isBotClusterId("management")).toBe(true);
+    expect(isBotClusterId("leadership")).toBe(false);
+  });
+});
+
+describe("welcome teaser", () => {
+  test("keeps Visitor Wave and drops the bots link from Welcome", () => {
+    const welcome = readFileSync(
+      new URL("../pages/welcome/Welcome.vue", import.meta.url),
+      "utf8",
+    );
+    expect(welcome).toContain("VisitorWave");
+    expect(welcome).not.toContain('to="/bots"');
+    expect(welcome).not.toContain("bots.openBots");
+  });
+});
+
 describe("public copy", () => {
   test("localizes every bot, step, and guardrail in en, tr, and ja", () => {
     for (const [locale, messages] of Object.entries(locales)) {
       const copy = messages.bots;
       expect(copy.seoTitle.length).toBeGreaterThan(0);
       expect(copy.seoDescription.length).toBeGreaterThan(0);
+      expect(copy.home.title, `${locale} home title`).toBeTruthy();
+      expect(copy.home.lead, `${locale} home lead`).toBeTruthy();
+      expect(copy.home.openAgent, `${locale} home open`).toBeTruthy();
+      expect(copy.home.peers, `${locale} home peers`).toBeTruthy();
+      expect(messages.nav.aiTeam, `${locale} nav aiTeam`).toBeTruthy();
+
+      for (const cluster of BOT_CLUSTER_IDS) {
+        expect(
+          copy.home.clusters[cluster],
+          `${locale} cluster ${cluster}`,
+        ).toBeTruthy();
+      }
 
       for (const id of BOT_IDS) {
         const agent = copy.agents[id];
