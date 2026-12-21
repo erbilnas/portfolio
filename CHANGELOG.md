@@ -1,3 +1,15 @@
+# [6.14.0-preview.19](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.18...v6.14.0-preview.19) (2026-12-21)
+
+
+### Bug Fixes
+
+* **github:** skip cache when contribution stats fail ([8954eab](https://github.com/erbilnas/portfolio/commit/8954eabdeb421c7603c81e069e0242a3a6d315a8))
+
+
+### Features
+
+* **now:** redesign Now page and speed Home return ([f772acb](https://github.com/erbilnas/portfolio/commit/f772acb8cccc9e75e619f05fd4acf6f0f430398c))
+
 # [6.14.0-preview.18](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.17...v6.14.0-preview.18) (2026-12-21)
 
 
