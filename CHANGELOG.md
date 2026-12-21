@@ -1,3 +1,12 @@
+# [6.14.0-preview.24](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.23...v6.14.0-preview.24) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ssr:** resolve hydration mismatches on home, now, and bots ([6725d17](https://github.com/erbilnas/portfolio/commit/6725d177aaa70cb615eb5bec1fd5eff9875a5616))
+* **ssr:** reuse payload data for lazy-hydrated homepage sections ([5e1aab5](https://github.com/erbilnas/portfolio/commit/5e1aab506a194f88773317bbb18498328ddd9ca7))
+* **ssr:** share payload cache across vibe fetch keys ([c09f0ad](https://github.com/erbilnas/portfolio/commit/c09f0ad7e32890e387c322a2f76177e4dee9794f))
+
 # [6.14.0-preview.23](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.22...v6.14.0-preview.23) (2026-12-21)
 
 
