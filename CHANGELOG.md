@@ -1,3 +1,10 @@
+# [6.14.0-preview.28](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.27...v6.14.0-preview.28) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ui:** resolve /now coding card crop, command palette z-index, and subpage back link ([1072132](https://github.com/erbilnas/portfolio/commit/10721320220f848fb03712d1fdce1d97770d5172))
+
 # [6.14.0-preview.27](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.26...v6.14.0-preview.27) (2026-12-21)
 
 
