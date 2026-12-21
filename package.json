@@ -48,7 +48,7 @@
     "radix-vue": "^1.9.12",
     "reka-ui": "^2.12.0",
     "serve-static": "^1.15.0",
-    "shadcn-nuxt": "0.11.3",
+    "shadcn-nuxt": "2.9.0",
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7",
@@ -69,7 +69,8 @@
     "@types/canvas-confetti": "^1.9.0",
     "@types/three": "^0.187.0",
     "baseline-browser-mapping": "^2.11.44",
-    "semantic-release": "^23.0.2"
+    "semantic-release": "^23.0.2",
+    "typescript": "^5.9.3"
   },
   "overrides": {
     "h3": "1.15.11",
