@@ -20,6 +20,7 @@ import {
   resetPreferenceDefaults,
   writeBooleanPref,
 } from "~/utils/settings-prefs";
+import { SETTINGS_DEFAULTS } from "~/utils/settings-defaults";
 import {
   loadQuestState,
   saveQuestState,
@@ -29,16 +30,18 @@ import {
 export type FontSize = "default" | "large" | "xlarge";
 export type FontFamily = "sans" | "serif" | "mono";
 
-const DEFAULT_THEME = "system" as const;
-const DEFAULT_CURSOR_DISABLED = false;
-const DEFAULT_LANGUAGE: Locale = "en";
-const DEFAULT_FONT_SIZE: FontSize = "default";
-const DEFAULT_FONT_FAMILY: FontFamily = "sans";
+const DEFAULT_THEME = SETTINGS_DEFAULTS.theme;
+const DEFAULT_CURSOR_DISABLED = SETTINGS_DEFAULTS.cursorDisabled;
+const DEFAULT_LANGUAGE: Locale = SETTINGS_DEFAULTS.locale;
+const DEFAULT_FONT_SIZE: FontSize = SETTINGS_DEFAULTS.fontSize;
+const DEFAULT_FONT_FAMILY: FontFamily = SETTINGS_DEFAULTS.fontFamily;
 const DEFAULT_REDUCED_MOTION = false;
-const DEFAULT_HIGH_CONTRAST = false;
-const DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED = true;
-const DEFAULT_NEW_YEAR_THEME: NewYearThemeOverride = "auto";
-const DEFAULT_LIVE_SKY = true;
+const DEFAULT_HIGH_CONTRAST = SETTINGS_DEFAULTS.highContrast;
+const DEFAULT_LANGUAGE_SWITCH_TOAST_ENABLED =
+  SETTINGS_DEFAULTS.languageSwitchToastEnabled;
+const DEFAULT_NEW_YEAR_THEME: NewYearThemeOverride =
+  SETTINGS_DEFAULTS.newYearThemeOverride;
+const DEFAULT_LIVE_SKY = SETTINGS_DEFAULTS.liveSkyEnabled;
 
 function getPrefersReducedMotion(): boolean {
   if (process.client && typeof window !== "undefined" && window.matchMedia) {

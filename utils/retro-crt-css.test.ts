@@ -54,6 +54,7 @@ describe("retro CRT css", () => {
     expect(css).toContain(".bg-white");
     expect(css).toContain(".dark\\:bg-black");
     expect(css).toContain(".bg-neutral-950");
+    expect(css).toContain("[data-theme-preview].bg-white");
   });
 
   test("does not remap solid button fills twice", () => {

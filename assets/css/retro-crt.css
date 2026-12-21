@@ -378,3 +378,25 @@ html[data-secret-theme="retro-crt"] [data-cursor].bg-white,
 html[data-secret-theme="retro-crt"] [data-cursor].bg-white\/\[0\.02\] {
   background-color: #fff;
 }
+
+/* Theme preview swatches must keep showing the light and dark surfaces. */
+html[data-secret-theme="retro-crt"] [data-theme-preview].bg-white {
+  background-color: #fff;
+}
+
+html[data-secret-theme="retro-crt"] [data-theme-preview].bg-neutral-950 {
+  background-color: #0a0a0a;
+  color: inherit;
+}
+
+html[data-secret-theme="retro-crt"] [data-theme-preview].bg-neutral-300 {
+  background-color: #d4d4d4;
+}
+
+html[data-secret-theme="retro-crt"] [data-theme-preview].bg-neutral-400 {
+  background-color: #a3a3a3;
+}
+
+html[data-secret-theme="retro-crt"] [data-theme-preview].bg-neutral-600 {
+  background-color: #525252;
+}

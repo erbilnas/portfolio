@@ -1,12 +1,89 @@
 import {
   BOT_CATEGORY_IDS,
+  BOT_CLUSTER_IDS,
   BOT_FILTER_IDS,
   BOT_IDS,
   type BotCategoryId,
+  type BotClusterId,
   type BotFilterId,
+  type BotGraphEdge,
   type BotId,
   type BotRecord,
 } from "~/types/bots";
+
+export const BOT_MEMORY_ID = "persistent-bot-memory" as const satisfies BotId;
+
+export const BOT_CLUSTER_MEMBERS: Record<BotClusterId, readonly BotId[]> = {
+  management: ["bot-advisor", "usage-optimizer"],
+  technology: [
+    "software-engineer",
+    "code-reviewer",
+    "site-reliability-engineer",
+    "home-assistant",
+    "tesla-autopilot",
+  ],
+  finance: ["finance-manager"],
+  operation: [
+    "travel-agency",
+    "community-manager",
+    "family-care",
+    "game-scout",
+  ],
+};
+
+const PEER_LINKS: ReadonlyArray<readonly [BotId, BotId]> = [
+  ["site-reliability-engineer", "software-engineer"],
+  ["software-engineer", "code-reviewer"],
+];
+
+function edgeId(kind: BotGraphEdge["kind"], from: BotId, to: BotId): string {
+  return `${kind}:${from}->${to}`;
+}
+
+function buildBotGraphEdges(): BotGraphEdge[] {
+  const edges: BotGraphEdge[] = [
+    {
+      id: edgeId("command", "owner", "chief-of-staff"),
+      from: "owner",
+      to: "chief-of-staff",
+      kind: "command",
+    },
+  ];
+
+  for (const cluster of BOT_CLUSTER_IDS) {
+    for (const member of BOT_CLUSTER_MEMBERS[cluster]) {
+      edges.push({
+        id: edgeId("command", "chief-of-staff", member),
+        from: "chief-of-staff",
+        to: member,
+        kind: "command",
+      });
+    }
+  }
+
+  for (const [from, to] of PEER_LINKS) {
+    edges.push({
+      id: edgeId("peer", from, to),
+      from,
+      to,
+      kind: "peer",
+    });
+  }
+
+  for (const id of BOT_IDS) {
+    if (id === BOT_MEMORY_ID) continue;
+    edges.push({
+      id: edgeId("memory", id, BOT_MEMORY_ID),
+      from: id,
+      to: BOT_MEMORY_ID,
+      kind: "memory",
+    });
+  }
+
+  return edges;
+}
+
+export const BOT_GRAPH_EDGES: readonly BotGraphEdge[] = buildBotGraphEdges();
 
 function firstQueryValue(value: unknown): string | undefined {
   const raw = Array.isArray(value) ? value[0] : value;
@@ -61,6 +138,54 @@ export function resolveSelectedBotId(
 
   const preferred = visible.find((bot) => bot.id === "chief-of-staff");
   return preferred?.id ?? visible[0]?.id ?? null;
+}
+
+export function isBotClusterId(value: string): value is BotClusterId {
+  return (BOT_CLUSTER_IDS as readonly string[]).includes(value);
+}
+
+export function botClusterOf(id: BotId): BotClusterId | null {
+  for (const cluster of BOT_CLUSTER_IDS) {
+    if (BOT_CLUSTER_MEMBERS[cluster].includes(id)) return cluster;
+  }
+  return null;
+}
+
+export function botsInCluster(cluster: BotClusterId): BotId[] {
+  return [...BOT_CLUSTER_MEMBERS[cluster]];
+}
+
+export function botNeighbors(id: BotId): BotId[] {
+  const neighbors = new Set<BotId>();
+  for (const edge of BOT_GRAPH_EDGES) {
+    if (edge.from === id) neighbors.add(edge.to);
+    if (edge.to === id) neighbors.add(edge.from);
+  }
+  return BOT_IDS.filter((botId) => neighbors.has(botId));
+}
+
+export function edgeTouchesBot(
+  edge: BotGraphEdge,
+  id: BotId | null | undefined,
+): boolean {
+  if (!id) return false;
+  return edge.from === id || edge.to === id;
+}
+
+export function connectorPath(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+): string {
+  const midY = (from.y + to.y) / 2;
+  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} C ${from.x.toFixed(1)} ${midY.toFixed(1)}, ${to.x.toFixed(1)} ${midY.toFixed(1)}, ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+}
+
+export function peerRailPath(
+  from: { x: number; y: number; left: number },
+  to: { x: number; y: number; left: number },
+): string {
+  const railX = Math.min(from.left, to.left) - 10;
+  return `M ${from.left.toFixed(1)} ${from.y.toFixed(1)} C ${railX.toFixed(1)} ${from.y.toFixed(1)}, ${railX.toFixed(1)} ${to.y.toFixed(1)}, ${to.left.toFixed(1)} ${to.y.toFixed(1)}`;
 }
 
 export function parseBotRouteQuery(query: {
