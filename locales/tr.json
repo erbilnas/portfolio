@@ -92,6 +92,10 @@
     "sitesScriptsDesc": "Otomasyon ve yardımcı scriptler",
     "sitesScriptsAria": "Scripts, küçük tarayıcı ve komut satırı betikleri kataloğu",
     "sitesSkillsAria": "AI Skills, agent skill kataloğu",
+    "sitesStatusOk": "{name} ayakta, {ms} ms",
+    "sitesStatusDegraded": "{name} hata veriyor",
+    "sitesStatusDown": "{name} yanıt vermiyor",
+    "socialFollowers": "takipçi",
     "flippingWords": [
       "sürekli öğrenen bir teknoloji tutkunu",
       "tutkulu bir yazılım mühendisi",
@@ -1082,7 +1086,7 @@
   },
   "commandPalette": {
     "title": "Komut paleti",
-    "description": "Bölüm, proje, yazı ve işlem ara.",
+    "description": "Bölüm, proje, rehber, betik, yazı ve işlem ara.",
     "placeholder": "Ara",
     "empty": "Eşleşme yok",
     "open": "Komut paleti",
@@ -1090,6 +1094,8 @@
     "groups": {
       "sections": "Git",
       "projects": "Projeler",
+      "guides": "how2 rehberleri",
+      "scripts": "Scripts",
       "writing": "Yazılar",
       "actions": "İşlemler"
     },

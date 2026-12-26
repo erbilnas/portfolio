@@ -1,4 +1,10 @@
-export type CommandGroup = "sections" | "projects" | "writing" | "actions";
+export type CommandGroup =
+  | "sections"
+  | "projects"
+  | "guides"
+  | "scripts"
+  | "writing"
+  | "actions";
 
 /** Search aliases so the hidden terminal is easy to find from the palette. */
 export const TERMINAL_COMMAND_KEYWORDS = [

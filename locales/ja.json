@@ -92,6 +92,10 @@
     "sitesScriptsDesc": "自動化・便利スクリプト",
     "sitesScriptsAria": "Scripts。小さなブラウザとCLIのスクリプト集",
     "sitesSkillsAria": "AI Skills。エージェントスキルのカタログ",
+    "sitesStatusOk": "{name}は稼働中、{ms} ms",
+    "sitesStatusDegraded": "{name}はエラーを返しています",
+    "sitesStatusDown": "{name}に届きません",
+    "socialFollowers": "フォロワー",
     "flippingWords": [
       "今も学び、今も好奇心",
       "学び続けるテクノロジー愛好家",
@@ -1082,7 +1086,7 @@
   },
   "commandPalette": {
     "title": "コマンドパレット",
-    "description": "セクション、プロジェクト、記事、操作を検索します。",
+    "description": "セクション、プロジェクト、ガイド、スクリプト、記事、操作を検索します。",
     "placeholder": "検索",
     "empty": "一致する項目はありません",
     "open": "コマンドパレット",
@@ -1090,6 +1094,8 @@
     "groups": {
       "sections": "移動",
       "projects": "プロジェクト",
+      "guides": "how2ガイド",
+      "scripts": "Scripts",
       "writing": "記事",
       "actions": "操作"
     },

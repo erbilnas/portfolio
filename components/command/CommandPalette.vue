@@ -11,6 +11,11 @@ import {
 } from "radix-vue";
 import LiquidGlass from "@/components/ui/liquid-glass/LiquidGlass.vue";
 import { CONTACT_EMAIL } from "~/constants/contact";
+import {
+  HOW2_GUIDES,
+  SCRIPT_CATALOG,
+  catalogSearchKeywords,
+} from "~/data/ecosystem-catalog";
 import { sponsoredApps } from "~/constants/sponsored-apps";
 import { useNavbarNavigation } from "~/composables/navbar";
 import { useCommandPalette } from "~/composables/use-command-palette";
@@ -40,6 +45,8 @@ interface ActionCommand extends PaletteCommand {
 const GROUP_ORDER: CommandGroup[] = [
   "sections",
   "projects",
+  "guides",
+  "scripts",
   "writing",
   "actions",
 ];
@@ -136,6 +143,37 @@ const projectCommands = computed<ActionCommand[]>(() => {
 
   return [...shipped, ...repos];
 });
+
+const catalogLocale = computed(() => {
+  if (locale.value === "tr" || locale.value === "ja") return locale.value;
+  return "en" as const;
+});
+
+const guideCommands = computed<ActionCommand[]>(() =>
+  HOW2_GUIDES.map((item) => ({
+    id: item.id,
+    group: "guides" as const,
+    label: item.labels[catalogLocale.value],
+    hint: item.descriptions[catalogLocale.value],
+    keywords: catalogSearchKeywords(item),
+    run: () => {
+      window.open(item.href, "_blank", "noopener,noreferrer");
+    },
+  })),
+);
+
+const scriptCommands = computed<ActionCommand[]>(() =>
+  SCRIPT_CATALOG.map((item) => ({
+    id: item.id,
+    group: "scripts" as const,
+    label: item.labels[catalogLocale.value],
+    hint: item.descriptions[catalogLocale.value],
+    keywords: catalogSearchKeywords(item),
+    run: () => {
+      window.open(item.href, "_blank", "noopener,noreferrer");
+    },
+  })),
+);
 
 const writingCommands = computed<ActionCommand[]>(() => {
   const payload = writingData.value;
@@ -279,6 +317,8 @@ const actionCommands = computed<ActionCommand[]>(() => {
 const commands = computed<ActionCommand[]>(() => [
   ...sectionCommands.value,
   ...projectCommands.value,
+  ...guideCommands.value,
+  ...scriptCommands.value,
   ...writingCommands.value,
   ...actionCommands.value,
 ]);

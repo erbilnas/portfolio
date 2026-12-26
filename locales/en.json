@@ -92,6 +92,10 @@
     "sitesScriptsDesc": "Utility & automation scripts",
     "sitesScriptsAria": "Scripts, a catalog of small browser and CLI scripts",
     "sitesSkillsAria": "AI Skills, a catalog of agent skills",
+    "sitesStatusOk": "{name} is up, {ms} ms",
+    "sitesStatusDegraded": "{name} is responding with errors",
+    "sitesStatusDown": "{name} is unreachable",
+    "socialFollowers": "followers",
     "flippingWords": [
       "an ever-learning technology enthusiast",
       "a passionate software engineer",
@@ -1082,7 +1086,7 @@
   },
   "commandPalette": {
     "title": "Command Palette",
-    "description": "Search sections, projects, writing, and actions.",
+    "description": "Search sections, projects, guides, scripts, writing, and actions.",
     "placeholder": "Search",
     "empty": "No matches",
     "open": "Command Palette",
@@ -1090,6 +1094,8 @@
     "groups": {
       "sections": "Jump",
       "projects": "Projects",
+      "guides": "how2 Guides",
+      "scripts": "Scripts",
       "writing": "Writing",
       "actions": "Actions"
     },
