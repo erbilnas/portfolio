@@ -1,3 +1,19 @@
+# [6.15.0](https://github.com/erbilnas/portfolio/compare/v6.14.0...v6.15.0) (2026-12-26)
+
+
+### Bug Fixes
+
+* **i18n:** correct Turkish how2 outcome wording ([0e76f5f](https://github.com/erbilnas/portfolio/commit/0e76f5f548c00e661412e00924419249df34c90d))
+* **welcome:** retry failed status fetch and shorten partial social cache ([71e9f2b](https://github.com/erbilnas/portfolio/commit/71e9f2ba82db541fdd66ae19cd7cee86d250d952))
+
+
+### Features
+
+* **portfolio:** feature how2 in welcome and projects sections ([bf45e7e](https://github.com/erbilnas/portfolio/commit/bf45e7e8612c102abcc2ed03d03fdfd26a353fd0))
+* **welcome:** add live tools status, palette catalog, and social counts ([ca1e87a](https://github.com/erbilnas/portfolio/commit/ca1e87ad87f583a777a3ddd897718b3024851e7b))
+* **welcome:** group sister sites in one capsule ([a69ee99](https://github.com/erbilnas/portfolio/commit/a69ee993dcfca5b3ca8179edc40f2870de2bdbeb))
+* **welcome:** move sister sites into a tools menu ([46c619e](https://github.com/erbilnas/portfolio/commit/46c619e4fb1600133330555adbb03199248a5fd9))
+
 # [6.14.0-preview.30](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.29...v6.14.0-preview.30) (2026-12-26)
 
 
