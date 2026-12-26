@@ -7,6 +7,8 @@ export interface SponsoredApp {
   brandColor: string;
   /** External or internal URL */
   url: string;
+  /** Optional public source URL, shown on the case study when present */
+  github?: string;
   /** Path under `public/` (e.g. `/sponsored/app.png`) or absolute image URL; empty = gradient placeholder */
   image: string;
   /** Logos and marks often need `contain`; full-bleed screenshots use `cover` (default). */

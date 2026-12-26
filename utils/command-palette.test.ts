@@ -32,6 +32,18 @@ const commands: PaletteCommand[] = [
     label: "Open terminal",
     keywords: [...TERMINAL_COMMAND_KEYWORDS],
   },
+  {
+    id: "how2-teslamate",
+    group: "guides",
+    label: "TeslaMate",
+    keywords: ["teslamate", "guide"],
+  },
+  {
+    id: "script-export-playlist",
+    group: "scripts",
+    label: "Export a playlist before it disappears",
+    keywords: ["playlist", "youtube music"],
+  },
 ];
 
 describe("filterCommands", () => {
@@ -64,6 +76,15 @@ describe("filterCommands", () => {
 
   test("returns an empty list when nothing matches", () => {
     expect(filterCommands(commands, "zzzz")).toEqual([]);
+  });
+
+  test("finds how2 guides and scripts from short queries", () => {
+    expect(filterCommands(commands, "teslamate").map((item) => item.id)).toEqual(
+      ["how2-teslamate"],
+    );
+    expect(filterCommands(commands, "playlist").map((item) => item.id)).toEqual([
+      "script-export-playlist",
+    ]);
   });
 
   test("finds the terminal from secret and keyboard aliases", () => {

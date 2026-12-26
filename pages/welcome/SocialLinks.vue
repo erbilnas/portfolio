@@ -1,5 +1,10 @@
 <script lang="ts" setup>
 import { useMediaQuery } from "@/composables/use-media-query-client";
+import {
+  formatSocialHoverLabel,
+  socialStatForPrimary,
+  type SocialStatsPayload,
+} from "~/utils/social-stats";
 
 const props = withDefaults(
   defineProps<{
@@ -12,9 +17,10 @@ const props = withDefaults(
 
 const appConfig = useAppConfig();
 const isMobile = useMediaQuery("(max-width: 768px)");
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 interface SocialLink {
+  id: string;
   icon: string;
   href: string;
   label: string;
@@ -23,57 +29,67 @@ interface SocialLink {
 
 const socialLinks: SocialLink[] = [
   {
+    id: "github",
     icon: "ph:github-logo",
     href: appConfig.socialLinks.github,
     label: "GitHub",
     primary: true,
   },
   {
+    id: "linkedin",
     icon: "ph:linkedin-logo",
     href: appConfig.socialLinks.linkedin,
     label: "LinkedIn",
     primary: true,
   },
   {
+    id: "x",
     icon: "ph:x-logo",
     href: appConfig.socialLinks.twitter,
     label: "X",
     primary: true,
   },
   {
+    id: "instagram",
     icon: "ph:instagram-logo",
     href: appConfig.socialLinks.instagram,
     label: "Instagram",
     primary: true,
   },
   {
+    id: "steam",
     icon: "ph:steam-logo",
     href: appConfig.socialLinks.steam,
     label: "Steam",
     primary: true,
   },
   {
+    id: "youtube",
     icon: "ph:youtube-logo",
     href: appConfig.socialLinks.youtube,
     label: "YouTube",
     primary: true,
   },
   {
+    id: "goodreads",
     icon: "ph:goodreads-logo",
     href: appConfig.socialLinks.goodreads,
     label: "Goodreads",
   },
   {
+    id: "medium",
     icon: "ph:medium-logo",
     href: appConfig.socialLinks.medium,
     label: "Medium",
   },
   {
+    id: "spotify",
     icon: "ph:spotify-logo",
     href: appConfig.socialLinks.spotify,
     label: "Spotify",
   },
   {
+    id: "twitch",
     icon: "ph:twitch-logo",
     href: appConfig.socialLinks.twitch,
     label: "Twitch",
@@ -89,6 +105,21 @@ const MAGNET_RANGE = 72;
 const moreOpen = ref(false);
 const activeLabel = ref("");
 const offsets = ref<Record<string, { x: number; y: number }>>({});
+const socialStats = ref<SocialStatsPayload | null>(null);
+
+const localeCode = computed(() => {
+  if (locale.value === "tr") return "tr-TR";
+  if (locale.value === "ja") return "ja-JP";
+  return "en-US";
+});
+
+const hoverLabelFor = (link: SocialLink, isPrimary: boolean) =>
+  formatSocialHoverLabel({
+    platformLabel: link.label,
+    stat: socialStatForPrimary(socialStats.value, link.id, isPrimary),
+    locale: localeCode.value,
+    followersLabel: t("welcome.socialFollowers"),
+  });
 
 const iconLinkClass =
   "flex size-12 items-center justify-center rounded-xl text-muted-foreground transition-[color,background-color,transform] duration-150 ease-out will-change-transform hover:bg-foreground/[0.06] hover:text-foreground focus-visible:bg-foreground/[0.06] focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/30 active:scale-[0.96] dark:hover:bg-foreground/[0.08] dark:focus-visible:bg-foreground/[0.08]";
@@ -158,6 +189,14 @@ watch(
   },
 );
 
+onMounted(async () => {
+  try {
+    socialStats.value = await $fetch<SocialStatsPayload>("/api/social-stats");
+  } catch {
+    socialStats.value = null;
+  }
+});
+
 const linkStyle = (href: string) => {
   const offset = offsets.value[href];
   if (!offset || (offset.x === 0 && offset.y === 0)) {
@@ -172,21 +211,21 @@ const linkStyle = (href: string) => {
 <template>
   <nav class="mx-auto w-full max-w-2xl" aria-label="Social links">
     <ul class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-      <li v-for="{ icon, href, label } in primaryLinks" :key="href">
+      <li v-for="link in primaryLinks" :key="link.href">
         <a
-          :href="href"
+          :href="link.href"
           target="_blank"
           rel="me noopener noreferrer"
           :class="iconLinkClass"
-          :style="linkStyle(href)"
-          :aria-label="label"
-          @pointerenter="onLinkPointerEnter(label)"
-          @pointermove="onLinkPointerMove(href, $event)"
-          @pointerleave="onLinkPointerLeave(href)"
-          @focus="onLinkFocus(label)"
+          :style="linkStyle(link.href)"
+          :aria-label="hoverLabelFor(link, true)"
+          @pointerenter="onLinkPointerEnter(hoverLabelFor(link, true))"
+          @pointermove="onLinkPointerMove(link.href, $event)"
+          @pointerleave="onLinkPointerLeave(link.href)"
+          @focus="onLinkFocus(hoverLabelFor(link, true))"
           @blur="onLinkBlur"
         >
-          <Icon :name="icon" :size="22" />
+          <Icon :name="link.icon" :size="22" />
         </a>
       </li>
 

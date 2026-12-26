@@ -154,6 +154,25 @@ test("app case study uses catalog copy and the existing preview image", () => {
   );
 });
 
+test("app case study keeps a catalog GitHub URL when one is set", () => {
+  const view = toAppCaseStudy({
+    app: {
+      id: "how2",
+      brandColor: "#2563EB",
+      url: "https://how2.erbilnas.com",
+      github: "https://github.com/erbilnas/how2",
+      image: "/sponsored/how2-icon.svg",
+      imageFit: "contain",
+      year: "2026",
+    },
+    name: "how2",
+    tagline: "Interactive setup guides",
+  });
+
+  assert.equal(view.liveUrl, "https://how2.erbilnas.com");
+  assert.equal(view.githubUrl, "https://github.com/erbilnas/how2");
+});
+
 test("repo case study exposes GitHub and live URLs from mapped data", () => {
   const view = toRepoCaseStudy(
     mapRepoToProject({

@@ -79,13 +79,23 @@
     "introduction": "Ben {name}.",
     "name": "Erbil",
     "socialMore": "Daha fazla",
-    "actionsLabel": "Özgeçmiş ve selam",
-    "sitesLabel": "Skills ve Scripts",
+    "actionsLabel": "Özgeçmiş, selam ve araçlar",
+    "tools": "Araçlar",
+    "toolsAria": "Araçlar menüsünü aç",
+    "sitesLabel": "how2, Skills ve Scripts",
+    "sitesHow2": "how2",
+    "sitesHow2Desc": "Adım adım kurulum rehberleri",
+    "sitesHow2Aria": "how2, adım adım etkileşimli kurulum rehberleri",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
-    "sitesSkillsMark": "AI",
+    "sitesSkillsDesc": "AI ajan becerileri",
+    "sitesScriptsDesc": "Otomasyon ve yardımcı scriptler",
     "sitesScriptsAria": "Scripts, küçük tarayıcı ve komut satırı betikleri kataloğu",
     "sitesSkillsAria": "AI Skills, agent skill kataloğu",
+    "sitesStatusOk": "{name} ayakta, {ms} ms",
+    "sitesStatusDegraded": "{name} hata veriyor",
+    "sitesStatusDown": "{name} yanıt vermiyor",
+    "socialFollowers": "takipçi",
     "flippingWords": [
       "sürekli öğrenen bir teknoloji tutkunu",
       "tutkulu bir yazılım mühendisi",
@@ -139,6 +149,13 @@
       "noDescription": "Açıklama yok."
     },
     "apps": {
+      "how2": {
+        "name": "how2",
+        "tagline": "Canlı ilerleme listeleri, tıklanabilir akış şemaları ve kopyalanabilir yapılandırmalarla adım adım Türkçe kurulum rehberleri. Jellyfin + NZB yayında; TeslaMate ve Home Assistant sırada.",
+        "problem": "Self-hosted kurulumlar dağınık notlarda ve eksik kontrol listelerinde takılır.",
+        "stack": "Nuxt 4, Tailwind ve Shiki; canlı kontrol listeleri, akış şemaları ve kopyalanabilir yapılandırmalar.",
+        "outcome": "Bir rehber açın, her adımı işaretleyin, ipin ucunu kaçırmadan kurulumu bitirin."
+      },
       "scripts": {
         "name": "Scripts",
         "tagline": "Küçük, işe yarar tarayıcı ve komut satırı betiklerinin statik kataloğu. YouTube Music’te toplu beğeni ve çalma listesi dışa aktarma, Steam ve Epic mağaza yardımcısı, HowLongToBeat backlog dışa aktarma, TeslaMate aylık özet, X gönderi dışa aktarma ve GitHub’da durmuş depo denetimi.",
@@ -1069,7 +1086,7 @@
   },
   "commandPalette": {
     "title": "Komut paleti",
-    "description": "Bölüm, proje, yazı ve işlem ara.",
+    "description": "Bölüm, proje, rehber, betik, yazı ve işlem ara.",
     "placeholder": "Ara",
     "empty": "Eşleşme yok",
     "open": "Komut paleti",
@@ -1077,6 +1094,8 @@
     "groups": {
       "sections": "Git",
       "projects": "Projeler",
+      "guides": "how2 rehberleri",
+      "scripts": "Scripts",
       "writing": "Yazılar",
       "actions": "İşlemler"
     },
