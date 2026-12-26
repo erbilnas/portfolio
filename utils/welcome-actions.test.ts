@@ -29,7 +29,9 @@ describe("welcome tools menu", () => {
     expect(welcomeActions).toContain('event.key !== "Escape"');
     expect(welcomeActions).toContain("closeMenu(true)");
     expect(welcomeActions).toContain("onDocumentPointerDown");
-    expect(welcomeActions).toContain("rootRef.value?.contains(event.target)");
+    expect(welcomeActions).toContain("triggerRef.value?.contains(event.target)");
+    expect(welcomeActions).toContain("if (!open.value) return;");
+    expect(welcomeActions).toContain("onViewportChange");
     expect(welcomeActions).toContain("menuRef.value?.contains(event.target)");
     expect(welcomeActions).toContain('Teleport to="body"');
     expect(welcomeActions).toContain('@click="closeMenu()"');

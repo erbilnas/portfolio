@@ -79,9 +79,14 @@ function toggleMenu() {
 
 function onDocumentPointerDown(event: PointerEvent) {
   if (!open.value || !(event.target instanceof Node)) return;
-  if (rootRef.value?.contains(event.target)) return;
+  if (triggerRef.value?.contains(event.target)) return;
   if (menuRef.value?.contains(event.target)) return;
   closeMenu();
+}
+
+function onViewportChange() {
+  if (!open.value) return;
+  placeMenu();
 }
 
 function onDocumentKeydown(event: KeyboardEvent) {
@@ -93,15 +98,15 @@ function onDocumentKeydown(event: KeyboardEvent) {
 onMounted(() => {
   document.addEventListener("pointerdown", onDocumentPointerDown);
   document.addEventListener("keydown", onDocumentKeydown);
-  window.addEventListener("resize", placeMenu);
-  window.addEventListener("scroll", placeMenu, { passive: true });
+  window.addEventListener("resize", onViewportChange);
+  window.addEventListener("scroll", onViewportChange, { passive: true });
 });
 
 onBeforeUnmount(() => {
   document.removeEventListener("pointerdown", onDocumentPointerDown);
   document.removeEventListener("keydown", onDocumentKeydown);
-  window.removeEventListener("resize", placeMenu);
-  window.removeEventListener("scroll", placeMenu);
+  window.removeEventListener("resize", onViewportChange);
+  window.removeEventListener("scroll", onViewportChange);
 });
 </script>
 
