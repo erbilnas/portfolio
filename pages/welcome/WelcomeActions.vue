@@ -53,6 +53,8 @@ const open = ref(false);
 const menuStyle = ref<Record<string, string>>({});
 const statusById = ref<Record<string, EcosystemStatusView>>({});
 const statusRequested = ref(false);
+let idleHandle: number | undefined;
+let idleTimeout: ReturnType<typeof setTimeout> | undefined;
 
 const resumeSegmentClass =
   "inline-flex h-10 items-center justify-center gap-1 whitespace-nowrap rounded-[14px] px-2.5 text-[13px] transition-[color,background-color] duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:gap-1.5 sm:px-3.5 sm:text-sm";
@@ -90,6 +92,7 @@ async function loadEcosystemStatus() {
     statusById.value = toEcosystemStatusMap(payload);
   } catch {
     statusById.value = {};
+    statusRequested.value = false;
   }
 }
 
@@ -143,11 +146,11 @@ onMounted(() => {
   window.addEventListener("scroll", placeMenu, { passive: true });
   const idle = window.requestIdleCallback?.bind(window);
   if (idle) {
-    idle(() => {
+    idleHandle = idle(() => {
       void loadEcosystemStatus();
     });
   } else {
-    window.setTimeout(() => {
+    idleTimeout = window.setTimeout(() => {
       void loadEcosystemStatus();
     }, 1200);
   }
@@ -158,6 +161,8 @@ onBeforeUnmount(() => {
   document.removeEventListener("keydown", onDocumentKeydown);
   window.removeEventListener("resize", placeMenu);
   window.removeEventListener("scroll", placeMenu);
+  if (idleHandle != null) window.cancelIdleCallback?.(idleHandle);
+  if (idleTimeout != null) window.clearTimeout(idleTimeout);
 });
 </script>
 

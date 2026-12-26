@@ -43,6 +43,9 @@ describe("welcome tools menu", () => {
   test("renders a live status dot and latency for each public tool", () => {
     expect(welcomeActions).toContain('"/api/ecosystem-status"');
     expect(welcomeActions).toContain("loadEcosystemStatus");
+    expect(welcomeActions).toContain("statusRequested.value = false");
+    expect(welcomeActions).toContain("cancelIdleCallback");
+    expect(welcomeActions).toContain("clearTimeout(idleTimeout)");
     expect(welcomeActions).toContain("formatEcosystemLatency");
     expect(welcomeActions).toContain("ecosystemStatusDotClass");
     expect(ecosystemStatusDotClass("ok")).toBe("bg-emerald-500");

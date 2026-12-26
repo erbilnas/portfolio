@@ -3,6 +3,8 @@ export const SOCIAL_STATS_CACHE_TTL_MS = 45 * 60 * 1000;
 export const SOCIAL_STATS_RETRY_TTL_MS = 60 * 1000;
 export const SOCIAL_STATS_CACHE_CONTROL =
   "public, max-age=300, s-maxage=300";
+export const SOCIAL_STATS_RETRY_CACHE_CONTROL =
+  "public, max-age=60, s-maxage=60";
 
 export interface SocialStatValue {
   count: number;
@@ -12,6 +14,12 @@ export interface SocialStatValue {
 export interface SocialStatsPayload {
   github: SocialStatValue | null;
   x: SocialStatValue | null;
+}
+
+export function socialStatsCacheControl(payload: SocialStatsPayload): string {
+  return payload.github != null && payload.x != null
+    ? SOCIAL_STATS_CACHE_CONTROL
+    : SOCIAL_STATS_RETRY_CACHE_CONTROL;
 }
 
 export interface SocialStatsConfig {

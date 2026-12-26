@@ -6,6 +6,7 @@ import {
   parseTwitterUsername,
   resetSocialStatsCache,
   resolveSocialStats,
+  socialStatsCacheControl,
 } from "./social-stats";
 
 afterEach(() => {
@@ -146,5 +147,20 @@ describe("resolveSocialStats", () => {
       ttlMs: 60_000,
     });
     expect(calls).toBe(4);
+  });
+
+  test("shortens the HTTP cache when a count is missing", () => {
+    expect(
+      socialStatsCacheControl({
+        github: { count: 225, kind: "followers" },
+        x: { count: 1545, kind: "followers" },
+      }),
+    ).toBe("public, max-age=300, s-maxage=300");
+    expect(
+      socialStatsCacheControl({
+        github: { count: 225, kind: "followers" },
+        x: null,
+      }),
+    ).toBe("public, max-age=60, s-maxage=60");
   });
 });
