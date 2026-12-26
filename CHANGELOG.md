@@ -1,3 +1,15 @@
+# [6.14.0-preview.30](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.29...v6.14.0-preview.30) (2026-12-26)
+
+
+### Bug Fixes
+
+* **welcome:** retry failed status fetch and shorten partial social cache ([71e9f2b](https://github.com/erbilnas/portfolio/commit/71e9f2ba82db541fdd66ae19cd7cee86d250d952))
+
+
+### Features
+
+* **welcome:** add live tools status, palette catalog, and social counts ([ca1e87a](https://github.com/erbilnas/portfolio/commit/ca1e87ad87f583a777a3ddd897718b3024851e7b))
+
 # [6.14.0-preview.29](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.28...v6.14.0-preview.29) (2026-12-26)
 
 
