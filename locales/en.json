@@ -79,11 +79,17 @@
     "introduction": "It's me, {name}.",
     "name": "Erbil",
     "socialMore": "More",
-    "actionsLabel": "Resume and say hi",
-    "sitesLabel": "Skills and scripts",
+    "actionsLabel": "Resume, say hi, and tools",
+    "tools": "Tools",
+    "toolsAria": "Open tools menu",
+    "sitesLabel": "how2, Skills, and scripts",
+    "sitesHow2": "how2",
+    "sitesHow2Desc": "Step-by-step setup guides",
+    "sitesHow2Aria": "how2, interactive step-by-step setup guides",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
-    "sitesSkillsMark": "AI",
+    "sitesSkillsDesc": "AI agent skills",
+    "sitesScriptsDesc": "Utility & automation scripts",
     "sitesScriptsAria": "Scripts, a catalog of small browser and CLI scripts",
     "sitesSkillsAria": "AI Skills, a catalog of agent skills",
     "flippingWords": [
@@ -139,6 +145,13 @@
       "noDescription": "No description provided."
     },
     "apps": {
+      "how2": {
+        "name": "how2",
+        "tagline": "Interactive, step-by-step Turkish setup guides with live progress checklists, clickable flow diagrams, and copyable configs. Jellyfin + NZB is live, with TeslaMate and Home Assistant next.",
+        "problem": "Self-hosted installs stall on scattered notes and missing checklists.",
+        "stack": "Nuxt 4, Tailwind, and Shiki, with live checklists, flow diagrams, and copyable configs.",
+        "outcome": "Open a guide, tick each step, and finish the install without losing the thread."
+      },
       "scripts": {
         "name": "Scripts",
         "tagline": "A static catalog of small, useful browser and CLI scripts: YouTube Music likes and playlist export, a Steam and Epic store helper, HowLongToBeat backlog export, a TeslaMate month summary, X post export, and a GitHub stale-repo audit.",

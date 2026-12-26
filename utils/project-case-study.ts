@@ -172,6 +172,7 @@ export const toAppCaseStudy = (input: {
       ? [{ key: "year", value: input.app.year.trim() }]
       : [],
     highlights,
+    githubUrl: safeLinkUrl(input.app.github),
     liveUrl: safeLinkUrl(input.app.url),
   };
 };

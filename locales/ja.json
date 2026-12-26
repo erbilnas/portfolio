@@ -79,11 +79,17 @@
     "introduction": "私、{name}です。",
     "name": "Erbil",
     "socialMore": "もっと",
-    "actionsLabel": "履歴書と挨拶",
-    "sitesLabel": "SkillsとScripts",
+    "actionsLabel": "履歴書、挨拶、ツール",
+    "tools": "ツール",
+    "toolsAria": "ツールメニューを開く",
+    "sitesLabel": "how2、Skills、Scripts",
+    "sitesHow2": "how2",
+    "sitesHow2Desc": "ステップ別セットアップガイド",
+    "sitesHow2Aria": "how2。手順どおりに進めるセットアップガイド",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
-    "sitesSkillsMark": "AI",
+    "sitesSkillsDesc": "AIエージェントスキル",
+    "sitesScriptsDesc": "自動化・便利スクリプト",
     "sitesScriptsAria": "Scripts。小さなブラウザとCLIのスクリプト集",
     "sitesSkillsAria": "AI Skills。エージェントスキルのカタログ",
     "flippingWords": [
@@ -139,6 +145,13 @@
       "noDescription": "説明はありません。"
     },
     "apps": {
+      "how2": {
+        "name": "how2",
+        "tagline": "進捗チェックリスト、クリックできるフロー図、コピーできる設定付きの、手順どおりに進めるトルコ語セットアップガイド。Jellyfin + NZB は公開中で、TeslaMate と Home Assistant が続きます。",
+        "problem": "セルフホストの導入は、散らばったメモと欠けたチェックリストで止まりやすい。",
+        "stack": "Nuxt 4、Tailwind、Shiki。ライブチェックリスト、フロー図、コピーできる設定。",
+        "outcome": "ガイドを開き、各手順にチェックを入れ、流れを見失わずに導入を終える。"
+      },
       "scripts": {
         "name": "Scripts",
         "tagline": "小さな便利なブラウザ向け・CLIスクリプトの静的カタログ。YouTube Musicの一括いいねとプレイリスト書き出し、SteamとEpicのストア補助、HowLongToBeatのバックログ書き出し、TeslaMateの月次要約、Xの投稿書き出し、GitHubの放置リポジトリ監査。",
