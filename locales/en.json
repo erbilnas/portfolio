@@ -82,6 +82,7 @@
     "actionsLabel": "Resume and say hi",
     "sitesLabel": "how2, Skills, and scripts",
     "sitesHow2": "how2",
+    "sitesHow2Hint": "Guides",
     "sitesHow2Aria": "how2, interactive step-by-step setup guides",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
