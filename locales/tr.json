@@ -146,7 +146,7 @@
         "tagline": "Canlı ilerleme listeleri, tıklanabilir akış şemaları ve kopyalanabilir yapılandırmalarla adım adım Türkçe kurulum rehberleri. Jellyfin + NZB yayında; TeslaMate ve Home Assistant sırada.",
         "problem": "Self-hosted kurulumlar dağınık notlarda ve eksik kontrol listelerinde takılır.",
         "stack": "Nuxt 4, Tailwind ve Shiki; canlı kontrol listeleri, akış şemaları ve kopyalanabilir yapılandırmalar.",
-        "outcome": "Bir rehber açın, her adımı işaretleyin, ipucunu kaybetmeden kurulumu bitirin."
+        "outcome": "Bir rehber açın, her adımı işaretleyin, ipin ucunu kaçırmadan kurulumu bitirin."
       },
       "scripts": {
         "name": "Scripts",
