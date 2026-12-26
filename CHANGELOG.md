@@ -24,6 +24,63 @@
 * **welcome:** group sister sites in one capsule ([a69ee99](https://github.com/erbilnas/portfolio/commit/a69ee993dcfca5b3ca8179edc40f2870de2bdbeb))
 * **welcome:** move sister sites into a tools menu ([46c619e](https://github.com/erbilnas/portfolio/commit/46c619e4fb1600133330555adbb03199248a5fd9))
 
+# [6.14.0](https://github.com/erbilnas/portfolio/compare/v6.13.2...v6.14.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* **bots:** clarify architecture connectors and My Team labels ([6ff3d30](https://github.com/erbilnas/portfolio/commit/6ff3d306165cc0791d0fa6d18d77eb1d139cf0b8))
+* **deps:** add explicit typescript devDependency for shadcn-nuxt 2.x ([bd4efbd](https://github.com/erbilnas/portfolio/commit/bd4efbdf11054719f9323fa6881aaca964cd55c7))
+* **github:** skip cache when contribution stats fail ([8954eab](https://github.com/erbilnas/portfolio/commit/8954eabdeb421c7603c81e069e0242a3a6d315a8))
+* **globe:** migrate TravelGlobe to cobe 2.x update API ([f5c2120](https://github.com/erbilnas/portfolio/commit/f5c2120a013d6855a22bff7caeab2eb797e5d7bc))
+* **navbar:** hide vibes badge in mobile island and use iOS bottom-sheet menu ([eb0eb0a](https://github.com/erbilnas/portfolio/commit/eb0eb0acfaa29899692d99dbdaeea0eaf2f0b895))
+* **now:** allow only http(s) feed links ([71cc42f](https://github.com/erbilnas/portfolio/commit/71cc42fd7741d9283bcd2ff8cf998764dd4e3143))
+* **projects:** drop unsafe case study link URLs ([6290645](https://github.com/erbilnas/portfolio/commit/6290645c0825c4e15b03ec04b964c28116b846d7))
+* **projects:** improve card clicks and Details/Live Demo button contrast ([c39f1a6](https://github.com/erbilnas/portfolio/commit/c39f1a6882ada2a34d5df7bfacdae879bb50dfc6))
+* **projects:** improve Details button contrast in dark mode ([5356901](https://github.com/erbilnas/portfolio/commit/5356901724e71a213ec22c239708e7f8052036d2))
+* **seo:** allowlist og:image origins against host spoofing ([23502c2](https://github.com/erbilnas/portfolio/commit/23502c2293f33479ccd54212cbe467e97d042c02))
+* **settings:** share reset defaults and hydrate reset state ([868894d](https://github.com/erbilnas/portfolio/commit/868894d49a5edeb226ac010470a7c11f38e632f3))
+* **ssr:** resolve hydration mismatches on home, now, and bots ([6725d17](https://github.com/erbilnas/portfolio/commit/6725d177aaa70cb615eb5bec1fd5eff9875a5616))
+* **ssr:** reuse payload data for lazy-hydrated homepage sections ([5e1aab5](https://github.com/erbilnas/portfolio/commit/5e1aab506a194f88773317bbb18498328ddd9ca7))
+* **ssr:** share payload cache across vibe fetch keys ([c09f0ad](https://github.com/erbilnas/portfolio/commit/c09f0ad7e32890e387c322a2f76177e4dee9794f))
+* **terminal:** read quest copy as plain locale strings ([d7845dc](https://github.com/erbilnas/portfolio/commit/d7845dc088726139f0cc1d7e32c694fc100c74d4))
+* **theme:** run New Year season for all of December and January ([bf6b6ae](https://github.com/erbilnas/portfolio/commit/bf6b6aeb15228a9cf3b2d9f7ec2dfe978f80847b))
+* **ui:** address liquid glass review notes ([3031f53](https://github.com/erbilnas/portfolio/commit/3031f53a7ba9b45033acc719141170bc42b8d139))
+* **ui:** keep CRT button fills on the primary pairing ([e0421e7](https://github.com/erbilnas/portfolio/commit/e0421e767341171a116cad20d7f689ac1a9eb606))
+* **ui:** keep glass host positioning explicit ([bb28fb0](https://github.com/erbilnas/portfolio/commit/bb28fb0393fad6e8c240e4a8196aa0a46f9e7cde))
+* **ui:** polish copy, Experience arrows, Agent Team layout, Settings, and mobile nav ([d76faf5](https://github.com/erbilnas/portfolio/commit/d76faf52c4238543315fb317aa7d0ce30b522b13))
+* **ui:** repair mobile navbar, resume, chart, and Visit labels ([515a23c](https://github.com/erbilnas/portfolio/commit/515a23c0ca1577ba8cc03fdfc6dd65b0360de77c))
+* **ui:** resolve /now coding card crop, command palette z-index, and subpage back link ([1072132](https://github.com/erbilnas/portfolio/commit/10721320220f848fb03712d1fdce1d97770d5172))
+* **ui:** restore native glass and bottom navbar ([e21cf66](https://github.com/erbilnas/portfolio/commit/e21cf664350b3ac53ae8c7e027cabcefce705a75))
+* **ui:** restore top navbar and polish glass controls ([c954f03](https://github.com/erbilnas/portfolio/commit/c954f03c15eee627967b3aea7e55b507cba7b834))
+* **weather:** bound visitor place cache and query coords ([cdc42c7](https://github.com/erbilnas/portfolio/commit/cdc42c7c86d1c3e3717bac08e432a976b062404e))
+
+
+### Features
+
+* **ambient:** add live sky atmosphere and anonymous visitor wave ([2f6b1ff](https://github.com/erbilnas/portfolio/commit/2f6b1ffe7a1a84dc827f84c2082ca7f3e7b0d315))
+* **bots:** add interactive /bots AI architecture showcase ([48d10e7](https://github.com/erbilnas/portfolio/commit/48d10e748c9b98137ffa07ab802c90a3fb92e775))
+* **bots:** rename AI Team to My Team and restyle chart ([bf0b460](https://github.com/erbilnas/portfolio/commit/bf0b46051219a91c2a4f4e8cdd0c1d3c18108db7))
+* **home:** add AI Team architecture section ([855b44c](https://github.com/erbilnas/portfolio/commit/855b44c6e6bcda6f6733abc1c7330d38c7b9f089))
+* **navbar:** unify mobile island navbar with perimeter scroll progress ([3bbe974](https://github.com/erbilnas/portfolio/commit/3bbe974a7205f68a0dc42e5263b0cffd9f48a86a))
+* **now:** add live /now page and Istanbul status badge ([2f8f710](https://github.com/erbilnas/portfolio/commit/2f8f710d97070729a8775d27c44a091e12704f33))
+* **now:** redesign Now page and speed Home return ([f772acb](https://github.com/erbilnas/portfolio/commit/f772acb8cccc9e75e619f05fd4acf6f0f430398c))
+* **persona:** add Engineer, Recruiter, and Player view modes ([2f7f9d4](https://github.com/erbilnas/portfolio/commit/2f7f9d40277783607f289c2df339c813e153770a))
+* **projects:** add case study detail drawer ([5ae6202](https://github.com/erbilnas/portfolio/commit/5ae6202fe58e9427a44de707dc33c2933f54aee9))
+* **seo:** add dynamic /api/og social preview image ([e470f0a](https://github.com/erbilnas/portfolio/commit/e470f0ad8a70d1180a7e001511f71af74cdfa557))
+* **settings:** regroup drawer controls into three tabs ([7f24fc0](https://github.com/erbilnas/portfolio/commit/7f24fc01c082b8357e0ad4ebd25541b99262a428))
+* **theme:** add warm New Year seasonal theme with settings toggle ([cad05d6](https://github.com/erbilnas/portfolio/commit/cad05d6439e973c9301d373f9949aa62d9f9ca99))
+* **ui:** add command palette and easter egg terminal ([93d11b9](https://github.com/erbilnas/portfolio/commit/93d11b91a3954c3371987282da58c657c22b94d7))
+* **ui:** add Say Hi icon, visitor weather, /now visuals, and mobile chart scroll ([a5e2aff](https://github.com/erbilnas/portfolio/commit/a5e2affd01822933ef66374709f65fd04edf24e0))
+* **ui:** add subtle UI sounds, terminal quest theme, and search hint ([b0fca1a](https://github.com/erbilnas/portfolio/commit/b0fca1ac84bbbcf526d4ea649aa652139333e5a6))
+* **ui:** extend retro CRT theme across all sections ([254daa4](https://github.com/erbilnas/portfolio/commit/254daa410d0b0a568469a76cfd8209b8f6a230b9))
+* **ui:** port liquid glass to selected vue surfaces ([7926c13](https://github.com/erbilnas/portfolio/commit/7926c139bfaaa3fe3b68908d992d9aec5a9d5793))
+
+
+### Performance Improvements
+
+* **projects:** eliminate mobile switch layout shift and transition lag ([f539020](https://github.com/erbilnas/portfolio/commit/f539020a143c9f68d667e4c4cd6a091f454a430f))
+
 # [6.14.0-preview.28](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.27...v6.14.0-preview.28) (2026-12-21)
 
 
