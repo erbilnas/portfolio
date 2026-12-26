@@ -31,7 +31,7 @@
     "@types/gsap": "^3.0.0",
     "@vueuse/core": "^14.2.1",
     "@vueuse/motion": "^2.2.6",
-    "caniuse-lite": "^1.0.30001832",
+    "caniuse-lite": "^1.0.30001835",
     "canvas-confetti": "^1.9.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -68,7 +68,7 @@
     "@semantic-release/release-notes-generator": "^12.1.0",
     "@types/canvas-confetti": "^1.9.0",
     "@types/three": "^0.187.0",
-    "baseline-browser-mapping": "^2.11.44",
+    "baseline-browser-mapping": "^2.11.45",
     "semantic-release": "^23.0.2",
     "typescript": "^5.9.3"
   },
