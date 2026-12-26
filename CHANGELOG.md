@@ -1,3 +1,17 @@
+# [6.14.0-preview.29](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.28...v6.14.0-preview.29) (2026-12-26)
+
+
+### Bug Fixes
+
+* **i18n:** correct Turkish how2 outcome wording ([0e76f5f](https://github.com/erbilnas/portfolio/commit/0e76f5f548c00e661412e00924419249df34c90d))
+
+
+### Features
+
+* **portfolio:** feature how2 in welcome and projects sections ([bf45e7e](https://github.com/erbilnas/portfolio/commit/bf45e7e8612c102abcc2ed03d03fdfd26a353fd0))
+* **welcome:** group sister sites in one capsule ([a69ee99](https://github.com/erbilnas/portfolio/commit/a69ee993dcfca5b3ca8179edc40f2870de2bdbeb))
+* **welcome:** move sister sites into a tools menu ([46c619e](https://github.com/erbilnas/portfolio/commit/46c619e4fb1600133330555adbb03199248a5fd9))
+
 # [6.14.0-preview.28](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.27...v6.14.0-preview.28) (2026-12-21)
 
 
