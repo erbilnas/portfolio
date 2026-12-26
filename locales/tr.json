@@ -80,7 +80,9 @@
     "name": "Erbil",
     "socialMore": "Daha fazla",
     "actionsLabel": "Özgeçmiş ve selam",
-    "sitesLabel": "Skills ve Scripts",
+    "sitesLabel": "how2, Skills ve Scripts",
+    "sitesHow2": "how2",
+    "sitesHow2Aria": "how2, adım adım etkileşimli kurulum rehberleri",
     "sitesScripts": "Scripts",
     "sitesSkills": "Skills",
     "sitesSkillsMark": "AI",
@@ -139,6 +141,13 @@
       "noDescription": "Açıklama yok."
     },
     "apps": {
+      "how2": {
+        "name": "how2",
+        "tagline": "Canlı ilerleme listeleri, tıklanabilir akış şemaları ve kopyalanabilir yapılandırmalarla adım adım Türkçe kurulum rehberleri. Jellyfin + NZB yayında; TeslaMate ve Home Assistant sırada.",
+        "problem": "Self-hosted kurulumlar dağınık notlarda ve eksik kontrol listelerinde takılır.",
+        "stack": "Nuxt 4, Tailwind ve Shiki; canlı kontrol listeleri, akış şemaları ve kopyalanabilir yapılandırmalar.",
+        "outcome": "Bir rehber açın, her adımı işaretleyin, ipucunu kaybetmeden kurulumu bitirin."
+      },
       "scripts": {
         "name": "Scripts",
         "tagline": "Küçük, işe yarar tarayıcı ve komut satırı betiklerinin statik kataloğu. YouTube Music’te toplu beğeni ve çalma listesi dışa aktarma, Steam ve Epic mağaza yardımcısı, HowLongToBeat backlog dışa aktarma, TeslaMate aylık özet, X gönderi dışa aktarma ve GitHub’da durmuş depo denetimi.",

@@ -7,6 +7,12 @@ const { openResumeDrawer } = useResumeDrawer();
 
 const sites = [
   {
+    href: "https://how2.erbilnas.com",
+    nameKey: "welcome.sitesHow2",
+    labelKey: "welcome.sitesHow2Aria",
+    markKey: "",
+  },
+  {
     href: "https://skills.erbilnas.com/",
     nameKey: "welcome.sitesSkills",
     labelKey: "welcome.sitesSkillsAria",
@@ -69,7 +75,7 @@ const segmentClass =
     </LiquidGlass>
 
     <div
-      class="flex items-center justify-center"
+      class="flex max-w-full flex-wrap items-center justify-center"
       role="group"
       :aria-label="t('welcome.sitesLabel')"
     >
