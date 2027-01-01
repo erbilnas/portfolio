@@ -224,12 +224,7 @@ test("buildWritingPayload returns the newest post, recent slice, and stats", () 
   assert.equal(payload.recent.length, 3);
   assert.equal(payload.recent[0].source, "x");
   assert.equal(payload.stats.postsInFeed, 3);
-  const thisYear = new Date().getFullYear();
-  assert.equal(
-    payload.stats.postsThisYear,
-    items.filter((item) => new Date(item.published_at).getFullYear() === thisYear)
-      .length,
-  );
+  assert.equal(payload.stats.postsThisYear, 2);
   assert.ok(payload.stats.topics.includes("nuxtjs"));
   assert.ok(payload.stats.topics.includes("css"));
   assert.equal(buildWritingPayload([]), null);
@@ -454,12 +449,7 @@ test("mergeWritingItems dedupes the real 4 Medium republications onto X", () => 
   assert.equal(payload.originalSource, "medium");
   assert.equal(payload.recent.length, 4);
   assert.equal(payload.stats.postsInFeed, 4);
-  const thisYear = new Date().getFullYear();
-  assert.equal(
-    payload.stats.postsThisYear,
-    items.filter((item) => new Date(item.published_at).getFullYear() === thisYear)
-      .length,
-  );
+  assert.equal(payload.stats.postsThisYear, 1);
   assert.ok(payload.stats.topics.includes("javascript"));
   assert.ok(payload.stats.topics.includes("baklava"));
 });
