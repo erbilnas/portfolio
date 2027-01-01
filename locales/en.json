@@ -1175,7 +1175,6 @@
       "diagramLabel": "Team architecture",
       "slideToView": "Slide to view",
       "owner": "Owner",
-      "memory": "Shared memory",
       "peers": "Connected",
       "openAgent": "Open full architecture",
       "clusters": {
@@ -1322,7 +1321,7 @@
       "tutor": {
         "name": "Tutor",
         "role": "Japanese",
-        "responsibility": "Joined 1 Jan 2027. Runs a daily 15-minute Japanese lesson ahead of the Tokyo trip in February 2027."
+        "responsibility": "Joined 1 Jan 2027. Runs a daily 15-minute Japanese lesson."
       }
     }
   }

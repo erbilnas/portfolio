@@ -633,8 +633,7 @@ const nodeClass = (id: BotId) => {
   opacity: 0.34;
 }
 
-.bot-node-lead,
-.bot-node-memory {
+.bot-node-lead {
   min-width: min(100%, 18.5rem);
   justify-content: flex-start;
 }
@@ -739,8 +738,7 @@ const nodeClass = (id: BotId) => {
     border-radius: 12px;
   }
 
-  .bot-node-lead,
-  .bot-node-memory {
+  .bot-node-lead {
     min-width: min(100%, 14.5rem);
   }
 

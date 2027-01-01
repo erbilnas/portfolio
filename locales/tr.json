@@ -1175,7 +1175,6 @@
       "diagramLabel": "Ekip mimarisi",
       "slideToView": "Görmek için kaydır",
       "owner": "Sahip",
-      "memory": "Ortak bellek",
       "peers": "Bağlı olanlar",
       "openAgent": "Tüm mimariyi aç",
       "clusters": {
@@ -1322,7 +1321,7 @@
       "tutor": {
         "name": "Eğitmen",
         "role": "Japonca",
-        "responsibility": "1 Ocak 2027'de katıldı. Şubat 2027 Tokyo gezisi öncesinde her gün 15 dakikalık Japonca dersi verir."
+        "responsibility": "1 Ocak 2027'de katıldı. Her gün 15 dakikalık Japonca dersi verir."
       }
     }
   }

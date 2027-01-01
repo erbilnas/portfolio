@@ -23,7 +23,6 @@ import {
   connectorPath,
   sideApproachPath,
   sideBranchPath,
-  sideBusPath,
   sideDropPath,
   edgeTouchesBot,
   peerRailPath,
@@ -129,6 +128,13 @@ describe("parseBotRouteQuery", () => {
     });
     expect(parseBotRouteQuery({ category: "nope", agent: "secret" })).toEqual({
       filter: "all",
+      agent: null,
+    });
+  });
+
+  test("maps the legacy shared category to management", () => {
+    expect(parseBotRouteQuery({ category: "shared" })).toEqual({
+      filter: "management",
       agent: null,
     });
   });
@@ -261,9 +267,6 @@ describe("bot architecture graph", () => {
     );
     expect(sideDropPath({ x: 50, y: 10 }, { x: 90, y: 70 }, 40, 12)).toBe(
       "M 50.0 10.0 L 50.0 40.0 L 12.0 40.0 L 12.0 70.0 L 90.0 70.0",
-    );
-    expect(sideBusPath({ x: 50, y: 10 }, { x: 90, y: 80 }, 12, 60)).toBe(
-      "M 50.0 10.0 L 12.0 10.0 L 12.0 60.0 L 90.0 60.0 L 90.0 80.0",
     );
     expect(
       peerRailPath(
