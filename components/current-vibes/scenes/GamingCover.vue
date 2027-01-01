@@ -972,14 +972,12 @@ onBeforeUnmount(() => {
   <div
     ref="containerRef"
     class="absolute inset-0 cursor-grab touch-none overflow-hidden bg-neutral-100 active:cursor-grabbing dark:bg-neutral-950"
-    role="img"
-    :aria-label="title || undefined"
     @pointerdown="onPointerDown"
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"
     @pointercancel="onPointerUp"
   >
-    <canvas ref="canvasRef" class="absolute inset-0 h-full w-full" aria-hidden="true" />
+    <canvas ref="canvasRef" class="absolute inset-0 h-full w-full" />
     <div
       class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.18)_100%)] dark:bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.45)_100%)]"
       aria-hidden="true"
