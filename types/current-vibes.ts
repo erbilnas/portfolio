@@ -40,6 +40,11 @@ export interface SingleGameDetail {
   completion_time: number;
   status: "playing" | "completed";
   genres?: string[];
+  gameId?: number;
+  /** HowLongToBeat game page. */
+  url?: string;
+  /** Completion calendar day (`YYYY-MM-DD`) when HLTB recorded one. */
+  completedDate?: string;
 }
 
 export interface ReleaseByYear {

@@ -143,6 +143,7 @@ export function buildGamesListBody(
   userId: number,
   list: string,
   sortBy: string,
+  limit = 1,
 ) {
   return {
     user_id: userId,
@@ -156,9 +157,82 @@ export function buildGamesListBody(
     sortFlip: 0,
     view: "",
     random: 0,
-    limit: 1,
+    limit,
     currentUserHome: false,
   };
+}
+
+/** Enough completed rows to pick the latest date without pulling the full library. */
+export const COMPLETED_GAMES_LIST_LIMIT = 25;
+
+export interface HltbCompletedGameRow {
+  game_id?: number;
+  custom_title?: string | null;
+  date_complete?: string | null;
+  date_updated?: string | null;
+  game_image?: string | null;
+}
+
+/** Parse an HLTB date. Empty values and `0000-00-00` count as missing. */
+export function parseHltbTimestamp(
+  value: string | null | undefined,
+): number | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.startsWith("0000-00-00")) return null;
+  const normalized = trimmed.includes("T")
+    ? trimmed
+    : trimmed.replace(" ", "T");
+  const ms = Date.parse(normalized);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+/**
+ * Latest completed game: newest `date_complete`, or newest `date_updated`
+ * when every completion date is missing. Empty lists return null.
+ */
+export function selectLastCompletedGame<T extends HltbCompletedGameRow>(
+  games: T[] | null | undefined,
+): T | null {
+  if (!games?.length) return null;
+
+  let bestDated: T | null = null;
+  let bestDatedAt = Number.NEGATIVE_INFINITY;
+  let bestUpdated: T | null = null;
+  let bestUpdatedAt = Number.NEGATIVE_INFINITY;
+
+  for (const game of games) {
+    const completedAt = parseHltbTimestamp(game.date_complete);
+    if (completedAt !== null && completedAt > bestDatedAt) {
+      bestDated = game;
+      bestDatedAt = completedAt;
+    }
+    const updatedAt = parseHltbTimestamp(game.date_updated);
+    if (updatedAt !== null && updatedAt > bestUpdatedAt) {
+      bestUpdated = game;
+      bestUpdatedAt = updatedAt;
+    }
+  }
+
+  return bestDated ?? bestUpdated ?? games[0] ?? null;
+}
+
+export function hltbGameUrl(gameId: number | null | undefined): string | null {
+  if (typeof gameId !== "number" || !Number.isFinite(gameId) || gameId <= 0) {
+    return null;
+  }
+  return `${HLTB_ORIGIN}/game/${gameId}`;
+}
+
+/** Calendar day from an HLTB completion timestamp, or null when missing. */
+export function hltbCompletionDate(
+  value: string | null | undefined,
+): string | null {
+  if (parseHltbTimestamp(value) === null || typeof value !== "string") {
+    return null;
+  }
+  const day = value.trim().slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null;
 }
 
 function buildReleaseByYearFromGames(

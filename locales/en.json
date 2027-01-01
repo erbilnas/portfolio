@@ -741,7 +741,11 @@
       "game": {
         "defaultTitle": "Game",
         "currentlyPlaying": "Currently playing",
-        "recentlyCompleted": "Recently completed"
+        "recentlyCompleted": "Recently completed",
+        "lastCompleted": "Last completed",
+        "completedOn": "Completed {date}",
+        "coverAlt": "Cover of {title}",
+        "openOnHltb": "Open {title} on HowLongToBeat"
       },
       "gameStats": {
         "statsTitle": "My Gaming Stats",

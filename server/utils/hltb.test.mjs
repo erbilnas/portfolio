@@ -5,9 +5,13 @@ import {
   defaultGamesListUrl,
   discoverGamesListPath,
   gamesListCandidates,
+  hltbCompletionDate,
+  hltbGameUrl,
   hltbNonJsonMessage,
   isJsonContentType,
   parseBuildId,
+  parseHltbTimestamp,
+  selectLastCompletedGame,
   summarizeHltbStats,
   toGamesListUrl,
 } from "./hltb.ts";
@@ -107,6 +111,83 @@ test("buildGamesListBody matches the current list filters", () => {
   assert.equal(body.sortBy, "date_updated");
   assert.deepEqual(body.platform, { mode: "include", values: [] });
   assert.equal(body.limit, 1);
+  assert.equal(buildGamesListBody(82755, "completed", "date_complete", 25).limit, 25);
+});
+
+test("selectLastCompletedGame picks the latest completion date", () => {
+  const selected = selectLastCompletedGame([
+    {
+      game_id: 1,
+      custom_title: "Older",
+      date_complete: "2026-10-20",
+      date_updated: "2026-11-02 01:56:16",
+    },
+    {
+      game_id: 2,
+      custom_title: "Newest",
+      date_complete: "2026-12-25",
+      date_updated: "2026-12-24 21:30:04",
+    },
+    {
+      game_id: 3,
+      custom_title: "Middle",
+      date_complete: "2026-11-18",
+      date_updated: "2026-11-18 16:55:05",
+    },
+  ]);
+  assert.equal(selected?.custom_title, "Newest");
+  assert.equal(hltbCompletionDate(selected?.date_complete), "2026-12-25");
+  assert.equal(hltbGameUrl(selected?.game_id), "https://howlongtobeat.com/game/2");
+});
+
+test("selectLastCompletedGame falls back to the latest updated entry when dates are missing", () => {
+  const selected = selectLastCompletedGame([
+    {
+      game_id: 10,
+      custom_title: "Undated older",
+      date_complete: "0000-00-00",
+      date_updated: "2026-07-12 21:40:48",
+    },
+    {
+      game_id: 11,
+      custom_title: "Undated newer",
+      date_complete: "",
+      date_updated: "2026-09-07 16:29:57",
+    },
+    {
+      game_id: 12,
+      custom_title: "No stamps",
+      date_complete: null,
+      date_updated: null,
+    },
+  ]);
+  assert.equal(selected?.custom_title, "Undated newer");
+  assert.equal(parseHltbTimestamp("0000-00-00"), null);
+  assert.equal(hltbCompletionDate("0000-00-00"), null);
+});
+
+test("selectLastCompletedGame prefers a dated completion over a later undated update", () => {
+  const selected = selectLastCompletedGame([
+    {
+      game_id: 20,
+      custom_title: "Dated finish",
+      date_complete: "2026-08-01",
+      date_updated: "2026-08-01 12:00:00",
+    },
+    {
+      game_id: 21,
+      custom_title: "Undated but recently touched",
+      date_complete: "0000-00-00",
+      date_updated: "2026-12-30 09:00:00",
+    },
+  ]);
+  assert.equal(selected?.custom_title, "Dated finish");
+});
+
+test("selectLastCompletedGame returns null for an empty list", () => {
+  assert.equal(selectLastCompletedGame([]), null);
+  assert.equal(selectLastCompletedGame(null), null);
+  assert.equal(selectLastCompletedGame(undefined), null);
 });
 
 test("non-JSON log names status and content-type only", () => {
