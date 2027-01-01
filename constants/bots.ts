@@ -24,6 +24,42 @@ export const bots: readonly BotRecord[] = [
     guardrails: ["leastPrivilege", "humanInTheLoop", "noSecrets"],
   },
   {
+    id: "hr",
+    category: "management",
+    handoff: ["request", "chiefOfStaff", "specialist", "draft", "humanApproval"],
+    guardrails: ["humanInTheLoop", "leastPrivilege", "architectureOnly"],
+  },
+  {
+    id: "bot-advisor",
+    category: "management",
+    handoff: ["request", "specialist", "auditNotes", "humanApproval"],
+    guardrails: ["humanInTheLoop", "architectureOnly", "leastPrivilege"],
+  },
+  {
+    id: "persistent-bot-memory",
+    category: "management",
+    handoff: ["request", "sharedMemory", "specialist"],
+    guardrails: ["leastPrivilege", "noSecrets", "architectureOnly"],
+  },
+  {
+    id: "usage-optimizer",
+    category: "management",
+    handoff: ["request", "specialist", "efficiencyNotes", "humanApproval"],
+    guardrails: ["humanInTheLoop", "leastPrivilege", "noSecrets"],
+  },
+  {
+    id: "second-brain",
+    category: "management",
+    handoff: ["request", "chiefOfStaff", "specialist", "brief"],
+    guardrails: ["leastPrivilege", "noSecrets", "architectureOnly"],
+  },
+  {
+    id: "finance-manager",
+    category: "finance",
+    handoff: ["request", "chiefOfStaff", "specialist", "brief", "humanApproval"],
+    guardrails: ["humanInTheLoop", "leastPrivilege", "noSecrets"],
+  },
+  {
     id: "software-engineer",
     category: "technology",
     handoff: [
@@ -55,18 +91,6 @@ export const bots: readonly BotRecord[] = [
     guardrails: ["leastPrivilege", "humanInTheLoop", "noSecrets"],
   },
   {
-    id: "home-assistant",
-    category: "technology",
-    handoff: [
-      "request",
-      "chiefOfStaff",
-      "specialist",
-      "proposedChange",
-      "humanApproval",
-    ],
-    guardrails: ["leastPrivilege", "humanInTheLoop", "architectureOnly"],
-  },
-  {
     id: "tesla-autopilot",
     category: "technology",
     handoff: ["request", "chiefOfStaff", "specialist", "brief"],
@@ -77,10 +101,16 @@ export const bots: readonly BotRecord[] = [
     ],
   },
   {
-    id: "travel-agency",
-    category: "operation",
-    handoff: ["request", "chiefOfStaff", "specialist", "draft", "humanApproval"],
-    guardrails: ["humanInTheLoop", "leastPrivilege", "architectureOnly"],
+    id: "home-assistant",
+    category: "technology",
+    handoff: [
+      "request",
+      "chiefOfStaff",
+      "specialist",
+      "proposedChange",
+      "humanApproval",
+    ],
+    guardrails: ["leastPrivilege", "humanInTheLoop", "architectureOnly"],
   },
   {
     id: "community-manager",
@@ -101,27 +131,21 @@ export const bots: readonly BotRecord[] = [
     guardrails: ["leastPrivilege", "architectureOnly"],
   },
   {
-    id: "finance-manager",
-    category: "finance",
+    id: "travel-agency",
+    category: "operation",
+    handoff: ["request", "chiefOfStaff", "specialist", "draft", "humanApproval"],
+    guardrails: ["humanInTheLoop", "leastPrivilege", "architectureOnly"],
+  },
+  {
+    id: "health-care",
+    category: "operation",
     handoff: ["request", "chiefOfStaff", "specialist", "brief", "humanApproval"],
     guardrails: ["humanInTheLoop", "leastPrivilege", "noSecrets"],
   },
   {
-    id: "persistent-bot-memory",
-    category: "shared",
-    handoff: ["request", "sharedMemory", "specialist"],
-    guardrails: ["leastPrivilege", "noSecrets", "architectureOnly"],
-  },
-  {
-    id: "bot-advisor",
-    category: "shared",
-    handoff: ["request", "specialist", "auditNotes", "humanApproval"],
-    guardrails: ["humanInTheLoop", "architectureOnly", "leastPrivilege"],
-  },
-  {
-    id: "usage-optimizer",
-    category: "shared",
-    handoff: ["request", "specialist", "efficiencyNotes", "humanApproval"],
-    guardrails: ["humanInTheLoop", "leastPrivilege", "noSecrets"],
+    id: "tutor",
+    category: "operation",
+    handoff: ["request", "chiefOfStaff", "specialist", "brief"],
+    guardrails: ["leastPrivilege", "architectureOnly"],
   },
 ];

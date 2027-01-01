@@ -1191,10 +1191,10 @@
     "filters": {
       "all": "Tümü",
       "leadership": "Liderlik",
+      "management": "Yönetim",
       "technology": "Teknoloji",
-      "operation": "Operasyon",
       "finance": "Finans",
-      "shared": "Ortak"
+      "operation": "Operasyon"
     },
     "detail": {
       "responsibility": "Sorumluluk",
@@ -1236,73 +1236,93 @@
       },
       "chief-of-staff": {
         "name": "Genelkurmay",
-        "role": "Yönlendirici ve koordinatör",
-        "responsibility": "İstekleri alır, doğru uzmana yönlendirir ve geri alınamaz işi sahibine yükseltir."
+        "role": "Birincil bot",
+        "responsibility": "Her görevi alır ve kategoriye göre doğru asistana yönlendirir. Geri alınamaz iş yine sahibin onayını bekler."
       },
-      "software-engineer": {
-        "name": "Yazılım Mühendisi",
-        "role": "Uygulama",
-        "responsibility": "Bulut ajanlarıyla kod yazar ve pull request açar. Birleştirmez ve yayınlamaz."
+      "hr": {
+        "name": "İK",
+        "role": "Bot tasarımı",
+        "responsibility": "Tek işe odaklı asistanlar tasarlar: hedefi ve süreci netleştirir, sonra kurulumu yapar."
       },
-      "code-reviewer": {
-        "name": "Kod İnceleyici",
-        "role": "Bağımsız inceleme",
-        "responsibility": "Her pull request'i, değişikliği yazan asistandan ayrı olarak inceler."
-      },
-      "site-reliability-engineer": {
-        "name": "Site Güvenilirlik Mühendisi",
-        "role": "Güvenilirlik",
-        "responsibility": "Çalışma süresi, güvenlik sinyalleri ve bağımlılık sağlığını izler; insan kararı gerekenleri raporlar."
-      },
-      "home-assistant": {
-        "name": "Ev Asistanı",
-        "role": "Ev otomasyonu",
-        "responsibility": "Akıllı ev otomasyonlarını planlar ve değişiklik önerir. Geri alınamaz ev işlemleri onay bekler."
-      },
-      "tesla-autopilot": {
-        "name": "Tesla Autopilot",
-        "role": "Araç yol arkadaşı",
-        "responsibility": "Sürüş ve yol bağlamını yol arkadaşı olarak sunar. Aracın kontrolü bir insanda kalır."
-      },
-      "travel-agency": {
-        "name": "Seyahat Acentesi",
-        "role": "Gezi planı",
-        "responsibility": "Güzergah ve gezi hazırlığı taslağı çıkarır. Rezervasyon ve ücretli değişiklikler insan onayını bekler."
-      },
-      "community-manager": {
-        "name": "Topluluk Yöneticisi",
-        "role": "Sosyal ve içerik",
-        "responsibility": "Sosyal paylaşımlar ve içerik notları taslaklar. Yayın insan onayını bekler."
-      },
-      "family-care": {
-        "name": "Aile Bakımı",
-        "role": "Ev programı",
-        "responsibility": "Aile ve evcil hayvan programlarını düzenlemeye yardım eder. Özel hane ayrıntıları bu sayfada yer almaz."
-      },
-      "game-scout": {
-        "name": "Oyun Gözcüsü",
-        "role": "Oyunlar",
-        "responsibility": "Oyun fırsatlarını ve yaklaşan çıkışları izler, kısa bir özet döner."
-      },
-      "finance-manager": {
-        "name": "Finans Yöneticisi",
-        "role": "Piyasalar",
-        "responsibility": "Portföy ve piyasa bağlamını izler. Her finansal işlem insan onayını bekler."
+      "bot-advisor": {
+        "name": "Bot Danışmanı",
+        "role": "Kadro incelemesi",
+        "responsibility": "Bot kadrosunu inceler ve üzerine öneride bulunur. Bot kurmaz."
       },
       "persistent-bot-memory": {
         "name": "Kalıcı Bot Belleği",
-        "role": "Ortak bilgi",
-        "responsibility": "Diğer asistanların okuyabileceği ortak bir bilgi tabanı tutar; özel kayıtları yayınlamaz."
-      },
-      "bot-advisor": {
-        "name": "Bot Danışmanı ve İK",
-        "role": "Ajan tasarımı",
-        "responsibility": "Asistan rollerini, devirleri ve koruma kurallarını denetler; tasarım değişikliklerini insan incelemesine sunar."
+        "role": "Ortak bellek",
+        "responsibility": "Her asistanın işe başlamadan okuduğu ortak bellek dosyasını tutar; özel kayıtları yayınlamaz."
       },
       "usage-optimizer": {
         "name": "Kullanım Optimize Edici",
         "role": "Verim",
-        "responsibility": "Boşa giden kullanımı ve daha ucuz yönlendirmeyi arar; limitleri insan onayına sunar."
+        "responsibility": "Pahalı ekran tıklamalarını yakalar ve daha ucuz bağlayıcılar önererek diğer asistanların jeton israfını azaltır."
+      },
+      "second-brain": {
+        "name": "İkinci Beyin",
+        "role": "Kaynak bulma",
+        "responsibility": "1 Ocak 2027'de katıldı. Raindrop, Google Drive ve Notion üzerinden bir notun nerede okunduğunu kaynak bağlantılarıyla yanıtlar."
+      },
+      "finance-manager": {
+        "name": "Finans Yöneticisi",
+        "role": "Kişisel finans",
+        "responsibility": "Bütçe, bankalar, kartlar, abonelikler, net varlık ve yatırımları izler. Her finansal işlem insan onayını bekler."
+      },
+      "software-engineer": {
+        "name": "Yazılım Mühendisi",
+        "role": "Uygulama",
+        "responsibility": "Botlar ve depolar için kod, bakım, bağımlılık güncellemesi, CI düzeltmesi ve pull request işlerini yürütür."
+      },
+      "code-reviewer": {
+        "name": "Kod İnceleyici",
+        "role": "Bağımsız inceleme",
+        "responsibility": "Yazılım Mühendisinin açtığı her pull request'i, değişikliği yazan asistandan ayrı olarak inceler."
+      },
+      "site-reliability-engineer": {
+        "name": "Site Güvenilirlik Mühendisi",
+        "role": "Güvenilirlik",
+        "responsibility": "Projeleri ayakta, güvenli ve güncel tutar; insan kararı gerekenleri raporlar."
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "Araç",
+        "responsibility": "Tesla durumu, şarj ve sürüş raporlarını sunar. Aracın kontrolü bir insanda kalır."
+      },
+      "home-assistant": {
+        "name": "Ev Asistanı",
+        "role": "Ev otomasyonu",
+        "responsibility": "Home Assistant akıllı evi kurar ve yönetir. Geri alınamaz ev işlemleri onay bekler."
+      },
+      "community-manager": {
+        "name": "Topluluk Yöneticisi",
+        "role": "Sosyal ve içerik",
+        "responsibility": "X için sosyal içerik ve paylaşım planı hazırlar. Yayın insan onayını bekler."
+      },
+      "family-care": {
+        "name": "Aile Bakımı",
+        "role": "Aile",
+        "responsibility": "Aile işleri ve hatırlatmalara yardım eder. Özel hane ayrıntıları bu sayfada yer almaz."
+      },
+      "game-scout": {
+        "name": "Oyun Gözcüsü",
+        "role": "Oyunlar",
+        "responsibility": "Türkiye oyun fırsatlarını izler: fiyat hataları, ücretsiz oyunlar ve tüm zamanların en düşük fiyatları. Pazar günleri yaklaşan çıkışların özetini gönderir."
+      },
+      "travel-agency": {
+        "name": "Seyahat Acentesi",
+        "role": "Gezi planı",
+        "responsibility": "Güzergah, ulaşım, konaklama, restoran ve pasaport hatırlatmalarını planlar. Rezervasyon ve ücretli değişiklikler insan onayını bekler."
+      },
+      "health-care": {
+        "name": "Sağlık Bakımı",
+        "role": "Sağlık",
+        "responsibility": "Kişisel sağlığı takip eder. Özel sağlık ayrıntıları bu sayfada yer almaz."
+      },
+      "tutor": {
+        "name": "Eğitmen",
+        "role": "Japonca",
+        "responsibility": "1 Ocak 2027'de katıldı. Şubat 2027 Tokyo gezisi öncesinde her gün 15 dakikalık Japonca dersi verir."
       }
     }
   }

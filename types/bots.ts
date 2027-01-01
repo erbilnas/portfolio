@@ -1,9 +1,9 @@
 export const BOT_CATEGORY_IDS = [
   "leadership",
+  "management",
   "technology",
-  "operation",
   "finance",
-  "shared",
+  "operation",
 ] as const;
 
 export const BOT_CLUSTER_IDS = [
@@ -28,19 +28,23 @@ export type BotFilterId = (typeof BOT_FILTER_IDS)[number];
 export const BOT_IDS = [
   "owner",
   "chief-of-staff",
+  "hr",
+  "bot-advisor",
+  "persistent-bot-memory",
+  "usage-optimizer",
+  "second-brain",
+  "finance-manager",
   "software-engineer",
   "code-reviewer",
   "site-reliability-engineer",
-  "home-assistant",
   "tesla-autopilot",
-  "travel-agency",
+  "home-assistant",
   "community-manager",
   "family-care",
   "game-scout",
-  "finance-manager",
-  "persistent-bot-memory",
-  "bot-advisor",
-  "usage-optimizer",
+  "travel-agency",
+  "health-care",
+  "tutor",
 ] as const;
 
 export type BotId = (typeof BOT_IDS)[number];

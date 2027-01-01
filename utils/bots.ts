@@ -17,20 +17,28 @@ export const BOT_MEMORY_ID = "persistent-bot-memory" as const satisfies BotId;
 export const BOT_EDGE_GAP = 6;
 
 export const BOT_CLUSTER_MEMBERS: Record<BotClusterId, readonly BotId[]> = {
-  management: ["bot-advisor", "usage-optimizer"],
+  management: [
+    "hr",
+    "bot-advisor",
+    "persistent-bot-memory",
+    "usage-optimizer",
+    "second-brain",
+  ],
   technology: [
     "software-engineer",
     "code-reviewer",
     "site-reliability-engineer",
-    "home-assistant",
     "tesla-autopilot",
+    "home-assistant",
   ],
   finance: ["finance-manager"],
   operation: [
-    "travel-agency",
     "community-manager",
     "family-care",
     "game-scout",
+    "travel-agency",
+    "health-care",
+    "tutor",
   ],
 };
 

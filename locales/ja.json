@@ -1191,10 +1191,10 @@
     "filters": {
       "all": "すべて",
       "leadership": "統括",
+      "management": "マネジメント",
       "technology": "技術",
-      "operation": "運用",
       "finance": "財務",
-      "shared": "共有"
+      "operation": "運用"
     },
     "detail": {
       "responsibility": "担当",
@@ -1236,73 +1236,93 @@
       },
       "chief-of-staff": {
         "name": "参謀役",
-        "role": "振り分けと調整",
-        "responsibility": "依頼を受け取り、適切な担当へ渡し、取り消せない作業はオーナーへ上げます。"
+        "role": "主担当ボット",
+        "responsibility": "あらゆる依頼を受け取り、カテゴリに応じて適切な担当へ渡します。取り消せない作業は引き続きオーナーの承認を待ちます。"
       },
-      "software-engineer": {
-        "name": "ソフトウェアエンジニア",
-        "role": "実装",
-        "responsibility": "クラウドエージェントでコードを書き、プルリクエストを開きます。マージやデプロイはしません。"
+      "hr": {
+        "name": "人事",
+        "role": "ボット設計",
+        "responsibility": "単機能のアシスタントを設計します。目的と手順を聞き取り、セットアップします。"
       },
-      "code-reviewer": {
-        "name": "コードレビュアー",
-        "role": "独立レビュー",
-        "responsibility": "すべてのプルリクエストを、変更を書いたアシスタントとは別にレビューします。"
-      },
-      "site-reliability-engineer": {
-        "name": "サイト信頼性エンジニア",
-        "role": "信頼性",
-        "responsibility": "稼働、セキュリティ信号、依存関係の状態を見守り、人の判断が必要な点を報告します。"
-      },
-      "home-assistant": {
-        "name": "ホームアシスタント",
-        "role": "住宅オートメーション",
-        "responsibility": "スマートホームの自動化を計画し、変更案を出します。取り消せない住宅操作は承認を待ちます。"
-      },
-      "tesla-autopilot": {
-        "name": "Tesla Autopilot",
-        "role": "車両コンパニオン",
-        "responsibility": "運転と移動の文脈を補助として伝えます。車両の操作は人が担います。"
-      },
-      "travel-agency": {
-        "name": "旅行代理",
-        "role": "旅程",
-        "responsibility": "旅程と出発準備の下書きを作ります。予約や有料の変更は人の承認を待ちます。"
-      },
-      "community-manager": {
-        "name": "コミュニティマネージャー",
-        "role": "発信とコンテンツ",
-        "responsibility": "投稿とコンテンツの下書きを作ります。公開は人の承認を待ちます。"
-      },
-      "family-care": {
-        "name": "ファミリーケア",
-        "role": "家庭の予定",
-        "responsibility": "家族とペットの予定づくりを手伝います。家庭の詳細はこのページに出しません。"
-      },
-      "game-scout": {
-        "name": "ゲームスカウト",
-        "role": "ゲーム",
-        "responsibility": "ゲームのセールと発売予定を追い、短い要約を返します。"
-      },
-      "finance-manager": {
-        "name": "ファイナンスマネージャー",
-        "role": "市場",
-        "responsibility": "ポートフォリオと市場の状況を追います。金融操作は人の承認を待ちます。"
+      "bot-advisor": {
+        "name": "ボットアドバイザー",
+        "role": "構成の見直し",
+        "responsibility": "ボット構成を見直し、助言します。ボットは作りません。"
       },
       "persistent-bot-memory": {
         "name": "永続ボットメモリ",
-        "role": "共有知識",
-        "responsibility": "他のアシスタントが読める共有知識ベースを保ち、非公開の記録は公開しません。"
-      },
-      "bot-advisor": {
-        "name": "ボットアドバイザーと人事",
-        "role": "エージェント設計",
-        "responsibility": "役割、受け渡し、安全策を監査し、設計変更を人の確認に回します。"
+        "role": "共有メモリ",
+        "responsibility": "各アシスタントが作業前に読む共有メモリファイルを保ち、非公開の記録は公開しません。"
       },
       "usage-optimizer": {
         "name": "利用最適化",
         "role": "効率",
-        "responsibility": "無駄な利用とより安い振り分けを探し、上限案を人の承認に回します。"
+        "responsibility": "高くつく画面操作を見つけ、より安い連携を提案して、他のアシスタントのトークン浪費を減らします。"
+      },
+      "second-brain": {
+        "name": "セカンドブレイン",
+        "role": "出典検索",
+        "responsibility": "2027年1月1日に参加。Raindrop、Google Drive、Notionから、どこで読んだかを出典リンク付きで答えます。"
+      },
+      "finance-manager": {
+        "name": "ファイナンスマネージャー",
+        "role": "個人財務",
+        "responsibility": "予算、銀行、カード、サブスク、純資産、投資を追います。金融操作は人の承認を待ちます。"
+      },
+      "software-engineer": {
+        "name": "ソフトウェアエンジニア",
+        "role": "実装",
+        "responsibility": "ボットとリポジトリのコード、保守、依存関係の更新、CI修正、プルリクエストを担当します。"
+      },
+      "code-reviewer": {
+        "name": "コードレビュアー",
+        "role": "独立レビュー",
+        "responsibility": "ソフトウェアエンジニアが開いたすべてのプルリクエストを、変更を書いたアシスタントとは別にレビューします。"
+      },
+      "site-reliability-engineer": {
+        "name": "サイト信頼性エンジニア",
+        "role": "信頼性",
+        "responsibility": "プロジェクトを稼働させ、安全かつ最新の状態に保ち、人の判断が必要な点を報告します。"
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "車両",
+        "responsibility": "Teslaの状態、充電、走行の報告を伝えます。車両の操作は人が担います。"
+      },
+      "home-assistant": {
+        "name": "ホームアシスタント",
+        "role": "住宅オートメーション",
+        "responsibility": "Home Assistantのスマートホームをセットアップし、管理します。取り消せない住宅操作は承認を待ちます。"
+      },
+      "community-manager": {
+        "name": "コミュニティマネージャー",
+        "role": "発信とコンテンツ",
+        "responsibility": "X向けの投稿と発信計画を作ります。公開は人の承認を待ちます。"
+      },
+      "family-care": {
+        "name": "ファミリーケア",
+        "role": "家族",
+        "responsibility": "家族の用事とリマインダーを手伝います。家庭の詳細はこのページに出しません。"
+      },
+      "game-scout": {
+        "name": "ゲームスカウト",
+        "role": "ゲーム",
+        "responsibility": "トルコのゲームセール、価格ミス、無料配布、史上最安値を追い、日曜に発売予定のまとめを送ります。"
+      },
+      "travel-agency": {
+        "name": "旅行代理",
+        "role": "旅程",
+        "responsibility": "経路、交通、宿泊、食事、パスポートのリマインダーを計画します。予約や有料の変更は人の承認を待ちます。"
+      },
+      "health-care": {
+        "name": "ヘルスケア",
+        "role": "健康",
+        "responsibility": "個人の健康を記録します。健康の詳細はこのページに出しません。"
+      },
+      "tutor": {
+        "name": "チューター",
+        "role": "日本語",
+        "responsibility": "2027年1月1日に参加。2027年2月の東京旅行に向けて、毎日15分の日本語レッスンを行います。"
       }
     }
   }
