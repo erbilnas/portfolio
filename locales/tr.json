@@ -741,7 +741,11 @@
       "game": {
         "defaultTitle": "Oyun",
         "currentlyPlaying": "Şu an oynuyor",
-        "recentlyCompleted": "Yakınlarda tamamlandı"
+        "recentlyCompleted": "Yakınlarda tamamlandı",
+        "lastCompleted": "Son tamamlanan",
+        "completedOn": "{date} tarihinde tamamlandı",
+        "coverAlt": "{title} kapak görseli",
+        "openOnHltb": "{title} oyununu HowLongToBeat’te aç"
       },
       "gameStats": {
         "statsTitle": "Oyun İstatistiklerim",

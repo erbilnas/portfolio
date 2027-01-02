@@ -741,7 +741,11 @@
       "game": {
         "defaultTitle": "ゲーム",
         "currentlyPlaying": "プレイ中",
-        "recentlyCompleted": "最近クリア"
+        "recentlyCompleted": "最近クリア",
+        "lastCompleted": "最後にクリア",
+        "completedOn": "{date}にクリア",
+        "coverAlt": "{title}のカバー",
+        "openOnHltb": "{title}をHowLongToBeatで開く"
       },
       "gameStats": {
         "statsTitle": "ゲーム統計",

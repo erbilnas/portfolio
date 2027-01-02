@@ -74,6 +74,10 @@ export const useCurrentVibesData = () => {
       : null;
 
     const gameCardData = gameDetails?.playing || gameDetails?.last_completed;
+    const lastCompletedBesidePlaying =
+      gameDetails?.playing && gameDetails.last_completed?.title
+        ? gameDetails.last_completed
+        : null;
 
     const cardArray: CardData[] = [];
 
@@ -84,6 +88,7 @@ export const useCurrentVibesData = () => {
         data: {
           ...gameCardData,
           stats: gameDetails?.stats ?? null,
+          lastCompleted: lastCompletedBesidePlaying,
         },
       });
     }

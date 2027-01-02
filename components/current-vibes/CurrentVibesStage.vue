@@ -14,8 +14,29 @@ interface Props {
 }
 
 const props = defineProps<Props>();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const reducedMotion = useHydrationSafeReducedMotion();
+
+const localeTag = computed(() => {
+  if (locale.value === "tr") return "tr-TR";
+  if (locale.value === "ja") return "ja-JP";
+  return "en-US";
+});
+
+function formatHltbDay(dateString: string | undefined) {
+  if (!dateString) return "";
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString.trim());
+  if (!match) return dateString;
+  return new Date(
+    Number(match[1]),
+    Number(match[2]) - 1,
+    Number(match[3]),
+  ).toLocaleDateString(localeTag.value, {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
 
 const TravelGlobe = defineAsyncComponent(
   () => import("~/components/current-vibes/TravelGlobe.vue"),
@@ -127,6 +148,14 @@ const githubTopLanguages = computed(() =>
   (props.metadata.topLanguages ?? [])
     .filter((lang) => lang.percentage > 0)
     .slice(0, 5),
+);
+
+const lastCompletedCoverFailed = ref(false);
+watch(
+  () => props.metadata.lastCompleted?.src,
+  () => {
+    lastCompletedCoverFailed.value = false;
+  },
 );
 
 function isExternalUrl(url: string) {
@@ -269,6 +298,21 @@ const coverTransitionClass = computed(() =>
               <span v-if="metadata.progress" class="tabular-nums">
                 {{ metadata.progress }} {{ t("currentVibes.cards.hours") }}
               </span>
+              <template v-if="metadata.completedDate">
+                <span
+                  v-if="metadata.platform || metadata.progress"
+                  class="text-neutral-300 dark:text-neutral-600"
+                  aria-hidden="true"
+                  >·</span
+                >
+                <time :datetime="metadata.completedDate">
+                  {{
+                    t("currentVibes.cards.game.completedOn", {
+                      date: formatHltbDay(metadata.completedDate),
+                    })
+                  }}
+                </time>
+              </template>
             </template>
             <template v-else-if="card.type === 'trakt'">
               <span
@@ -552,6 +596,89 @@ const coverTransitionClass = computed(() =>
                 />
               </div>
             </div>
+          </div>
+
+          <div
+            v-if="metadata.lastCompleted?.title"
+            class="mt-8 min-w-0"
+          >
+            <p
+              class="mb-2 text-[11px] font-medium text-neutral-500 dark:text-neutral-400"
+            >
+              {{ t("currentVibes.cards.game.lastCompleted") }}
+            </p>
+            <component
+              :is="metadata.lastCompleted.url ? 'a' : 'div'"
+              :href="metadata.lastCompleted.url || undefined"
+              :target="
+                metadata.lastCompleted.url &&
+                isExternalUrl(metadata.lastCompleted.url)
+                  ? '_blank'
+                  : undefined
+              "
+              :rel="
+                metadata.lastCompleted.url &&
+                isExternalUrl(metadata.lastCompleted.url)
+                  ? 'noopener noreferrer'
+                  : undefined
+              "
+              class="group flex min-w-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-neutral-500 dark:focus-visible:ring-offset-black"
+            >
+              <span
+                v-if="metadata.lastCompleted.src && !lastCompletedCoverFailed"
+                class="grid h-14 w-10 shrink-0 place-items-center overflow-hidden rounded-md bg-neutral-100 dark:bg-neutral-900"
+              >
+                <img
+                  :src="metadata.lastCompleted.src"
+                  :alt="
+                    t('currentVibes.cards.game.coverAlt', {
+                      title: metadata.lastCompleted.title,
+                    })
+                  "
+                  width="40"
+                  height="56"
+                  class="size-full object-cover"
+                  @error="lastCompletedCoverFailed = true"
+                />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span
+                  :class="[
+                    'block truncate text-[13px] font-medium leading-snug text-neutral-950 dark:text-white',
+                    metadata.lastCompleted.url
+                      ? 'underline-offset-4 group-hover:underline'
+                      : '',
+                  ]"
+                >
+                  {{ metadata.lastCompleted.title }}
+                </span>
+                <time
+                  v-if="metadata.lastCompleted.completedDate"
+                  class="mt-0.5 block truncate text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400"
+                  :datetime="metadata.lastCompleted.completedDate"
+                >
+                  {{
+                    t("currentVibes.cards.game.completedOn", {
+                      date: formatHltbDay(metadata.lastCompleted.completedDate),
+                    })
+                  }}
+                </time>
+              </span>
+              <span
+                v-if="metadata.lastCompleted.url"
+                class="shrink-0 text-[11px] text-neutral-500 dark:text-neutral-400"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
+              <span v-if="metadata.lastCompleted.url" class="sr-only">
+                {{
+                  t("currentVibes.cards.game.openOnHltb", {
+                    title: metadata.lastCompleted.title,
+                  })
+                }}
+              </span>
+            </component>
           </div>
 
           <div

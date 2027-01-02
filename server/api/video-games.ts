@@ -1,15 +1,20 @@
 import { hltbFetch } from "~/server/utils/hltb-client";
 import { toProxiedHltbCoverPath } from "~/utils/hltb-cover";
 import {
+  COMPLETED_GAMES_LIST_LIMIT,
   DEFAULT_HLTB_USER_ID,
   HLTB_ORIGIN,
   type HltbUserStatsPageProps,
   buildGamesListBody,
   discoverGamesListPath,
   gamesListCandidates,
+  hltbCompletionDate,
+  hltbGameUrl,
   hltbNonJsonMessage,
   isJsonContentType,
   parseBuildId,
+  parseHltbTimestamp,
+  selectLastCompletedGame,
   summarizeHltbStats,
   toGamesListUrl,
 } from "~/server/utils/hltb";
@@ -28,6 +33,9 @@ interface GameItem {
   platform: string;
   invested_pro: number;
   play_storefront: string;
+  date_complete?: string | null;
+  date_updated?: string | null;
+  game_image?: string | null;
 }
 
 interface GameDetails {
@@ -40,11 +48,15 @@ interface GameDetails {
   progress?: string;
   status?: GameStatus;
   completion_time?: number;
+  gameId?: number;
+  url?: string;
+  completedDate?: string;
 }
 
 interface GameRequestParams {
   status: GameStatus;
   sortBy: GameSortBy;
+  limit?: number;
 }
 
 const { howlongtobeat } = useRuntimeConfig();
@@ -102,13 +114,23 @@ const discoverGamesListUrl = async (userId: number): Promise<string | null> => {
   }
 };
 
+const coverFromListImage = (gameImage: string | null | undefined): string => {
+  const filename = gameImage?.trim();
+  if (!filename) return "";
+  const absolute = filename.startsWith("http")
+    ? filename
+    : `${HLTB_ORIGIN}/games/${filename.replace(/^\/+/, "")}`;
+  return toProxiedHltbCoverPath(absolute);
+};
+
 const fetchGames = async ({
   status,
   sortBy,
+  limit = 1,
 }: GameRequestParams): Promise<GameResponse> => {
   const configured = (howlongtobeat as { api?: string }).api;
   const body = JSON.stringify(
-    buildGamesListBody(DEFAULT_HLTB_USER_ID, status, sortBy),
+    buildGamesListBody(DEFAULT_HLTB_USER_ID, status, sortBy, limit),
   );
   const init: RequestInit = {
     method: "POST",
@@ -556,7 +578,14 @@ const getGameDetails = async (
   status: GameStatus,
 ): Promise<GameDetails> => {
   try {
-    const { game_id, custom_title, platform, play_storefront } = item;
+    const {
+      game_id,
+      custom_title,
+      platform,
+      play_storefront,
+      date_complete,
+      game_image,
+    } = item;
 
     const gameDetails = await fetchGameDetailsFromAPI(game_id);
 
@@ -565,17 +594,23 @@ const getGameDetails = async (
         ? (item.invested_pro / 3600).toFixed(1)
         : undefined;
 
+    const completedDate = hltbCompletionDate(date_complete) ?? undefined;
+    const url = hltbGameUrl(game_id) ?? undefined;
+
     // Return game details with fallback values if API call failed
     const result = {
       title: custom_title,
       storefront: play_storefront,
-      image: gameDetails?.imageUrl || "",
+      image: gameDetails?.imageUrl || coverFromListImage(game_image),
       platform,
       description: gameDetails?.description || "No description available",
       genres: gameDetails?.genres ?? [],
       progress,
       status,
       completion_time: gameDetails?.gameplayMainExtra || 0,
+      gameId: game_id,
+      url,
+      completedDate,
     };
 
     return result;
@@ -605,16 +640,33 @@ const getCurrentlyPlayingGame = async (): Promise<GameDetails | null> => {
 
 const getLastCompletedGame = async (): Promise<GameDetails | null> => {
   try {
-    const { data } = await fetchGames({
+    const completed = await fetchGames({
       status: "completed",
       sortBy: "date_complete",
+      limit: COMPLETED_GAMES_LIST_LIMIT,
     });
 
-    if (!data?.gamesList?.length) {
+    let selected = selectLastCompletedGame(completed.data?.gamesList);
+    const hasCompletionDate = Boolean(
+      selected && parseHltbTimestamp(selected.date_complete) !== null,
+    );
+
+    // date_complete sort can hide undated rows. If this page has none, pick
+    // the latest updated completed game instead.
+    if (!hasCompletionDate) {
+      const updated = await fetchGames({
+        status: "completed",
+        sortBy: "date_updated",
+        limit: COMPLETED_GAMES_LIST_LIMIT,
+      });
+      selected = selectLastCompletedGame(updated.data?.gamesList) ?? selected;
+    }
+
+    if (!selected) {
       return null;
     }
 
-    return getGameDetails(data.gamesList[0], "completed");
+    return getGameDetails(selected, "completed");
   } catch (error) {
     console.error("Error getting last completed game:", error);
     return null;

@@ -143,6 +143,13 @@ export interface CardMetadata {
   completionRate?: number;
   platforms?: string[];
   releaseByYear?: { label: string; count: number }[];
+  completedDate?: string;
+  lastCompleted?: {
+    title: string;
+    src: string;
+    completedDate?: string;
+    url?: string;
+  };
 }
 
 /**
@@ -245,16 +252,20 @@ export const useCardsMetadata = () => {
         case "game": {
           const gameData = card.data as SingleGameDetail & {
             stats?: HLTBStats | null;
+            lastCompleted?: SingleGameDetail | null;
           };
           const game = gameData as SingleGameDetail;
           const stats = gameData?.stats;
+          const lastCompleted = gameData?.lastCompleted;
 
-          const visitUrl = appConfig.socialLinks.howlongtobeat || undefined;
+          const visitUrl =
+            game?.url || appConfig.socialLinks.howlongtobeat || undefined;
           const platformParts = [game?.platform, game?.storefront].filter(
             Boolean,
           );
           const platform =
             platformParts.length > 0 ? platformParts.join(" / ") : undefined;
+          const lastCompletedTitle = lastCompleted?.title?.trim();
 
           const metadata = {
             title: game?.title || t("currentVibes.cards.game.defaultTitle"),
@@ -269,6 +280,16 @@ export const useCardsMetadata = () => {
             description: game?.description,
             genres: game?.genres ?? [],
             visitUrl,
+            completedDate:
+              game?.status === "completed" ? game?.completedDate : undefined,
+            lastCompleted: lastCompletedTitle
+              ? {
+                  title: lastCompletedTitle,
+                  src: proxiedMediaUrl(lastCompleted?.image || ""),
+                  completedDate: lastCompleted?.completedDate,
+                  url: lastCompleted?.url,
+                }
+              : undefined,
             totalHours: stats?.totalHours,
             gamesPlayed: stats?.gamesPlayed,
             gamesCompleted: stats?.gamesCompleted,
