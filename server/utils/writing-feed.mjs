@@ -471,9 +471,10 @@ export const mergeWritingItems = (mediumItems, xArticles) => {
 
 /**
  * @param {object[]} items
+ * @param {Date} [now]
  */
-export const buildWritingStats = (items) => {
-  const currentYear = new Date().getFullYear();
+export const buildWritingStats = (items, now = new Date()) => {
+  const currentYear = now.getFullYear();
   const topicCounts = new Map();
   let readTimeSum = 0;
   let postsThisYear = 0;
@@ -512,8 +513,9 @@ export const buildWritingStats = (items) => {
 
 /**
  * @param {object[]} items
+ * @param {Date} [now]
  */
-export const buildWritingPayload = (items) => {
+export const buildWritingPayload = (items, now = new Date()) => {
   if (!items.length) return null;
   const recentPost = items[0];
   return {
@@ -526,7 +528,7 @@ export const buildWritingPayload = (items) => {
     source: recentPost.source,
     originalSource: recentPost.originalSource,
     cover: httpImageUrl(recentPost.cover),
-    stats: buildWritingStats(items),
+    stats: buildWritingStats(items, now),
     recent: items.slice(0, 5).map((item) => ({
       title: item.title,
       link: item.link,

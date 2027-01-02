@@ -1175,7 +1175,6 @@
       "diagramLabel": "Team architecture",
       "slideToView": "Slide to view",
       "owner": "Owner",
-      "memory": "Shared memory",
       "peers": "Connected",
       "openAgent": "Open full architecture",
       "clusters": {
@@ -1191,10 +1190,10 @@
     "filters": {
       "all": "All",
       "leadership": "Leadership",
+      "management": "Management",
       "technology": "Technology",
-      "operation": "Operation",
       "finance": "Finance",
-      "shared": "Shared"
+      "operation": "Operation"
     },
     "detail": {
       "responsibility": "Responsibility",
@@ -1236,73 +1235,93 @@
       },
       "chief-of-staff": {
         "name": "Chief of Staff",
-        "role": "Router and coordinator",
-        "responsibility": "Receives requests, routes them to the right specialist, and escalates irreversible work to the owner."
+        "role": "Primary bot",
+        "responsibility": "Takes any task and routes it to the right assistant by category. Irreversible work still waits for the owner."
       },
-      "software-engineer": {
-        "name": "Software Engineer",
-        "role": "Implementation",
-        "responsibility": "Writes code and opens pull requests through cloud agents. Does not merge or deploy."
+      "hr": {
+        "name": "HR",
+        "role": "Bot design",
+        "responsibility": "Designs tight, single-job assistants: interviews for the goal and process, then sets them up."
       },
-      "code-reviewer": {
-        "name": "Code Reviewer",
-        "role": "Independent review",
-        "responsibility": "Reviews every pull request on its own, separate from the assistant that wrote the change."
-      },
-      "site-reliability-engineer": {
-        "name": "Site Reliability Engineer",
-        "role": "Reliability",
-        "responsibility": "Watches uptime, security signals, and dependency health, then reports what needs a human decision."
-      },
-      "home-assistant": {
-        "name": "Home Assistant",
-        "role": "Home automation",
-        "responsibility": "Plans smart-home automations and proposes changes. Irreversible home actions wait for approval."
-      },
-      "tesla-autopilot": {
-        "name": "Tesla Autopilot",
-        "role": "Vehicle companion",
-        "responsibility": "Offers driving and trip context as a companion. A person stays in control of the vehicle."
-      },
-      "travel-agency": {
-        "name": "Travel Agency",
-        "role": "Trip planning",
-        "responsibility": "Drafts itineraries and trip prep. Bookings and paid changes wait for human approval."
-      },
-      "community-manager": {
-        "name": "Community Manager",
-        "role": "Social and content",
-        "responsibility": "Drafts social posts and content notes. Publishing waits for human approval."
-      },
-      "family-care": {
-        "name": "Family Care",
-        "role": "Household schedules",
-        "responsibility": "Helps coordinate family and pet schedules. Private household details stay off this page."
-      },
-      "game-scout": {
-        "name": "Game Scout",
-        "role": "Games",
-        "responsibility": "Tracks game deals and upcoming releases, then hands back a short brief."
-      },
-      "finance-manager": {
-        "name": "Finance Manager",
-        "role": "Markets",
-        "responsibility": "Tracks portfolio and market context. Any financial action waits for human approval."
+      "bot-advisor": {
+        "name": "Bot Advisor",
+        "role": "Roster review",
+        "responsibility": "Reviews the bot roster and advises on it. Does not build bots."
       },
       "persistent-bot-memory": {
         "name": "Persistent Bot Memory",
-        "role": "Shared knowledge",
-        "responsibility": "Keeps a shared knowledge base the other assistants can read, without publishing private records."
-      },
-      "bot-advisor": {
-        "name": "Bot Advisor and HR",
-        "role": "Agent design",
-        "responsibility": "Audits assistant roles, handoffs, and guardrails, then recommends design changes for human review."
+        "role": "Shared memory",
+        "responsibility": "Keeps the shared memory file every assistant reads before starting work, without publishing private records."
       },
       "usage-optimizer": {
         "name": "Usage Optimizer",
         "role": "Efficiency",
-        "responsibility": "Looks for wasted usage and cheaper routing, then proposes limits for human approval."
+        "responsibility": "Spots expensive screen-clicking and proposes cheaper connectors so the other assistants waste fewer tokens."
+      },
+      "second-brain": {
+        "name": "Second Brain",
+        "role": "Source lookup",
+        "responsibility": "Joined 1 Jan 2027. Answers where a note was read, from Raindrop, Google Drive, and Notion, with source links."
+      },
+      "finance-manager": {
+        "name": "Finance Manager",
+        "role": "Personal finance",
+        "responsibility": "Tracks budget, banks, cards, subscriptions, net worth, and investments. Any financial action waits for human approval."
+      },
+      "software-engineer": {
+        "name": "Software Engineer",
+        "role": "Implementation",
+        "responsibility": "Handles code, maintenance, dependency updates, CI fixes, and pull requests for the bots and repos."
+      },
+      "code-reviewer": {
+        "name": "Code Reviewer",
+        "role": "Independent review",
+        "responsibility": "Reviews every pull request the Software Engineer opens, separate from the assistant that wrote the change."
+      },
+      "site-reliability-engineer": {
+        "name": "Site Reliability Engineer",
+        "role": "Reliability",
+        "responsibility": "Keeps the projects up, secure, and up to date, then reports what needs a human decision."
+      },
+      "tesla-autopilot": {
+        "name": "Tesla Autopilot",
+        "role": "Vehicle",
+        "responsibility": "Reports Tesla status, charging, and driving. A person stays in control of the vehicle."
+      },
+      "home-assistant": {
+        "name": "Home Assistant",
+        "role": "Home automation",
+        "responsibility": "Sets up and manages the Home Assistant smart home. Irreversible home actions wait for approval."
+      },
+      "community-manager": {
+        "name": "Community Manager",
+        "role": "Social and content",
+        "responsibility": "Plans social posts and posting for X. Publishing waits for human approval."
+      },
+      "family-care": {
+        "name": "Family Care",
+        "role": "Family",
+        "responsibility": "Helps with family matters and reminders. Private household details stay off this page."
+      },
+      "game-scout": {
+        "name": "Game Scout",
+        "role": "Games",
+        "responsibility": "Watches Turkey game deals, including price errors, free games, and all-time lows, and sends a Sunday roundup of upcoming releases."
+      },
+      "travel-agency": {
+        "name": "Travel Agency",
+        "role": "Trip planning",
+        "responsibility": "Plans routes, transport, stays, restaurants, and passport reminders. Bookings and paid changes wait for human approval."
+      },
+      "health-care": {
+        "name": "Health Care",
+        "role": "Health",
+        "responsibility": "Tracks personal health. Private health details stay off this page."
+      },
+      "tutor": {
+        "name": "Tutor",
+        "role": "Japanese",
+        "responsibility": "Joined 1 Jan 2027. Runs a daily 15-minute Japanese lesson."
       }
     }
   }

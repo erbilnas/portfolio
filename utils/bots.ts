@@ -17,20 +17,28 @@ export const BOT_MEMORY_ID = "persistent-bot-memory" as const satisfies BotId;
 export const BOT_EDGE_GAP = 6;
 
 export const BOT_CLUSTER_MEMBERS: Record<BotClusterId, readonly BotId[]> = {
-  management: ["bot-advisor", "usage-optimizer"],
+  management: [
+    "hr",
+    "bot-advisor",
+    "persistent-bot-memory",
+    "usage-optimizer",
+    "second-brain",
+  ],
   technology: [
     "software-engineer",
     "code-reviewer",
     "site-reliability-engineer",
-    "home-assistant",
     "tesla-autopilot",
+    "home-assistant",
   ],
   finance: ["finance-manager"],
   operation: [
-    "travel-agency",
     "community-manager",
     "family-care",
     "game-scout",
+    "travel-agency",
+    "health-care",
+    "tutor",
   ],
 };
 
@@ -238,15 +246,6 @@ export function sideDropPath(
   return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} L ${from.x.toFixed(1)} ${busY.toFixed(1)} L ${sideX.toFixed(1)} ${busY.toFixed(1)} L ${sideX.toFixed(1)} ${to.y.toFixed(1)} L ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
 }
 
-export function sideBusPath(
-  from: { x: number; y: number },
-  to: { x: number; y: number },
-  sideX: number,
-  busY: number,
-): string {
-  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${from.y.toFixed(1)} L ${sideX.toFixed(1)} ${busY.toFixed(1)} L ${to.x.toFixed(1)} ${busY.toFixed(1)} L ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
-}
-
 export function peerRailPath(
   from: { x: number; y: number; left: number; right?: number },
   to: { x: number; y: number; left: number; right?: number },
@@ -276,7 +275,11 @@ export function parseBotRouteQuery(query: {
   const agentValue = firstQueryValue(query.agent);
   const agent = agentValue && isBotId(agentValue) ? agentValue : null;
   const filter =
-    category && isBotFilterId(category) ? category : ("all" as const);
+    category === "shared"
+      ? ("management" as const)
+      : category && isBotFilterId(category)
+        ? category
+        : ("all" as const);
 
   return { filter, agent };
 }

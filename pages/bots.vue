@@ -11,7 +11,6 @@ import {
   type BotRecord,
 } from "~/types/bots";
 import {
-  BOT_MEMORY_ID,
   botClusterOf,
   botNeighbors,
   botsInCategory,
@@ -57,7 +56,6 @@ const categoryLabel = computed(() => {
   if (!bot) return "";
   const cluster = botClusterOf(bot.id);
   if (cluster) return t(`bots.home.clusters.${cluster}`);
-  if (bot.id === BOT_MEMORY_ID) return t("bots.home.memory");
   return t(`bots.filters.${bot.category}`);
 });
 
@@ -254,20 +252,6 @@ const clusterCards = computed(() => {
             </ul>
           </div>
         </div>
-
-        <button
-          v-if="visibleBots.some((bot) => bot.id === BOT_MEMORY_ID)"
-          type="button"
-          class="bots-card mt-5 w-full text-left sm:max-w-md"
-          :class="selectedId === BOT_MEMORY_ID ? 'bots-card-selected bg-neutral-950 text-white dark:bg-white dark:text-neutral-950' : 'bg-neutral-50 text-neutral-950 hover:bg-neutral-100 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800'"
-          :aria-pressed="selectedId === BOT_MEMORY_ID"
-          data-bot-id="persistent-bot-memory"
-          @click="selectBot(BOT_MEMORY_ID)"
-        >
-          <span class="bots-card-kicker text-neutral-600 dark:text-neutral-300">{{ t("bots.home.memory") }}</span>
-          <span class="bots-card-name">{{ agentName(BOT_MEMORY_ID) }}</span>
-          <span class="bots-card-role text-neutral-600 dark:text-neutral-300">{{ agentRole(BOT_MEMORY_ID) }}</span>
-        </button>
       </section>
     </div>
   </div>

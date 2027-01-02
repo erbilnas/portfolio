@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  BookMarked,
   BriefcaseBusiness,
   Car,
   ClipboardCheck,
@@ -7,12 +8,15 @@ import {
   Database,
   Gamepad2,
   Gauge,
+  GraduationCap,
   HeartHandshake,
+  HeartPulse,
   House,
   Megaphone,
   Plane,
   ScanSearch,
   ShieldCheck,
+  UserPlus,
   UserRound,
   Wallet,
 } from "lucide-vue-next";
@@ -35,7 +39,6 @@ import {
   getBotById,
   peerRailPath,
   sideApproachPath,
-  sideBusPath,
 } from "~/utils/bots";
 
 const props = withDefaults(
@@ -84,19 +87,23 @@ const agentRole = (id: BotId) => t(`bots.agents.${id}.role`);
 const BOT_ICONS: Record<BotId, typeof UserRound> = {
   owner: UserRound,
   "chief-of-staff": BriefcaseBusiness,
+  hr: UserPlus,
+  "bot-advisor": ClipboardCheck,
+  "persistent-bot-memory": Database,
+  "usage-optimizer": Gauge,
+  "second-brain": BookMarked,
+  "finance-manager": Wallet,
   "software-engineer": Code2,
   "code-reviewer": ScanSearch,
   "site-reliability-engineer": ShieldCheck,
-  "home-assistant": House,
   "tesla-autopilot": Car,
-  "travel-agency": Plane,
+  "home-assistant": House,
   "community-manager": Megaphone,
   "family-care": HeartHandshake,
   "game-scout": Gamepad2,
-  "finance-manager": Wallet,
-  "persistent-bot-memory": Database,
-  "bot-advisor": ClipboardCheck,
-  "usage-optimizer": Gauge,
+  "travel-agency": Plane,
+  "health-care": HeartPulse,
+  tutor: GraduationCap,
 };
 
 const measure = () => {
@@ -275,78 +282,6 @@ const drawnEdges = computed<DrawnEdge[]>(() => {
     });
   }
 
-  const memory = points[BOT_MEMORY_ID];
-  if (memory) {
-    const lasts = BOT_CLUSTER_IDS.map((cluster) => {
-      const members = botsInCluster(cluster);
-      return {
-        cluster,
-        members,
-        last: points[members[members.length - 1] ?? ""],
-      };
-    }).filter((entry) => entry.last);
-
-    if (lasts.length > 0) {
-      const lastBottoms = lasts.map((entry) => entry.last!.bottom);
-      const lowestLast = Math.max(...lastBottoms);
-      const busY = lowestLast + (memory.top - lowestLast) * 0.46;
-      const memoryRailX = Math.max(boardSize.value.width - 12, 12);
-      const centerXs: number[] = [];
-      let sharedMemoryActive = false;
-      for (const { cluster, members, last } of lasts) {
-        if (!last) continue;
-        const needsSideDrop = multiRow;
-        const active =
-          focusId.value === BOT_MEMORY_ID ||
-          members.includes(focusId.value) ||
-          focusId.value === "owner" ||
-          focusId.value === "chief-of-staff";
-        if (!needsSideDrop) {
-          centerXs.push(last.x);
-          if (active) sharedMemoryActive = true;
-        }
-        edges.push({
-          id: `memory:${cluster}->${BOT_MEMORY_ID}`,
-          d: needsSideDrop
-            ? sideBusPath(
-                { x: last.x, y: last.bottom + BOT_EDGE_GAP },
-                { x: memory.x, y: memory.top - BOT_EDGE_GAP },
-                memoryRailX,
-                busY,
-              )
-            : connectorPath(
-                { x: last.x, y: last.bottom + BOT_EDGE_GAP },
-                { x: last.x, y: busY },
-              ),
-          kind: "memory",
-          active,
-          marker: needsSideDrop,
-        });
-      }
-      if (centerXs.length > 0) {
-        const minX = Math.min(...centerXs, memory.x);
-        const maxX = Math.max(...centerXs, memory.x);
-        edges.push({
-          id: "memory:bus",
-          d: `M ${minX.toFixed(1)} ${busY.toFixed(1)} L ${maxX.toFixed(1)} ${busY.toFixed(1)}`,
-          kind: "memory",
-          active: sharedMemoryActive,
-          marker: false,
-        });
-        edges.push({
-          id: "memory:stem",
-          d: connectorPath(
-            { x: memory.x, y: busY },
-            { x: memory.x, y: memory.top - BOT_EDGE_GAP },
-          ),
-          kind: "memory",
-          active: sharedMemoryActive,
-          marker: true,
-        });
-      }
-    }
-  }
-
   return [...edges.filter((edge) => !edge.active), ...edges.filter((edge) => edge.active)];
 });
 
@@ -404,14 +339,12 @@ watch(
 
 const owner = getBotById(bots, "owner");
 const chief = getBotById(bots, "chief-of-staff");
-const memory = getBotById(bots, BOT_MEMORY_ID);
 const selectedBot = computed(() => getBotById(bots, props.selectedId));
 const inspectorCategory = computed(() => {
   const bot = selectedBot.value;
   if (!bot) return "";
   const cluster = botClusterOf(bot.id);
   if (cluster) return t(`bots.home.clusters.${cluster}`);
-  if (bot.id === BOT_MEMORY_ID) return t("bots.home.memory");
   return t(`bots.filters.${bot.category}`);
 });
 
@@ -607,31 +540,6 @@ const nodeClass = (id: BotId) => {
           </ul>
         </div>
       </div>
-
-      <button
-        v-if="memory"
-        type="button"
-        :data-anchor="BOT_MEMORY_ID"
-        data-bot-id="persistent-bot-memory"
-        class="bot-node bot-node-memory"
-        :class="[nodeClass(BOT_MEMORY_ID), nodeDimmed(BOT_MEMORY_ID) ? 'bot-node-dim' : '']"
-        :aria-pressed="selectedId === BOT_MEMORY_ID"
-        @click="emit('select', BOT_MEMORY_ID)"
-        @mouseenter="setHover(BOT_MEMORY_ID)"
-        @mouseleave="setHover(null)"
-        @focus="setHover(BOT_MEMORY_ID)"
-        @blur="setHover(null)"
-      >
-        <component
-          :is="BOT_ICONS['persistent-bot-memory']"
-          class="bot-node-icon text-neutral-700 dark:text-neutral-200"
-          aria-hidden="true"
-        />
-        <span class="bot-node-copy">
-          <span class="bot-node-name">{{ agentName(BOT_MEMORY_ID) }}</span>
-          <span class="bot-node-role text-neutral-600 dark:text-neutral-300">{{ t("bots.home.memory") }}</span>
-        </span>
-      </button>
     </div>
   </div>
     </div>
@@ -725,8 +633,7 @@ const nodeClass = (id: BotId) => {
   opacity: 0.34;
 }
 
-.bot-node-lead,
-.bot-node-memory {
+.bot-node-lead {
   min-width: min(100%, 18.5rem);
   justify-content: flex-start;
 }
@@ -831,8 +738,7 @@ const nodeClass = (id: BotId) => {
     border-radius: 12px;
   }
 
-  .bot-node-lead,
-  .bot-node-memory {
+  .bot-node-lead {
     min-width: min(100%, 14.5rem);
   }
 

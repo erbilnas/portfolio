@@ -23,7 +23,6 @@ import {
   connectorPath,
   sideApproachPath,
   sideBranchPath,
-  sideBusPath,
   sideDropPath,
   edgeTouchesBot,
   peerRailPath,
@@ -77,8 +76,8 @@ describe("filterBots", () => {
       "software-engineer",
       "code-reviewer",
       "site-reliability-engineer",
-      "home-assistant",
       "tesla-autopilot",
+      "home-assistant",
     ]);
     expect(technology.every((bot) => bot.category === "technology")).toBe(true);
   });
@@ -87,6 +86,9 @@ describe("filterBots", () => {
 describe("getBotById", () => {
   test("finds a known bot and ignores unknown ids", () => {
     expect(getBotById(bots, "code-reviewer")?.category).toBe("technology");
+    expect(getBotById(bots, "hr")?.category).toBe("management");
+    expect(getBotById(bots, "second-brain")?.category).toBe("management");
+    expect(getBotById(bots, "tutor")?.category).toBe("operation");
     expect(getBotById(bots, "missing")).toBeUndefined();
     expect(getBotById(bots, null)).toBeUndefined();
   });
@@ -129,12 +131,20 @@ describe("parseBotRouteQuery", () => {
       agent: null,
     });
   });
+
+  test("maps the legacy shared category to management", () => {
+    expect(parseBotRouteQuery({ category: "shared" })).toEqual({
+      filter: "management",
+      agent: null,
+    });
+  });
 });
 
 describe("id guards", () => {
   test("accepts only known filter and bot ids", () => {
-    expect(isBotFilterId("shared")).toBe(true);
+    expect(isBotFilterId("management")).toBe(true);
     expect(isBotFilterId("all")).toBe(true);
+    expect(isBotFilterId("shared")).toBe(false);
     expect(isBotFilterId("ops")).toBe(false);
     expect(isBotId("owner")).toBe(true);
     expect(isBotId("bc-secret")).toBe(false);
@@ -156,10 +166,24 @@ describe("bot architecture graph", () => {
     expect(new Set(clustered).size).toBe(clustered.length);
     expect(clustered).not.toContain("owner");
     expect(clustered).not.toContain("chief-of-staff");
-    expect(clustered).not.toContain(BOT_MEMORY_ID);
+    expect(botsInCluster("management")).toEqual([
+      "hr",
+      "bot-advisor",
+      "persistent-bot-memory",
+      "usage-optimizer",
+      "second-brain",
+    ]);
+    expect(botsInCluster("operation")).toEqual([
+      "community-manager",
+      "family-care",
+      "game-scout",
+      "travel-agency",
+      "health-care",
+      "tutor",
+    ]);
 
     for (const id of BOT_IDS) {
-      if (id === "owner" || id === "chief-of-staff" || id === BOT_MEMORY_ID) {
+      if (id === "owner" || id === "chief-of-staff") {
         expect(botClusterOf(id)).toBeNull();
         continue;
       }
@@ -243,9 +267,6 @@ describe("bot architecture graph", () => {
     );
     expect(sideDropPath({ x: 50, y: 10 }, { x: 90, y: 70 }, 40, 12)).toBe(
       "M 50.0 10.0 L 50.0 40.0 L 12.0 40.0 L 12.0 70.0 L 90.0 70.0",
-    );
-    expect(sideBusPath({ x: 50, y: 10 }, { x: 90, y: 80 }, 12, 60)).toBe(
-      "M 50.0 10.0 L 12.0 10.0 L 12.0 60.0 L 90.0 60.0 L 90.0 80.0",
     );
     expect(
       peerRailPath(
@@ -396,6 +417,28 @@ describe("public copy", () => {
     expect(copyright).toContain('t("footer.copyright.madeWith")');
     expect(copyright).not.toContain('to="/bots"');
     expect(copyright).not.toContain("bots.openBots");
+  });
+
+  test("drops retired roster names from public bot copy", () => {
+    const retired = [
+      "Bot Advisor and HR",
+      "CEO",
+      "CTO",
+      "COO",
+      "CFO",
+      "Head of Investment",
+      "Portfolio Manager",
+      "Senior Staff Engineer",
+    ];
+    const blobs = [
+      JSON.stringify(bots),
+      ...Object.values(locales).map((messages) => JSON.stringify(messages.bots)),
+    ];
+    for (const blob of blobs) {
+      for (const name of retired) {
+        expect(blob).not.toContain(name);
+      }
+    }
   });
 
   test("keeps public bot copy free of secrets and private identifiers", () => {

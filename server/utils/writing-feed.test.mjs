@@ -45,6 +45,8 @@ const xArticle = (overrides = {}) => ({
   ...overrides,
 });
 
+const STATS_NOW = new Date("2026-12-15T12:00:00Z");
+
 test("estimateReadTime counts words and ignores markup", () => {
   assert.equal(estimateReadTime(""), 0);
   assert.equal(estimateReadTime(undefined), 0);
@@ -218,7 +220,7 @@ test("buildWritingPayload returns the newest post, recent slice, and stats", () 
     ],
     [xArticle({ title: "X1", date: "2026-12-01T00:00:00.000Z" })],
   );
-  const payload = buildWritingPayload(items);
+  const payload = buildWritingPayload(items, STATS_NOW);
   assert.equal(payload.title, "X1");
   assert.equal(payload.source, "x");
   assert.equal(payload.recent.length, 3);
@@ -234,8 +236,9 @@ test("buildWritingStats counts only this calendar year", () => {
   const stats = buildWritingStats(
     writingItemsFromMedium([
       mediumItem({ pubDate: "2024-11-04T07:29:42Z" }),
-      mediumItem({ pubDate: `${new Date().getFullYear()}-02-01T00:00:00Z` }),
+      mediumItem({ pubDate: "2026-02-01T00:00:00Z" }),
     ]),
+    STATS_NOW,
   );
   assert.equal(stats.postsInFeed, 2);
   assert.equal(stats.postsThisYear, 1);
@@ -444,7 +447,7 @@ test("mergeWritingItems dedupes the real 4 Medium republications onto X", () => 
   assert.equal(/first published on Medium/i.test(items[0].description), false);
   assert.match(items[0].description, /ecosystem I keep shipping/);
 
-  const payload = buildWritingPayload(items);
+  const payload = buildWritingPayload(items, STATS_NOW);
   assert.equal(payload.source, "x");
   assert.equal(payload.originalSource, "medium");
   assert.equal(payload.recent.length, 4);
