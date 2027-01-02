@@ -1,3 +1,23 @@
+# [6.14.0-preview.31](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.30...v6.14.0-preview.31) (2027-01-02)
+
+
+### Bug Fixes
+
+* **team:** apply roster review cleanup ([7f9fccb](https://github.com/erbilnas/portfolio/commit/7f9fccbc95caba5ad12f34081051d753a86638b7))
+* **writing:** pin postsThisYear tests to a fixed date ([aab56f5](https://github.com/erbilnas/portfolio/commit/aab56f566c04884b65be17824edb15af61b2c3ac))
+* **writing:** pin postsThisYear tests to a fixed date ([3b83da8](https://github.com/erbilnas/portfolio/commit/3b83da80a8e8063695d6bbaf1c708145d0ad5738))
+
+
+### Features
+
+* **team:** update bot roster ([5707e8f](https://github.com/erbilnas/portfolio/commit/5707e8f5f7ded8c8d068616bcf0f3b00b6e769ee))
+* **vibes:** show last completed game ([f55152b](https://github.com/erbilnas/portfolio/commit/f55152b727bab71dc99dd928a0c7abec65df818f))
+
+
+### Reverts
+
+* **vibes:** drop unrelated GamingCover image role ([7c766da](https://github.com/erbilnas/portfolio/commit/7c766da94b15a18a3c7a99829e56a91efcdb670a))
+
 # [6.14.0-preview.30](https://github.com/erbilnas/portfolio/compare/v6.14.0-preview.29...v6.14.0-preview.30) (2026-12-26)
 
 
